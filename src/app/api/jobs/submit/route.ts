@@ -2,6 +2,8 @@ import { NextRequest, NextResponse } from "next/server";
 import crypto from "crypto";
 import { validateJobSubmission } from "@/lib/validation";
 import { isSupabaseConfigured, supabaseRest } from "@/lib/supabase";
+import { getSession } from "@/lib/auth";
+import { verifySameOrigin } from "@/lib/security";
 
 const RATE_WINDOW_MS = 10 * 60 * 1000;
 const RATE_MAX = 5;
@@ -20,6 +22,10 @@ function allowRequest(ip: string): boolean {
 }
 
 export async function POST(request: NextRequest) {
+  if (!verifySameOrigin(request)) {
+    return NextResponse.json({ ok: false, error: "Invalid request origin." }, { status: 403 });
+  }
+  const session = await getSession();
   const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "local";
   if (!allowRequest(ip)) {
     return NextResponse.json(
@@ -60,8 +66,11 @@ export async function POST(request: NextRequest) {
       useServiceRole: Boolean(process.env.SUPABASE_SERVICE_ROLE_KEY),
       body: {
         slug,
+        reference_code: `GO-${dedupeHash.slice(0, 8).toUpperCase()}`,
         title: data.title,
         company_name: data.company,
+        company_id: session?.companyId ?? null,
+        posted_by: session?.id ?? null,
         country: data.country,
         city: data.city,
         category: data.category,
@@ -78,6 +87,7 @@ export async function POST(request: NextRequest) {
         apply_url: data.applyUrl,
         dedupe_hash: dedupeHash,
         status: "pending",
+        is_verified_employer: false,
         is_featured: false,
         is_sample: false,
         expires_at: new Date(data.expiresAt).toISOString(),

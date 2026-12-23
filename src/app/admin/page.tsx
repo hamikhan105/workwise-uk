@@ -1,390 +1,537 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import {
-  Award,
+  Activity,
+  AlertTriangle,
   BarChart3,
   Briefcase,
+  Building2,
   CheckCircle2,
-  ExternalLink,
-  FileText,
-  LayoutGrid,
-  Mail,
+  Flag,
+  Lock,
+  RefreshCw,
   ShieldCheck,
-  Trash2,
+  Star,
   Users,
 } from "lucide-react";
-import {
-  DEFAULT_AD_SLOTS,
-  SAMPLE_AFFILIATE_RESOURCES,
-  SAMPLE_GULF_ARTICLES,
-  SAMPLE_GULF_JOBS,
-  type AdSlotConfig,
-  type AffiliateResource,
-  type GulfJob,
-  type JobStatus,
-} from "@/data/gulf-samples";
-import { Button } from "@/components/ui/button";
+import { Button, LinkButton } from "@/components/ui/button";
+import { EmptyState, LoadingState } from "@/components/ui/states";
+import { JOB_CATEGORIES } from "@/config/site";
+import { HSE_CERTIFICATIONS } from "@/data/certifications";
 
 type AdminTab =
   | "jobs"
-  | "posts"
-  | "affiliates"
-  | "ads"
-  | "analytics"
+  | "employers"
+  | "reports"
   | "users"
-  | "messages"
-  | "certificates";
+  | "catalog"
+  | "analytics"
+  | "audit";
 
-const TABS: { id: AdminTab; label: string; icon: React.ComponentType<{ className?: string }> }[] = [
-  { id: "jobs", label: "Jobs", icon: Briefcase },
-  { id: "posts", label: "Blog Posts", icon: FileText },
-  { id: "affiliates", label: "Affiliate Links", icon: ExternalLink },
-  { id: "ads", label: "Ad Slots", icon: LayoutGrid },
-  { id: "analytics", label: "Analytics & Clicks", icon: BarChart3 },
-  { id: "users", label: "Users & Roles", icon: Users },
-  { id: "messages", label: "Messages & Reports", icon: Mail },
-  { id: "certificates", label: "Certificates", icon: Award },
-];
+interface AdminPayload {
+  supabaseConfigured: boolean;
+  admin: { email: string; fullName: string };
+  jobs: Array<{
+    id: string;
+    slug: string;
+    title: string;
+    company_name: string;
+    country: string;
+    city: string;
+    status: string;
+    is_featured: boolean;
+    expires_at: string;
+  }>;
+  companies: Array<{
+    id: string;
+    name: string;
+    country?: string | null;
+    corporate_email?: string | null;
+    trade_license_ref?: string | null;
+    is_verified: boolean;
+    verification_status: string;
+  }>;
+  verificationRequests: Array<{
+    id: string;
+    company_id: string;
+    trade_license_ref: string;
+    corporate_email: string;
+    status: string;
+    created_at: string;
+  }>;
+  reports: Array<{
+    id: string;
+    job_slug: string;
+    reason: string;
+    details: string;
+    created_at: string;
+  }>;
+  messages: Array<{
+    id: string;
+    name: string;
+    email: string;
+    subject: string;
+    type: string;
+    created_at: string;
+  }>;
+  profiles: Array<{
+    id: string;
+    email: string;
+    full_name?: string | null;
+    role: string;
+    country?: string | null;
+    created_at: string;
+  }>;
+  auditLogs: Array<{
+    id: string;
+    actor_email?: string | null;
+    actor_role: string;
+    action: string;
+    entity_type: string;
+    entity_id?: string | null;
+    created_at: string;
+  }>;
+  ingestionRuns: Array<{
+    id: string;
+    source_name: string;
+    fetched_count: number;
+    inserted_count: number;
+    skipped_duplicates: number;
+    status: string;
+    created_at: string;
+  }>;
+  analyticsCount: number;
+}
 
 export default function AdminDashboardPage() {
-  const [activeTab, setActiveTab] = useState<AdminTab>("jobs");
-  const [jobs, setJobs] = useState<GulfJob[]>(SAMPLE_GULF_JOBS);
-  const [posts, setPosts] = useState(
-    SAMPLE_GULF_ARTICLES.map((a) => ({
-      slug: a.slug,
-      title: a.title,
-      category: a.category,
-      status: "published" as "published" | "draft",
-      isSponsored: a.isSponsored,
-      isSample: a.isSample,
-    }))
-  );
-  const [affiliates, setAffiliates] = useState<AffiliateResource[]>(SAMPLE_AFFILIATE_RESOURCES);
-  const [adSlots, setAdSlots] = useState<AdSlotConfig[]>(DEFAULT_AD_SLOTS);
-  const [bannerMsg, setBannerMsg] = useState<string | null>(null);
+  const [tab, setTab] = useState<AdminTab>("jobs");
+  const [loading, setLoading] = useState(true);
+  const [authError, setAuthError] = useState<string | null>(null);
+  const [data, setData] = useState<AdminPayload | null>(null);
+  const [notice, setNotice] = useState<string | null>(null);
 
-  const notify = (msg: string) => {
-    setBannerMsg(msg);
-    setTimeout(() => setBannerMsg(null), 3500);
+  const loadAdmin = useCallback(async () => {
+    setLoading(true);
+    setAuthError(null);
+    try {
+      const res = await fetch("/api/admin", { cache: "no-store" });
+      const json = (await res.json()) as AdminPayload & { ok?: boolean; error?: string };
+      if (!res.ok || !json.ok) {
+        setAuthError(json.error || "Administrator authentication required.");
+        setData(null);
+        return;
+      }
+      setData(json);
+    } catch {
+      setAuthError("Unable to load Admin Panel.");
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    loadAdmin();
+  }, [loadAdmin]);
+
+  const runAction = async (payload: Record<string, unknown>, successMsg: string) => {
+    setNotice(null);
+    const res = await fetch("/api/admin", {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    });
+    if (res.ok) {
+      setNotice(successMsg);
+      await loadAdmin();
+    }
   };
 
-  const updateJobStatus = (id: string, status: JobStatus) => {
-    setJobs((prev) => prev.map((j) => (j.id === id ? { ...j, status } : j)));
-    notify(`Job status updated to "${status}".`);
-  };
-
-  const toggleJobFeatured = (id: string) => {
-    setJobs((prev) =>
-      prev.map((j) => (j.id === id ? { ...j, isFeatured: !j.isFeatured } : j))
+  if (loading) {
+    return (
+      <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+        <LoadingState label="Verifying Administrator Session..." rows={4} />
+      </div>
     );
-    notify("Featured placement toggled.");
-  };
+  }
 
-  const clearSampleJobs = () => {
-    setJobs((prev) => prev.filter((j) => !j.isSample));
-    notify("All sample jobs removed from preview state.");
-  };
-
-  const toggleAdSlot = (slotKey: string) => {
-    setAdSlots((prev) =>
-      prev.map((s) => (s.slotKey === slotKey ? { ...s, enabled: !s.enabled } : s))
+  if (!data) {
+    return (
+      <div className="mx-auto max-w-3xl px-4 py-14 sm:px-6">
+        <div className="rounded-md border border-hairline/20 bg-surface p-8 text-center">
+          <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-full border border-hairline/20 bg-canvas text-electric">
+            <Lock className="h-5 w-5" aria-hidden="true" />
+          </span>
+          <h1 className="mt-4 text-2xl font-semibold text-ink">
+            Restricted — Administrator Access Only
+          </h1>
+          <p className="mx-auto mt-2 max-w-lg text-sm leading-relaxed text-ink-muted">
+            {authError ||
+              "This moderation panel is protected by server-side Role-Based Access Control (RBAC). Sign in with an Administrator account or server ADMIN_ACCESS_KEY."}
+          </p>
+          <div className="mt-6">
+            <LinkButton href="/login" variant="primary" size="md">
+              Go to Admin Sign-In
+            </LinkButton>
+          </div>
+        </div>
+      </div>
     );
-    notify(`Ad slot "${slotKey}" toggled.`);
-  };
+  }
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
+    <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
       <div className="flex flex-col justify-between gap-4 border-b border-hairline/15 pb-6 sm:flex-row sm:items-end">
         <div>
-          <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-sand-ink dark:text-sand">
-            — Admin Moderation &amp; Governance Console
+          <p className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.16em] text-sand-ink dark:text-sand">
+            <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
+            RBAC Admin Panel · {data.admin.email}
           </p>
-          <h1 className="mt-2 text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
-            Gulf Opportunities Admin
+          <h1 className="mt-1.5 text-3xl font-semibold text-ink">
+            Gulf Opportunities Moderation Console
           </h1>
-          <p className="mt-2 max-w-2xl text-xs leading-relaxed text-ink-muted">
-            Manage job moderation, blog publishing, accredited affiliate links, ad slots, click analytics, roles, messages, and Phase 3 certificates. Connect Supabase Auth + RLS (see{" "}
-            <code className="rounded bg-surface px-1 py-0.5 font-mono">
-              supabase/migrations/0001_initial_schema.sql
-            </code>
-            ) to enforce production admin authentication.
-          </p>
         </div>
-        <span className="inline-flex items-center gap-1.5 rounded border border-hairline/25 bg-surface px-3 py-1.5 font-mono text-[11px] text-ink-muted">
-          <ShieldCheck className="h-3.5 w-3.5 text-emerald-500" aria-hidden="true" />
-          RLS Ready · Preview Mode
-        </span>
+        <div className="flex flex-wrap gap-2">
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            onClick={() =>
+              runAction({ action: "expire_outdated_jobs" }, "Expired all past-deadline jobs.")
+            }
+          >
+            <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
+            Run Job Auto-Expiry
+          </Button>
+          <Button type="button" variant="outline" size="sm" onClick={loadAdmin}>
+            Refresh
+          </Button>
+        </div>
       </div>
 
-      {bannerMsg ? (
-        <div
-          role="status"
-          className="mt-4 flex items-center gap-2 rounded border border-emerald-500/35 bg-emerald-500/10 px-4 py-2.5 text-xs text-ink"
-        >
-          <CheckCircle2 className="h-4 w-4 text-emerald-500" aria-hidden="true" />
-          {bannerMsg}
+      {!data.supabaseConfigured ? (
+        <div className="mt-6 flex items-start gap-3 rounded-md border border-amber-500/35 bg-amber-500/10 p-4 text-xs leading-relaxed text-ink-muted">
+          <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-500" aria-hidden="true" />
+          <p>
+            <strong className="text-ink">Database Not Yet Connected:</strong> Set{" "}
+            <code className="font-mono">NEXT_PUBLIC_SUPABASE_URL</code>,{" "}
+            <code className="font-mono">NEXT_PUBLIC_SUPABASE_ANON_KEY</code>, and{" "}
+            <code className="font-mono">SUPABASE_SERVICE_ROLE_KEY</code> and apply migrations{" "}
+            <code className="font-mono">0001_initial_schema.sql</code> +{" "}
+            <code className="font-mono">0002_full_platform_upgrade.sql</code> to populate live queues.
+          </p>
+        </div>
+      ) : null}
+
+      {notice ? (
+        <div role="status" className="mt-5 flex items-center gap-2 rounded-md border border-emerald-500/35 bg-emerald-500/10 px-4 py-3 text-xs text-ink">
+          <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-500" aria-hidden="true" />
+          <span>{notice}</span>
         </div>
       ) : null}
 
       {/* Tabs */}
-      <div className="mt-6 flex flex-wrap gap-2 border-b border-hairline/15 pb-4">
-        {TABS.map((tab) => {
-          const Icon = tab.icon;
-          const active = activeTab === tab.id;
+      <div className="mt-6 flex flex-wrap gap-2">
+        {(
+          [
+            { id: "jobs", label: `Jobs (${data.jobs.length})`, icon: Briefcase },
+            { id: "employers", label: `Employers (${data.companies.length})`, icon: Building2 },
+            { id: "reports", label: `Reports & Messages (${data.reports.length + data.messages.length})`, icon: Flag },
+            { id: "users", label: `Users (${data.profiles.length})`, icon: Users },
+            { id: "catalog", label: "Categories & Certs", icon: Star },
+            { id: "analytics", label: "Analytics & Feeds", icon: BarChart3 },
+            { id: "audit", label: `Audit Logs (${data.auditLogs.length})`, icon: Activity },
+          ] as const
+        ).map((item) => {
+          const Icon = item.icon;
           return (
             <button
-              key={tab.id}
+              key={item.id}
               type="button"
-              onClick={() => setActiveTab(tab.id)}
-              className={`inline-flex items-center gap-1.5 rounded border px-3 py-1.5 text-xs font-medium transition-colors ${
-                active
+              onClick={() => setTab(item.id)}
+              className={`inline-flex items-center gap-1.5 rounded-md border px-3 py-2 text-xs font-medium ${
+                tab === item.id
                   ? "border-electric bg-electric text-white"
                   : "border-hairline/20 bg-surface text-ink-muted hover:text-ink"
               }`}
             >
               <Icon className="h-3.5 w-3.5" aria-hidden="true" />
-              {tab.label}
+              {item.label}
             </button>
           );
         })}
       </div>
 
-      {/* Tab Content */}
       <div className="mt-6">
-        {activeTab === "jobs" ? (
-          <div className="space-y-4">
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <p className="text-sm text-ink-muted">
-                {jobs.length} total listings ({jobs.filter((j) => j.status === "approved").length} approved,{" "}
-                {jobs.filter((j) => j.status === "expired").length} expired)
-              </p>
-              <Button type="button" variant="outline" size="sm" onClick={clearSampleJobs}>
-                <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
-                Remove All Sample Jobs
-              </Button>
-            </div>
-
-            {jobs.length === 0 ? (
-              <div className="rounded-md border border-dashed border-hairline/25 p-8 text-center text-sm text-ink-subtle">
-                All sample jobs cleared. Live employer submissions from Supabase will appear here.
-              </div>
-            ) : (
-              <div className="space-y-3">
-                {jobs.map((job) => (
-                  <div
-                    key={job.id}
-                    className="flex flex-col justify-between gap-4 rounded-md border border-hairline/20 bg-surface p-4 sm:flex-row sm:items-center"
-                  >
-                    <div>
-                      <div className="flex flex-wrap items-center gap-2">
-                        <span className="rounded bg-canvas px-2 py-0.5 font-mono text-[10px] uppercase text-ink-muted">
-                          {job.status}
-                        </span>
-                        <span className="font-mono text-[10px] uppercase text-ink-subtle">
-                          {job.country} · {job.city}
-                        </span>
-                        {job.isSample ? (
-                          <span className="rounded border border-hairline/25 px-1.5 py-0.5 font-mono text-[10px] text-ink-subtle">
-                            Sample
-                          </span>
-                        ) : null}
-                      </div>
-                      <p className="mt-1.5 text-sm font-semibold text-ink">{job.title}</p>
-                      <p className="text-xs text-ink-subtle">
-                        {job.company} · Expires {job.expiresAt.slice(0, 10)}
-                      </p>
-                    </div>
-
-                    <div className="flex flex-wrap gap-2">
-                      <Button
-                        type="button"
-                        variant={job.status === "approved" ? "primary" : "outline"}
-                        size="sm"
-                        onClick={() => updateJobStatus(job.id, "approved")}
-                      >
-                        Approve
-                      </Button>
-                      <Button
-                        type="button"
-                        variant="outline"
-                        size="sm"
-                        onClick={() => updateJobStatus(job.id, "expired")}
-                      >
-                        Expire
-                      </Button>
-                      <Button
-                        type="button"
-                        variant="outline"
-                        size="sm"
-                        onClick={() => toggleJobFeatured(job.id)}
-                      >
-                        {job.isFeatured ? "Unfeature" : "Feature"}
-                      </Button>
-                    </div>
+        {tab === "jobs" ? (
+          data.jobs.length === 0 ? (
+            <EmptyState
+              title="No jobs in moderation queue"
+              description="Submitted employer vacancies and authorized feed imports will appear here for approval."
+            />
+          ) : (
+            <div className="space-y-3">
+              {data.jobs.map((job) => (
+                <div
+                  key={job.id}
+                  className="flex flex-col justify-between gap-3 rounded-md border border-hairline/20 bg-surface p-4 sm:flex-row sm:items-center"
+                >
+                  <div>
+                    <p className="font-semibold text-ink">{job.title}</p>
+                    <p className="text-xs text-ink-muted">
+                      {job.company_name} · {job.city}, {job.country} · Expires {job.expires_at.slice(0, 10)}
+                    </p>
                   </div>
-                ))}
-              </div>
-            )}
-          </div>
-        ) : null}
-
-        {activeTab === "posts" ? (
-          <div className="space-y-3">
-            {posts.map((post) => (
-              <div
-                key={post.slug}
-                className="flex flex-col justify-between gap-3 rounded-md border border-hairline/20 bg-surface p-4 sm:flex-row sm:items-center"
-              >
-                <div>
-                  <span className="font-mono text-[10px] uppercase text-ink-subtle">
-                    {post.category} · {post.status} {post.isSponsored ? "· Sponsored" : ""}
-                  </span>
-                  <p className="mt-1 text-sm font-semibold text-ink">{post.title}</p>
-                </div>
-                <div className="flex gap-2">
-                  <Button
-                    type="button"
-                    variant="outline"
-                    size="sm"
-                    onClick={() => {
-                      setPosts((prev) =>
-                        prev.map((p) =>
-                          p.slug === post.slug
-                            ? { ...p, status: p.status === "published" ? "draft" : "published" }
-                            : p
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="rounded border border-hairline/20 bg-canvas px-2 py-0.5 font-mono text-[10px] uppercase text-ink">
+                      {job.status}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        runAction({ action: "set_job_status", id: job.id, status: "approved" }, "Job approved.")
+                      }
+                      className="rounded border border-emerald-500/40 bg-emerald-500/10 px-2.5 py-1 text-xs font-medium text-emerald-500"
+                    >
+                      Approve
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        runAction({ action: "set_job_status", id: job.id, status: "rejected" }, "Job rejected.")
+                      }
+                      className="rounded border border-red-500/40 bg-red-500/10 px-2.5 py-1 text-xs font-medium text-red-500"
+                    >
+                      Reject
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        runAction(
+                          { action: "toggle_featured", id: job.id, isFeatured: !job.is_featured },
+                          job.is_featured ? "Removed featured flag." : "Marked as featured."
                         )
-                      );
-                      notify("Post visibility updated.");
-                    }}
-                  >
-                    {post.status === "published" ? "Unpublish" : "Publish"}
-                  </Button>
-                </div>
-              </div>
-            ))}
-          </div>
-        ) : null}
-
-        {activeTab === "affiliates" ? (
-          <div className="space-y-3">
-            {affiliates.map((aff) => (
-              <div
-                key={aff.id}
-                className="flex flex-col justify-between gap-3 rounded-md border border-hairline/20 bg-surface p-4 sm:flex-row sm:items-center"
-              >
-                <div>
-                  <p className="text-sm font-semibold text-ink">{aff.title}</p>
-                  <p className="text-xs text-ink-subtle">
-                    {aff.providerName} · {aff.accreditationInfo} · Clicks tracked: {aff.clicksCount}
-                  </p>
-                </div>
-                <Button
-                  type="button"
-                  variant={aff.isActive ? "primary" : "outline"}
-                  size="sm"
-                  onClick={() => {
-                    setAffiliates((prev) =>
-                      prev.map((a) =>
-                        a.id === aff.id ? { ...a, isActive: !a.isActive } : a
-                      )
-                    );
-                    notify("Affiliate link status updated.");
-                  }}
-                >
-                  {aff.isActive ? "Active" : "Disabled"}
-                </Button>
-              </div>
-            ))}
-          </div>
-        ) : null}
-
-        {activeTab === "ads" ? (
-          <div className="space-y-3">
-            {adSlots.map((slot) => (
-              <div
-                key={slot.slotKey}
-                className="flex flex-col justify-between gap-3 rounded-md border border-hairline/20 bg-surface p-4 sm:flex-row sm:items-center"
-              >
-                <div>
-                  <p className="text-sm font-semibold text-ink">{slot.label}</p>
-                  <p className="text-xs text-ink-subtle">
-                    Key: <code className="font-mono">{slot.slotKey}</code> · {slot.placement}
-                  </p>
-                </div>
-                <Button
-                  type="button"
-                  variant={slot.enabled ? "primary" : "outline"}
-                  size="sm"
-                  onClick={() => toggleAdSlot(slot.slotKey)}
-                >
-                  {slot.enabled ? "Enabled" : "Disabled"}
-                </Button>
-              </div>
-            ))}
-          </div>
-        ) : null}
-
-        {activeTab === "analytics" ? (
-          <div className="rounded-md border border-hairline/20 bg-surface p-6">
-            <h2 className="text-lg font-semibold text-sand-ink dark:text-sand">
-              Real Event Analytics (Zero Fake Numbers)
-            </h2>
-            <p className="mt-2 text-sm text-ink-muted">
-              Events from <code className="font-mono">/api/analytics</code> (<code className="font-mono">page_view</code>,{" "}
-              <code className="font-mono">apply_click</code>, <code className="font-mono">tool_use</code>,{" "}
-              <code className="font-mono">affiliate_click</code>) populate automatically once your Supabase project URL &amp; anon key are configured in{" "}
-              <code className="font-mono">.env.local</code>.
-            </p>
-            <dl className="mt-5 grid grid-cols-2 gap-4 sm:grid-cols-4">
-              {["Page Visits", "Apply Clicks", "Tool Uses", "Affiliate Clicks"].map((label) => (
-                <div key={label} className="rounded border border-hairline/15 bg-canvas p-4">
-                  <dt className="font-mono text-[10px] uppercase text-ink-subtle">{label}</dt>
-                  <dd className="mt-1 font-mono text-2xl font-semibold text-ink">0</dd>
-                  <p className="mt-1 text-[11px] text-ink-subtle">Connect Supabase</p>
+                      }
+                      className="rounded border border-hairline/25 px-2.5 py-1 text-xs text-ink-muted hover:text-ink"
+                    >
+                      {job.is_featured ? "Unfeature" : "Feature"}
+                    </button>
+                  </div>
                 </div>
               ))}
-            </dl>
+            </div>
+          )
+        ) : null}
+
+        {tab === "employers" ? (
+          data.companies.length === 0 ? (
+            <EmptyState
+              title="No employer records yet"
+              description="Registered employer companies and pending trade license verifications appear here."
+            />
+          ) : (
+            <div className="space-y-3">
+              {data.companies.map((c) => (
+                <div
+                  key={c.id}
+                  className="flex flex-wrap items-center justify-between gap-3 rounded-md border border-hairline/20 bg-surface p-4"
+                >
+                  <div>
+                    <p className="font-semibold text-ink">{c.name}</p>
+                    <p className="text-xs text-ink-muted">
+                      {c.country || "GCC"} · {c.corporate_email || "No email"} · License:{" "}
+                      {c.trade_license_ref || "Not submitted"}
+                    </p>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <span className="rounded border border-hairline/20 bg-canvas px-2 py-0.5 font-mono text-[10px] uppercase text-ink">
+                      {c.is_verified ? "verified" : c.verification_status}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        runAction(
+                          { action: "verify_employer", id: c.id, approve: true },
+                          `Verified ${c.name}.`
+                        )
+                      }
+                      className="rounded border border-emerald-500/40 bg-emerald-500/10 px-2.5 py-1 text-xs font-medium text-emerald-500"
+                    >
+                      Verify Employer
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        runAction(
+                          { action: "verify_employer", id: c.id, approve: false },
+                          `Revoked / rejected verification for ${c.name}.`
+                        )
+                      }
+                      className="rounded border border-red-500/40 bg-red-500/10 px-2.5 py-1 text-xs font-medium text-red-500"
+                    >
+                      Reject
+                    </button>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )
+        ) : null}
+
+        {tab === "reports" ? (
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+            <div className="space-y-3">
+              <h2 className="text-sm font-semibold text-ink">Reported Jobs ({data.reports.length})</h2>
+              {data.reports.length === 0 ? (
+                <EmptyState title="No job reports" description="Scam or expiry reports will appear here." />
+              ) : (
+                data.reports.map((r) => (
+                  <div key={r.id} className="rounded-md border border-hairline/20 bg-surface p-4 text-xs">
+                    <p className="font-semibold text-ink">
+                      {r.job_slug} · <span className="text-red-500">{r.reason}</span>
+                    </p>
+                    <p className="mt-1 text-ink-muted">{r.details}</p>
+                    <p className="mt-1 font-mono text-[10px] text-ink-subtle">{r.created_at.slice(0, 16)}</p>
+                  </div>
+                ))
+              )}
+            </div>
+            <div className="space-y-3">
+              <h2 className="text-sm font-semibold text-ink">Contact &amp; Privacy Messages ({data.messages.length})</h2>
+              {data.messages.length === 0 ? (
+                <EmptyState title="No messages" description="Contact and account deletion requests appear here." />
+              ) : (
+                data.messages.map((m) => (
+                  <div key={m.id} className="rounded-md border border-hairline/20 bg-surface p-4 text-xs">
+                    <p className="font-semibold text-ink">{m.subject}</p>
+                    <p className="mt-1 text-ink-muted">
+                      {m.name} ({m.email}) · {m.type}
+                    </p>
+                    <p className="mt-1 font-mono text-[10px] text-ink-subtle">{m.created_at.slice(0, 16)}</p>
+                  </div>
+                ))
+              )}
+            </div>
           </div>
         ) : null}
 
-        {activeTab === "users" ? (
-          <div className="rounded-md border border-hairline/20 bg-surface p-6 text-sm text-ink-muted">
-            <h2 className="text-lg font-semibold text-sand-ink dark:text-sand">
-              Role-Based Access Control (Supabase RLS)
-            </h2>
-            <ul className="mt-4 space-y-2 text-xs">
-              <li>• <strong className="text-ink">visitor</strong>: Public read of approved non-expired jobs, tools, blog, and resources.</li>
-              <li>• <strong className="text-ink">job_seeker</strong>: Manage profile, saved jobs, newsletter preferences, and self-service data deletion.</li>
-              <li>• <strong className="text-ink">employer</strong>: Submit pending jobs and manage own company listings.</li>
-              <li>• <strong className="text-ink">admin</strong>: Full moderation access verified via <code className="font-mono">public.is_admin()</code> RLS policy.</li>
-            </ul>
+        {tab === "users" ? (
+          data.profiles.length === 0 ? (
+            <EmptyState title="No registered user profiles yet" description="Candidates, employers, and admins appear here once Supabase Auth is active." />
+          ) : (
+            <div className="overflow-x-auto rounded-md border border-hairline/20 bg-surface">
+              <table className="w-full text-left text-xs">
+                <thead className="border-b border-hairline/20 bg-canvas font-mono uppercase text-ink-subtle">
+                  <tr>
+                    <th className="px-4 py-3">Name</th>
+                    <th className="px-4 py-3">Email</th>
+                    <th className="px-4 py-3">Role</th>
+                    <th className="px-4 py-3">Joined</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-hairline/15">
+                  {data.profiles.map((p) => (
+                    <tr key={p.id}>
+                      <td className="px-4 py-3 font-medium text-ink">{p.full_name || "—"}</td>
+                      <td className="px-4 py-3 text-ink-muted">{p.email}</td>
+                      <td className="px-4 py-3 font-mono uppercase text-electric">{p.role}</td>
+                      <td className="px-4 py-3 font-mono text-ink-subtle">{p.created_at.slice(0, 10)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )
+        ) : null}
+
+        {tab === "catalog" ? (
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+            <div className="rounded-md border border-hairline/20 bg-surface p-5">
+              <h2 className="text-base font-semibold text-ink">
+                Active GCC Job Categories ({JOB_CATEGORIES.length})
+              </h2>
+              <ul className="mt-3 space-y-1.5 text-xs text-ink-muted">
+                {JOB_CATEGORIES.map((c) => (
+                  <li key={c.slug} className="flex justify-between border-b border-hairline/10 pb-1">
+                    <span className="font-medium text-ink">{c.label}</span>
+                    <span className="font-mono text-ink-subtle">{c.slug}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="rounded-md border border-hairline/20 bg-surface p-5">
+              <h2 className="text-base font-semibold text-ink">
+                Published HSE Certifications ({HSE_CERTIFICATIONS.length})
+              </h2>
+              <ul className="mt-3 space-y-1.5 text-xs text-ink-muted">
+                {HSE_CERTIFICATIONS.map((c) => (
+                  <li key={c.slug} className="flex justify-between border-b border-hairline/10 pb-1">
+                    <span className="font-medium text-ink">{c.code}</span>
+                    <span className="font-mono text-ink-subtle">{c.level}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         ) : null}
 
-        {activeTab === "messages" ? (
-          <div className="rounded-md border border-hairline/20 bg-surface p-6 text-sm text-ink-muted">
-            <h2 className="text-lg font-semibold text-sand-ink dark:text-sand">
-              Contact Messages &amp; Scam Reports Queue
-            </h2>
-            <p className="mt-2 text-xs leading-relaxed">
-              Submissions from <code className="font-mono">/contact</code>, job scam reports (<code className="font-mono">/api/jobs/report</code>), and account data deletion requests appear here once connected to Supabase tables{" "}
-              <code className="font-mono">contact_messages</code> and <code className="font-mono">job_reports</code>.
-            </p>
+        {tab === "analytics" ? (
+          <div className="space-y-4">
+            <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
+              <div className="rounded-md border border-hairline/20 bg-surface p-5">
+                <p className="font-mono text-[10px] uppercase text-ink-subtle">Recorded Events</p>
+                <p className="mt-1 font-mono text-2xl font-semibold text-ink">{data.analyticsCount}</p>
+              </div>
+              <div className="rounded-md border border-hairline/20 bg-surface p-5">
+                <p className="font-mono text-[10px] uppercase text-ink-subtle">Ingestion Runs</p>
+                <p className="mt-1 font-mono text-2xl font-semibold text-ink">{data.ingestionRuns.length}</p>
+              </div>
+              <div className="rounded-md border border-hairline/20 bg-surface p-5">
+                <p className="font-mono text-[10px] uppercase text-ink-subtle">Verified Employers</p>
+                <p className="mt-1 font-mono text-2xl font-semibold text-emerald-500">
+                  {data.companies.filter((c) => c.is_verified).length}
+                </p>
+              </div>
+              <div className="rounded-md border border-hairline/20 bg-surface p-5">
+                <p className="font-mono text-[10px] uppercase text-ink-subtle">Open Reports</p>
+                <p className="mt-1 font-mono text-2xl font-semibold text-amber-500">
+                  {data.reports.length}
+                </p>
+              </div>
+            </div>
+            <div className="rounded-md border border-hairline/20 bg-surface p-5 text-xs text-ink-muted">
+              <p className="font-semibold text-ink">Authorized Job Feed Ingestion Endpoint</p>
+              <p className="mt-1">
+                POST <code className="font-mono">/api/jobs/ingest</code> with{" "}
+                <code className="font-mono">Authorization: Bearer &lt;JOB_INGEST_API_KEY&gt;</code> validates incoming partner feeds, deduplicates via SHA-256 hash, expires old listings, and queues records for moderation without labeling them verified.
+              </p>
+            </div>
           </div>
         ) : null}
 
-        {activeTab === "certificates" ? (
-          <div className="rounded-md border border-hairline/20 bg-surface p-6 text-sm text-ink-muted">
-            <h2 className="text-lg font-semibold text-sand-ink dark:text-sand">
-              Phase 3 Certificates of Completion Manager
-            </h2>
-            <p className="mt-2 text-xs leading-relaxed">
-              Database table <code className="font-mono">public.certificates</code> is already provisioned in the Supabase migration. Every quiz certificate issued in Phase 3 displays{" "}
-              <strong className="text-ink">&quot;Certificate of Completion&quot;</strong>, links to a public verification page, and explicitly states it is{" "}
-              <strong className="text-ink">NOT an OSHA, IOSH, or NEBOSH qualification</strong>.
-            </p>
-          </div>
+        {tab === "audit" ? (
+          data.auditLogs.length === 0 ? (
+            <EmptyState title="No audit logs recorded yet" description="Moderation, verification, and security events appear here chronologically." />
+          ) : (
+            <div className="space-y-2">
+              {data.auditLogs.map((log) => (
+                <div
+                  key={log.id}
+                  className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-hairline/20 bg-surface px-4 py-3 text-xs"
+                >
+                  <div>
+                    <span className="font-mono font-semibold text-electric">{log.action}</span>
+                    <span className="ml-2 text-ink-muted">
+                      on {log.entity_type} {log.entity_id ? `(${log.entity_id})` : ""}
+                    </span>
+                  </div>
+                  <span className="font-mono text-[11px] text-ink-subtle">
+                    {log.actor_email || log.actor_role} · {log.created_at.slice(0, 19).replace("T", " ")}
+                  </span>
+                </div>
+              ))}
+            </div>
+          )
         ) : null}
       </div>
     </div>

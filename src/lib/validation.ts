@@ -247,5 +247,7 @@ export function filterActiveUniqueJobs(
 }
 
 export function shouldShowDevSamples(): boolean {
-  return process.env.NEXT_PUBLIC_SHOW_DEV_SAMPLES !== "false";
+  if (process.env.NEXT_PUBLIC_SHOW_DEV_SAMPLES === "true") return true;
+  if (process.env.NEXT_PUBLIC_SHOW_DEV_SAMPLES === "false") return false;
+  return process.env.NODE_ENV !== "production";
 }

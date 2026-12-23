@@ -1,17 +1,16 @@
 import type { MetadataRoute } from "next";
 
 export default function robots(): MetadataRoute.Robots {
-  const baseUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://gulfopportunities.com").replace(
-    /\/$/,
-    ""
-  );
+  const baseUrl = (
+    process.env.NEXT_PUBLIC_SITE_URL || "https://workwise-uk.vercel.app"
+  ).replace(/\/$/, "");
 
   return {
     rules: [
       {
         userAgent: "*",
         allow: "/",
-        disallow: ["/admin", "/account", "/api/"],
+        disallow: ["/admin", "/candidate", "/employer", "/account", "/api/"],
       },
     ],
     sitemap: `${baseUrl}/sitemap.xml`,

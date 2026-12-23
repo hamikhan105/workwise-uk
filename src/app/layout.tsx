@@ -1,7 +1,12 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Instrument_Serif, Inter, JetBrains_Mono } from "next/font/google";
 import "@/styles/globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
+import { AnnouncementBar } from "@/components/layout/announcement-bar";
+import { SiteHeader } from "@/components/layout/site-header";
+import { SiteFooter } from "@/components/layout/site-footer";
+import { CookieConsentBanner } from "@/components/layout/cookie-consent-banner";
+import { SITE_CONFIG } from "@/config/site";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -23,24 +28,51 @@ const jetbrainsMono = JetBrains_Mono({
   display: "swap",
 });
 
+const siteUrl = (
+  process.env.NEXT_PUBLIC_SITE_URL || "https://workwise-uk.vercel.app"
+).replace(/\/$/, "");
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: [
+    { media: "(prefers-color-scheme: dark)", color: "#1E1E1C" },
+    { media: "(prefers-color-scheme: light)", color: "#F5F1E8" },
+  ],
+};
+
 export const metadata: Metadata = {
   title: {
-    default: "Gulf Opportunities — Premier GCC HSE Job Board, Certifications & Safety Toolkit",
+    default: SITE_CONFIG.seoTitle,
     template: "%s | Gulf Opportunities",
   },
-  description:
-    "Gulf Opportunities (Find • Apply • Grow) — Premier GCC job board, NEBOSH/OSHA/IOSH/CSP certification directory, and safety engineering toolkit across UAE, Saudi Arabia, Qatar, Oman, Kuwait, and Bahrain.",
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"),
+  description: SITE_CONFIG.description,
+  metadataBase: new URL(siteUrl),
+  alternates: {
+    canonical: "/",
+  },
   icons: {
-    icon: "/brand/logo-icon.svg",
+    icon: [
+      { url: "/brand/logo-icon.svg", type: "image/svg+xml" },
+    ],
+    shortcut: "/brand/logo-icon.svg",
   },
   openGraph: {
     type: "website",
-    siteName: "Gulf Opportunities",
-    title: "Gulf Opportunities — Find • Apply • Grow Across the GCC",
-    description:
-      "Verified tax-free HSE roles, accredited certification comparisons, and TRIR/LTIFR engineering calculators across UAE, Saudi Arabia, Qatar, Oman, Kuwait, and Bahrain.",
+    url: siteUrl,
+    siteName: SITE_CONFIG.name,
+    title: SITE_CONFIG.seoTitle,
+    description: SITE_CONFIG.description,
     locale: "en_US",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: SITE_CONFIG.seoTitle,
+    description: SITE_CONFIG.description,
+  },
+  robots: {
+    index: true,
+    follow: true,
   },
 };
 
@@ -49,6 +81,36 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const organizationJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: SITE_CONFIG.name,
+    url: siteUrl,
+    logo: `${siteUrl}/brand/logo-icon.svg`,
+    description: SITE_CONFIG.description,
+    email: SITE_CONFIG.supportEmail,
+    areaServed: [
+      "AE",
+      "SA",
+      "QA",
+      "OM",
+      "KW",
+      "BH",
+    ],
+  };
+
+  const websiteJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: SITE_CONFIG.name,
+    url: siteUrl,
+    potentialAction: {
+      "@type": "SearchAction",
+      target: `${siteUrl}/jobs?q={search_term_string}`,
+      "query-input": "required name=search_term_string",
+    },
+  };
+
   return (
     <html
       lang="en"
@@ -56,14 +118,30 @@ export default function RootLayout({
       className={`${inter.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable}`}
       suppressHydrationWarning
     >
-      <body className="flex min-h-screen flex-col bg-[#F5F1E8] font-sans text-[#1E1E1C] antialiased">
+      <body className="flex min-h-screen flex-col bg-canvas font-sans text-ink antialiased">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[200] focus:rounded-[8px] focus:bg-[#2F6BFF] px-4 py-2 text-sm font-semibold text-white"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[200] focus:rounded-[8px] focus:bg-electric px-4 py-2 text-sm font-semibold text-white"
         >
           Skip to main content
         </a>
-        <ThemeProvider>{children}</ThemeProvider>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
+        />
+        <ThemeProvider>
+          <AnnouncementBar />
+          <SiteHeader />
+          <main id="main-content" className="flex-1">
+            {children}
+          </main>
+          <SiteFooter />
+          <CookieConsentBanner />
+        </ThemeProvider>
       </body>
     </html>
   );

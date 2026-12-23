@@ -1,56 +1,35 @@
-# WorkWise UK — Build Progress
+# Gulf Opportunities (`workwise-uk`) — Platform Upgrade Progress
 
 ## Status Overview
-- **Current Phase:** Phase 1 — Setup, design system, layout, home (Code authored; local verification pending due to terminal host error)
+- **Upgrade Completed (Codebase):** Full Phases 1–14 platform upgrade implemented across `d:\workwise-uk`.
+- **Remaining Local / Cloud Verification:** Local terminal execution (`npm run typecheck`, `npm run lint`, `npm test`, `npm run build`) and Vercel deployment could not be executed automatically by the agent because the Windows user profile path (`C:\Users\Click Trader`s`) contains a literal backtick that triggers `Shell Injection Detected` on every `run_command` call.
 
 ---
 
-## Done
-### Phase 1 (Code & Architecture)
-- [x] Saved full specification to `SPEC.md` and initialized `PROGRESS.md`
-- [x] Created `.env.example` covering Next.js, Supabase (public vs server-only keys), Claude API model/key, SMTP, AdSense, and dev-sample flags
-- [x] Scaffolded Next.js 15 App Router + TypeScript + Tailwind CSS + Vitest + ESLint configuration
-- [x] Implemented design system inspired by the user's uploaded UI reference:
-  - **Charcoal** (`#1E1E1C`), **Sand** (`#D8CBB3`), **Electric Blue** (`#2F6BFF`)
-  - Editorial serif display (`Instrument Serif`), UI sans (`Inter`), technical mono (`JetBrains Mono`)
-  - Full Dark Mode (default, matching uploaded UI) and Light Mode toggle with WCAG contrast and visible keyboard focus rings
-  - Security headers configured in `next.config.ts`
-- [x] Built shared UI state components (`LoadingState`, `EmptyState`, `ErrorState`, `DevSampleBanner`, `Button`)
-- [x] Built full public layout:
-  - Electric Blue top announcement banner
-  - Responsive header (`Jobs`, `Money`, `Tools`, `Guides`, quick search, theme toggle, `Login`, `Post a job`, mobile drawer)
-  - Structured footer (legal pages, contact, Our Services, financial/immigration non-advice disclaimers)
-  - Global `loading.tsx`, `error.tsx`, and `not-found.tsx`
-- [x] Built Home page (`src/app/page.tsx`) with all Spec §4.1 sections:
-  - Editorial hero with job search bar and right-side interactive preview card
-  - Latest jobs preview (strictly development-only samples, clearly labeled) with 8 UK trade/tech category links
-  - 4 UK Tool cards (Take-Home Pay, CV Builder, Appreciation Certificate Maker, Holiday Entitlement)
-  - Latest Money & Career guides preview with required disclaimers
-  - Employer call-to-action banner
-  - Double opt-in newsletter signup form + `/api/newsletter` route with server-side validation and rate limiting
-- [x] Added placeholder route stubs for all Header and Footer links so navigation never 404s
-- [x] Added Vitest unit tests for validation helpers (`src/lib/__tests__/validation.test.ts`)
+## Completed Improvements
+- [x] **Phase 1–2 (Audit, Unified Layout & Honest Branding):** Restored global `AnnouncementBar`, `SiteHeader` (auth-aware), `SiteFooter`, and `CookieConsentBanner` across ALL routes; fixed dark/light theme tokens; removed `AegisHSEApp` fake `"Verified Employer"` listings and public dev `PreviewStateToolbar` from `/`, `/jobs`, and `/certifications`.
+- [x] **Phase 3 (GCC Job Portal — 6 Countries & 15 Sectors):** Expanded `JOB_CATEGORIES` to all 15 GCC sectors; upgraded `/jobs` (`JobsBoard`) with pagination, 10 precision filters, and live Supabase query via `src/lib/jobs-repository.ts`; upgraded `/jobs/[slug]` with reference code, confirmed benefits, deadline, save/apply/report actions, and Google-compliant conditional `JobPosting` JSON-LD.
+- [x] **Phase 4 (Candidate System):** Built `/login` (Sign In / Register / Reset / Admin Key), `/candidate` dashboard (Profile, Skills, Experience, Education, Certifications, CV & Photo secure upload with magic-byte checks, Saved Jobs, Applications tracking, Job Alerts, Data Export & Account Deletion), and all `/api/auth/*`, `/api/candidate/*`, `/api/uploads`, `/api/account/*` routes.
+- [x] **Phase 5 (Employer Portal):** Built `/employer` dashboard (Company Profile, Logo upload, Trade License Verification Request workflow without premature verified labels, Manage Jobs, Shortlist & Application Status management, Employer Analytics) backed by `/api/employer/dashboard`.
+- [x] **Phase 6 (HSE Certifications Directory):** Built `/certifications` and 10 SSG detail pages `/certifications/[slug]` (NEBOSH IGC, NEBOSH Diploma, IOSH Managing Safely, OSHA 10/30, OSHA 510/511, ASP/CSP, ISO 45001, First Aid, Fire Safety, Risk Assessment) with official awarding body links and non-accreditation disclaimers.
+- [x] **Phase 7 (HSE Learning Center):** Built `/learning` with Interview Q&A, Risk Assessment/PTW/RAMS/Toolbox Talk guides, searchable HSE Abbreviations Dictionary, GCC Safety Regulations (all 6 countries), and HSE CV formatting guides.
+- [x] **Phase 8 (Interactive Safety Tools):** Built 5×5 Risk Assessment Calculator (`/tools/risk-assessment-calculator`), Safety Observation Tracker (`/tools/safety-observation-tracker`), 4 Interactive Safety Checklists (`/tools/safety-checklists` — PPE, Fire, Working at Height, Manual Handling), and Printable HSE Document Templates Hub (`/tools/hse-templates`), preserving CV Builder, UAE Gratuity, and TRIR/LTIFR calculators.
+- [x] **Phase 9 (GCC Salary Guide):** Built `/salary-guide` covering all 6 GCC nations with local currency & USD estimates, 6-country HSE comparison, filters, last-updated date, and transparent methodology disclaimer.
+- [x] **Phase 10 (Job Data & Ingestion Architecture):** Built `/api/jobs` (paginated, cached public query) and `/api/jobs/ingest` (Bearer-key/admin-authenticated authorized partner feed ingestion with validation, SHA-256 deduplication, auto-expiry, and pending moderation default).
+- [x] **Phase 11 (RBAC Admin Dashboard):** Secured `/admin` and `/api/admin` behind server-side admin RBAC (`requireRole(["admin"])`) with Job Approval/Rejection/Featured toggles, Employer Verification approval/rejection, Reports & Messages queue, Users table, Catalog view, Analytics, and Audit Logs.
+- [x] **Phase 12–14 (SEO, Security & Performance):** Added Organization/WebSite/BreadcrumbList JSON-LD, Twitter Cards, canonical URLs, updated `sitemap.ts` (excluding sample & expired jobs) and `robots.ts`, added `supabase/migrations/0002_full_platform_upgrade.sql` with strict RLS policies, wired `/api/newsletter/unsubscribe`, and added Vitest unit tests (`risk-assessment.test.ts`, `security.test.ts`, updated `validation.test.ts`).
 
 ---
 
-## Pending
-- [ ] **Phase 1 Verification:** Run `npm install`, `npm run lint`, `npm run typecheck`, `npm run build`, `npm test`, and inspect Desktop + Mobile views in browser (awaiting terminal fix or user local run)
-- [ ] **Phase 2:** Database schema, Supabase Auth, roles, RLS policies & RLS isolation tests
-- [ ] **Phase 3:** Jobs directory, filters, detail pages, save/report/alerts, and Employer dashboard
-- [ ] **Phase 4:** Money & Career articles, rich editor, and Guest posts review workflow
-- [ ] **Phase 5:** All 4 UK Tools (Take-Home Pay calculator with official gov.uk config & unit tests, CV Builder PDF, Certificate Maker PDF, Holiday Entitlement calculator)
-- [ ] **Phase 6:** Admin panel (approvals, users, categories, reports, affiliates, ad slots, analytics, audit log)
-- [ ] **Phase 7:** SEO metadata, sitemap, robots, JSON-LD, CMP consent, AdSense slots, affiliate tracking, legal pages
-- [ ] **Phase 8:** Agency Desk (ZibaHub Studio) pipeline dashboard and exported `/n8n` workflow JSONs
-- [ ] **Phase 9:** Property Desk (Pakistan, private-first seller/buyer matching with separate layout)
-- [ ] **Phase 10:** Security review, performance audit, Vercel deployment checklist, and Roman Urdu owner guide
-
----
-
-## Known Issues & Blockers
-1. **Terminal Execution Blocked in Environment (`Shell Injection Detected`):**
-   - Every shell command invoked by the agent returns `failed to build host shell injection: failed to format agentapi script: Shell Injection Detected`, both sandboxed and unsandboxed.
-   - Likely caused by the literal backtick character (`` ` ``) in the Windows user profile path (`C:\Users\Click Trader`s`).
-   - **Impact on Phase 1:** `npm install`, `npm run lint`, `npm run typecheck`, `npm run build`, `npm test`, and live browser inspection (`localhost:3000` on desktop & mobile) could NOT be executed by the agent yet.
-2. **Newsletter Storage:**
-   - `/api/newsletter` validates input, enforces PECR/GDPR consent, rate-limits requests, and generates a confirmation token, but does not persist to Postgres or send SMTP email yet — database persistence and SMTP double opt-in delivery will be wired in Phase 2.
+## Commands to Verify & Deploy Locally (Run in PowerShell inside `d:\workwise-uk`)
+```powershell
+cd d:\workwise-uk
+npm run typecheck
+npm run lint
+npm test
+npm run build
+git status
+git add .
+git commit -m "Upgrade Gulf Opportunities full platform (Phases 1-14)"
+git push origin main
+```

@@ -4,12 +4,12 @@ import React, { useMemo, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Briefcase, MapPin, ShieldCheck } from "lucide-react";
 import { GCC_COUNTRIES } from "@/config/site";
-import type { GulfJob } from "@/data/gulf-samples";
+import type { PlatformJob } from "@/lib/jobs-repository";
 import { DevSampleBanner, EmptyState } from "@/components/ui/states";
 import { LinkButton } from "@/components/ui/button";
 
 interface LatestJobsSectionProps {
-  jobs: GulfJob[];
+  jobs: PlatformJob[];
   showDevSamples: boolean;
 }
 
@@ -20,13 +20,12 @@ export function LatestJobsSection({
   const [selectedCountry, setSelectedCountry] = useState<string>("all");
 
   const visibleJobs = useMemo(() => {
-    if (!showDevSamples) return [];
     const list =
       selectedCountry === "all"
         ? jobs
         : jobs.filter((job) => job.country === selectedCountry);
     return list.slice(0, 6);
-  }, [jobs, selectedCountry, showDevSamples]);
+  }, [jobs, selectedCountry]);
 
   return (
     <section
@@ -133,6 +132,10 @@ export function LatestJobsSection({
                       {job.isSample ? (
                         <span className="rounded border border-hairline/25 bg-canvas px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-ink-subtle">
                           Sample Listing
+                        </span>
+                      ) : job.isVerifiedEmployer ? (
+                        <span className="rounded border border-emerald-500/35 bg-emerald-500/10 px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+                          Verified Employer
                         </span>
                       ) : null}
                     </div>

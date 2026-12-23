@@ -3,7 +3,7 @@ import React from "react";
 interface GulfLogoProps {
   showTagline?: boolean;
   compact?: boolean;
-  variant?: "dark" | "light";
+  variant?: "auto" | "dark" | "light";
   className?: string;
 }
 
@@ -125,16 +125,21 @@ export function GulfLogoMark({
 export function GulfLogo({
   showTagline = true,
   compact = false,
-  variant = "dark",
+  variant = "auto",
   className = "",
 }: GulfLogoProps) {
-  const titleColor = variant === "dark" ? "text-white" : "text-[#082B59]";
+  const titleColor =
+    variant === "dark"
+      ? "text-white"
+      : variant === "light"
+        ? "text-[#082B59]"
+        : "text-[#082B59] dark:text-white";
 
   return (
     <span className={`inline-flex items-center gap-3 select-none ${className}`}>
       <GulfLogoMark
         className={compact ? "h-9 w-9" : "h-11 w-11"}
-        badge={variant === "dark"}
+        badge={variant !== "light"}
       />
       <span className="flex flex-col items-start leading-none">
         <span

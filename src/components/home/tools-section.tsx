@@ -2,28 +2,28 @@ import Link from "next/link";
 import {
   ArrowUpRight,
   Calculator,
+  ClipboardCheck,
+  Eye,
+  FileCheck2,
   FileText,
   Gauge,
   ShieldAlert,
-  Sparkles,
-  ThermometerSun,
 } from "lucide-react";
 import { PLATFORM_TOOLS } from "@/config/site";
 
 const TOOL_ICONS = {
+  "risk-assessment-calculator": ShieldAlert,
+  "trir-ltifr-calculator": Gauge,
+  "safety-observation-tracker": Eye,
+  "safety-checklists": ClipboardCheck,
+  "hse-templates": FileCheck2,
   "cv-builder": FileText,
   "uae-gratuity-calculator": Calculator,
-  "trir-ltifr-calculator": Gauge,
-  "ats-checker": Sparkles,
-  "risk-assessment-matrix": ShieldAlert,
-  "heat-stress": ThermometerSun,
 } as const;
 
-/**
- * Light Sand (#D8CBB3 / #EAE2D3) editorial contrast section with high-contrast Charcoal (#1E1E1C) ink
- * and Electric Blue (#2F6BFF) links/buttons only — matching the Charcoal + Sand + Electric Blue system.
- */
 export function ToolsSection() {
+  const featuredTools = PLATFORM_TOOLS.slice(0, 6);
+
   return (
     <section
       aria-labelledby="tools-heading"
@@ -39,46 +39,35 @@ export function ToolsSection() {
               id="tools-heading"
               className="mt-2 text-3xl font-semibold tracking-tight text-charcoal sm:text-4xl"
             >
-              Practical tools with{" "}
-              <em className="font-serif font-normal italic">verified formulas.</em>
+              Interactive HSE tools with{" "}
+              <em className="font-serif font-normal italic">transparent formulas.</em>
             </h2>
           </div>
           <Link
             href="/tools"
             className="text-sm font-semibold text-electric hover:text-electric-hover"
           >
-            Open all tools →
+            Open all {PLATFORM_TOOLS.length} live tools →
           </Link>
         </div>
 
-        <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-3">
-          {PLATFORM_TOOLS.map((tool) => {
+        <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {featuredTools.map((tool) => {
             const Icon =
               TOOL_ICONS[tool.slug as keyof typeof TOOL_ICONS] ?? Calculator;
-            const isLive = tool.phase === 1;
 
             return (
               <Link
                 key={tool.slug}
                 href={tool.href}
-                className={`group flex flex-col justify-between rounded-md border p-6 transition-all ${
-                  isLive
-                    ? "border-charcoal/20 bg-sand-light hover:border-electric"
-                    : "border-charcoal/15 bg-sand/55 hover:border-charcoal/35"
-                }`}
+                className="group flex flex-col justify-between rounded-md border border-charcoal/20 bg-sand-light p-6 transition-all hover:border-electric"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2">
                     <span className="flex h-9 w-9 items-center justify-center rounded border border-charcoal/15 bg-charcoal text-sand">
                       <Icon className="h-4 w-4" aria-hidden="true" />
                     </span>
-                    <span
-                      className={`rounded px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider ${
-                        isLive
-                          ? "bg-charcoal text-sand"
-                          : "border border-charcoal/20 bg-transparent text-charcoal/70"
-                      }`}
-                    >
+                    <span className="rounded bg-charcoal px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-sand">
                       {tool.badge}
                     </span>
                   </div>
@@ -111,7 +100,7 @@ export function ToolsSection() {
                       Updated: {tool.lastUpdated}
                     </span>
                     <span className="inline-flex items-center gap-1 font-semibold text-electric">
-                      {isLive ? "Launch tool" : "Roadmap"}
+                      Launch tool
                       <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                     </span>
                   </div>

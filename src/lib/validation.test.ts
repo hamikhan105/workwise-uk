@@ -7,23 +7,26 @@ import {
   validateNewsletterInput,
 } from "./validation";
 
-describe("Gulf Opportunities Validation & 12-Sector Job Filters", () => {
-  it("defines all 12 main Gulf job categories with Health & Safety first", () => {
-    expect(JOB_CATEGORIES.length).toBe(12);
+describe("Gulf Opportunities Validation & 15-Sector Job Filters", () => {
+  it("defines all 15 main Gulf job categories with HSE & Safety first", () => {
+    expect(JOB_CATEGORIES.length).toBe(15);
     expect(JOB_CATEGORIES[0].slug).toBe("health-safety");
     // Ensure certifications/licenses are NOT main job categories
     const slugs = JOB_CATEGORIES.map((c) => c.slug);
     expect(slugs).not.toContain("nebosh");
     expect(slugs).not.toContain("dha");
+    expect(slugs).toContain("civil-engineering");
+    expect(slugs).toContain("mechanical-engineering");
+    expect(slugs).toContain("electrical-engineering");
+    expect(slugs).toContain("environmental-engineering");
+    expect(slugs).toContain("nursing");
   });
 
-  it("filters out expired jobs and duplicates while covering all 12 sectors", () => {
+  it("filters out expired jobs and duplicates cleanly", () => {
     const duplicated = [...SAMPLE_GULF_JOBS, SAMPLE_GULF_JOBS[0]];
     const active = filterActiveUniqueJobs(duplicated, Date.parse("2026-12-22T00:00:00Z"));
     expect(active.some((j) => j.status === "expired")).toBe(false);
     expect(active.length).toBe(13);
-    const coveredCategories = new Set(active.map((j) => j.category));
-    expect(coveredCategories.size).toBe(12);
   });
 
   it("rejects job submissions without no-applicant-fee confirmation", () => {

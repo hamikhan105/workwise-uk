@@ -1,11 +1,14 @@
 "use client";
 
 import React, { useState } from "react";
+import Link from "next/link";
 import {
+  Bookmark,
   Check,
   ExternalLink,
   Flag,
   Loader2,
+  Send,
   Share2,
   X,
 } from "lucide-react";
@@ -16,16 +19,29 @@ interface JobDetailActionsProps {
   jobId: string;
   jobSlug: string;
   jobTitle: string;
+  companyName: string;
+  location: string;
   applyUrl: string;
+  isSample?: boolean;
 }
 
 export function JobDetailActions({
   jobId,
   jobSlug,
   jobTitle,
+  companyName,
+  location,
   applyUrl,
+  isSample = false,
 }: JobDetailActionsProps) {
   const [copied, setCopied] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const [savedMsg, setSavedMsg] = useState<string | null>(null);
+  const [applyOpen, setApplyOpen] = useState(false);
+  const [coverNote, setCoverNote] = useState("");
+  const [applying, setApplying] = useState(false);
+  const [applyMsg, setApplyMsg] = useState<string | null>(null);
+
   const [reportOpen, setReportOpen] = useState(false);
   const [reason, setReason] = useState("scam_fee");
   const [details, setDetails] = useState("");
@@ -39,6 +55,52 @@ export function JobDetailActions({
       entityId: jobId,
       metadata: { slug: jobSlug },
     });
+  };
+
+  const handleSaveJob = async () => {
+    setSaving(true);
+    setSavedMsg(null);
+    try {
+      const res = await fetch("/api/candidate/saved-jobs", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ jobSlug, jobTitle, companyName, location }),
+      });
+      const json = (await res.json()) as { ok?: boolean; message?: string; error?: string };
+      if (!res.ok || !json.ok) {
+        setSavedMsg(json.error || "Sign in as a Candidate to save jobs.");
+        return;
+      }
+      setSavedMsg(json.message || "Saved to your Candidate Dashboard.");
+    } catch {
+      setSavedMsg("Network error while saving job.");
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const handlePlatformApply = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setApplying(true);
+    setApplyMsg(null);
+    try {
+      const res = await fetch("/api/candidate/applications", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ jobSlug, jobTitle, companyName, coverNote }),
+      });
+      const json = (await res.json()) as { ok?: boolean; message?: string; error?: string };
+      if (!res.ok || !json.ok) {
+        setApplyMsg(json.error || "Sign in as a Candidate to track applications.");
+        return;
+      }
+      setApplyMsg(json.message || "Application recorded.");
+      setCoverNote("");
+    } catch {
+      setApplyMsg("Network error submitting application.");
+    } finally {
+      setApplying(false);
+    }
   };
 
   const handleShare = async () => {
@@ -64,23 +126,17 @@ export function JobDetailActions({
       const res = await fetch("/api/jobs/report", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          jobId,
-          jobSlug,
-          reason,
-          details,
-          reporterEmail,
-        }),
+        body: JSON.stringify({ jobSlug, reason, details, reporterEmail }),
       });
-      const json = (await res.json()) as { ok?: boolean; message?: string; error?: string };
-      if (!res.ok || !json.ok) {
-        setReportResult(json.error ?? "Could not submit report.");
+      const data = (await res.json()) as { ok?: boolean; message?: string; error?: string };
+      if (!res.ok || !data.ok) {
+        setReportResult(data.error ?? "Could not submit report.");
       } else {
-        setReportResult(json.message ?? "Report received. Our moderation team will inspect this listing.");
+        setReportResult(data.message ?? "Report submitted to moderation.");
         setDetails("");
       }
     } catch {
-      setReportResult("Network error submitting report. Please try again.");
+      setReportResult("Network error submitting report.");
     } finally {
       setSubmitting(false);
     }
@@ -88,65 +144,133 @@ export function JobDetailActions({
 
   return (
     <div className="space-y-3">
-      <a
-        href={applyUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        onClick={handleApplyClick}
-        className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-md border border-electric bg-electric px-5 text-sm font-semibold text-white shadow-electric-glow transition-colors hover:bg-electric-hover"
-      >
-        Apply on Employer Site
-        <ExternalLink className="h-4 w-4" aria-hidden="true" />
-      </a>
+      {isSample ? (
+        <p className="rounded border border-amber-500/35 bg-amber-500/10 p-3 text-xs text-ink-muted">
+          This is a clearly labeled layout preview listing. External apply links activate for live employer-approved vacancies.
+        </p>
+      ) : (
+        <a
+          href={applyUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={handleApplyClick}
+          className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-md bg-electric px-4 text-sm font-semibold text-white transition-colors hover:bg-electric-hover"
+        >
+          <span>Apply on Official Employer Portal</span>
+          <ExternalLink className="h-4 w-4" aria-hidden="true" />
+        </a>
+      )}
 
-      <div className="grid grid-cols-2 gap-2.5">
-        <Button type="button" variant="outline" size="md" onClick={handleShare}>
+      <div className="grid grid-cols-2 gap-2">
+        <button
+          type="button"
+          onClick={handleSaveJob}
+          disabled={saving}
+          className="inline-flex h-10 items-center justify-center gap-1.5 rounded-md border border-hairline/25 bg-canvas px-3 text-xs font-medium text-ink hover:border-electric hover:text-electric"
+        >
+          <Bookmark className="h-3.5 w-3.5" aria-hidden="true" />
+          {saving ? "Saving..." : "Save Job"}
+        </button>
+
+        <button
+          type="button"
+          onClick={() => setApplyOpen((prev) => !prev)}
+          className="inline-flex h-10 items-center justify-center gap-1.5 rounded-md border border-hairline/25 bg-canvas px-3 text-xs font-medium text-ink hover:border-electric hover:text-electric"
+        >
+          <Send className="h-3.5 w-3.5" aria-hidden="true" />
+          Apply / Track
+        </button>
+      </div>
+
+      {savedMsg ? (
+        <p role="status" className="text-xs text-ink-muted">
+          {savedMsg}{" "}
+          {savedMsg.toLowerCase().includes("sign in") ||
+          savedMsg.toLowerCase().includes("authentication") ? (
+            <Link href="/login" className="text-electric underline">
+              Sign in →
+            </Link>
+          ) : null}
+        </p>
+      ) : null}
+
+      {applyOpen ? (
+        <form
+          onSubmit={handlePlatformApply}
+          className="space-y-3 rounded-md border border-hairline/20 bg-canvas p-4"
+        >
+          <p className="text-xs font-semibold text-ink">
+            Apply with your Gulf Opportunities Candidate Profile
+          </p>
+          <textarea
+            rows={3}
+            value={coverNote}
+            onChange={(e) => setCoverNote(e.target.value)}
+            placeholder="Brief note highlighting your GCC experience, visa status, and certifications..."
+            className="w-full rounded border border-hairline/25 bg-surface p-2 text-xs text-ink"
+          />
+          <Button type="submit" variant="primary" size="sm" disabled={applying} className="w-full">
+            {applying ? "Submitting..." : "Submit Application"}
+          </Button>
+          {applyMsg ? (
+            <p role="status" className="text-xs text-ink-muted">
+              {applyMsg}{" "}
+              {applyMsg.toLowerCase().includes("authentication") ||
+              applyMsg.toLowerCase().includes("sign in") ? (
+                <Link href="/login" className="text-electric underline">
+                  Sign in →
+                </Link>
+              ) : null}
+            </p>
+          ) : null}
+        </form>
+      ) : null}
+
+      <div className="grid grid-cols-2 gap-2">
+        <button
+          type="button"
+          onClick={handleShare}
+          className="inline-flex h-9 items-center justify-center gap-1.5 rounded-md border border-hairline/20 bg-canvas px-3 text-xs text-ink-muted hover:text-ink"
+        >
           {copied ? (
             <>
-              <Check className="h-4 w-4 text-emerald-500" aria-hidden="true" />
-              Link Copied
+              <Check className="h-3.5 w-3.5 text-emerald-500" aria-hidden="true" />
+              Copied
             </>
           ) : (
             <>
-              <Share2 className="h-4 w-4" aria-hidden="true" />
-              Share Job
+              <Share2 className="h-3.5 w-3.5" aria-hidden="true" />
+              Share
             </>
           )}
-        </Button>
+        </button>
 
-        <Button
+        <button
           type="button"
-          variant="outline"
-          size="md"
-          onClick={() => {
-            setReportOpen((prev) => !prev);
-            setReportResult(null);
-          }}
+          onClick={() => setReportOpen((prev) => !prev)}
+          className="inline-flex h-9 items-center justify-center gap-1.5 rounded-md border border-hairline/20 bg-canvas px-3 text-xs text-ink-muted hover:border-red-500/40 hover:text-red-500"
         >
-          <Flag className="h-4 w-4" aria-hidden="true" />
-          Report Listing
-        </Button>
+          <Flag className="h-3.5 w-3.5" aria-hidden="true" />
+          Report Job
+        </button>
       </div>
 
       {reportOpen ? (
         <form
           onSubmit={handleReportSubmit}
-          className="mt-3 space-y-3 rounded-md border border-hairline/25 bg-canvas p-4"
+          className="space-y-3 rounded-md border border-hairline/20 bg-canvas p-4"
         >
           <div className="flex items-center justify-between">
-            <p className="font-mono text-xs uppercase tracking-wider text-ink">
-              Report Suspicious or Expired Job
-            </p>
+            <p className="text-xs font-semibold text-ink">Report Suspicious / Expired Job</p>
             <button
               type="button"
               onClick={() => setReportOpen(false)}
               aria-label="Close report form"
               className="text-ink-subtle hover:text-ink"
             >
-              <X className="h-4 w-4" aria-hidden="true" />
+              <X className="h-3.5 w-3.5" />
             </button>
           </div>
-
           <div>
             <label htmlFor="report-reason" className="block text-xs text-ink-muted">
               Reason
@@ -155,10 +279,10 @@ export function JobDetailActions({
               id="report-reason"
               value={reason}
               onChange={(e) => setReason(e.target.value)}
-              className="mt-1 h-9 w-full rounded border border-hairline/25 bg-surface px-2.5 text-xs text-ink"
+              className="mt-1 h-9 w-full rounded border border-hairline/25 bg-surface px-2 text-xs text-ink"
             >
-              <option value="scam_fee">Asking applicant for money / visa fee</option>
-              <option value="expired">Job is expired or closed</option>
+              <option value="scam_fee">Asked for applicant / visa fee (Scam)</option>
+              <option value="expired">Job is expired / closed</option>
               <option value="duplicate">Duplicate listing</option>
               <option value="misleading">Misleading salary or details</option>
               <option value="other">Other issue</option>

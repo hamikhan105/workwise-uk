@@ -103,14 +103,22 @@ export function HeroSection() {
             </h1>
 
             <p className="mt-5 max-w-xl text-base leading-relaxed text-sand/80 sm:text-lg">
-              Explore 12 verified GCC job sectors led by Health &amp; Safety (OSHA, IOSH, NEBOSH), Engineering, Medical, Oil &amp; Gas, Trades, and IT across UAE, Saudi Arabia, Qatar, Oman, Kuwait, and Bahrain — with free safety &amp; gratuity calculators.
+              Explore 15 GCC career sectors led by Health &amp; Safety (NEBOSH, IOSH, OSHA, CSP), Engineering, Oil &amp; Gas, Healthcare, Nursing, and IT across UAE, Saudi Arabia, Qatar, Oman, Kuwait, and Bahrain — with official certification guides and free safety tools.
             </p>
 
-            {/* Primary CTA Buttons matching spec: "Find Jobs" and "Free Tools" */}
+            {/* Primary CTA Buttons */}
             <div className="mt-7 flex flex-wrap items-center gap-3">
               <LinkButton href="/jobs" variant="primary" size="lg">
-                Find Jobs
+                Find GCC Jobs
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </LinkButton>
+              <LinkButton
+                href="/certifications"
+                variant="outline"
+                size="lg"
+                className="border-sand/30 bg-charcoal-surface/85 text-sand-light hover:border-sand/60 hover:bg-charcoal-elevated"
+              >
+                HSE Certifications
               </LinkButton>
               <LinkButton
                 href="/tools"
@@ -118,7 +126,7 @@ export function HeroSection() {
                 size="lg"
                 className="border-sand/30 bg-charcoal-surface/85 text-sand-light hover:border-sand/60 hover:bg-charcoal-elevated"
               >
-                Free Tools
+                Safety Tools
               </LinkButton>
             </div>
 
@@ -183,10 +191,10 @@ export function HeroSection() {
             <dl className="mt-10 grid grid-cols-3 gap-4 border-t border-sand/15 pt-6 sm:gap-6">
               <div>
                 <dd className="font-sans text-2xl font-semibold tracking-tight text-sand sm:text-3xl">
-                  12 Sectors
+                  15 Sectors
                 </dd>
                 <dt className="mt-1 text-xs leading-snug text-sand/65">
-                  HSE, Engineering, Medical, Trades, Oil &amp; Gas &amp; IT
+                  HSE, Engineering, Oil &amp; Gas, Nursing, IT &amp; more
                 </dt>
               </div>
               <div>
