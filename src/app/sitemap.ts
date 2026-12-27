@@ -6,7 +6,7 @@ import { shouldShowDevSamples } from "@/lib/validation";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = (
-    process.env.NEXT_PUBLIC_SITE_URL || "https://workwise-uk.vercel.app"
+    process.env.NEXT_PUBLIC_SITE_URL || "https://gulf-opportunities.vercel.app"
   ).replace(/\/$/, "");
   const now = new Date();
 
