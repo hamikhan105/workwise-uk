@@ -44,19 +44,19 @@ export function HeroSection() {
         >
           <defs>
             <linearGradient id="heroSkyFade" x1="0" y1="0" x2="1" y2="0.4">
-              <stop offset="0%" stopColor="#1E1E1C" stopOpacity="1" />
-              <stop offset="48%" stopColor="#1E1E1C" stopOpacity="0.45" />
-              <stop offset="100%" stopColor="#D8CBB3" stopOpacity="0.16" />
+              <stop offset="0%" stopColor="#0A1D34" stopOpacity="1" />
+              <stop offset="48%" stopColor="#0A1D34" stopOpacity="0.45" />
+              <stop offset="100%" stopColor="#D8B35A" stopOpacity="0.16" />
             </linearGradient>
             <linearGradient id="heroBottomFade" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#1E1E1C" stopOpacity="0.2" />
-              <stop offset="80%" stopColor="#1E1E1C" stopOpacity="0.88" />
-              <stop offset="100%" stopColor="#1E1E1C" stopOpacity="1" />
+              <stop offset="0%" stopColor="#0A1D34" stopOpacity="0.2" />
+              <stop offset="80%" stopColor="#0A1D34" stopOpacity="0.88" />
+              <stop offset="100%" stopColor="#0A1D34" stopOpacity="1" />
             </linearGradient>
           </defs>
           <rect width="960" height="640" fill="url(#heroSkyFade)" />
           {/* Industrial tower cranes & Gulf high-rise steel lattice silhouettes */}
-          <g stroke="#D8CBB3" strokeOpacity="0.34" strokeWidth="1.5">
+          <g stroke="#D8B35A" strokeOpacity="0.34" strokeWidth="1.5">
             {/* Main tower crane mast */}
             <path d="M570 620V130M592 620V130" />
             <path d="M570 150L592 172M592 150L570 172M570 194L592 216M592 194L570 216M570 238L592 260M592 238L570 260M570 282L592 304M592 282L570 304M570 326L592 348M592 326L570 348M570 370L592 392M592 370L570 392M570 414L592 436M592 414L570 436" />
@@ -66,12 +66,12 @@ export function HeroSection() {
             {/* Suspended hoist cables */}
             <path d="M745 173V310M751 173V310" strokeDasharray="3 3" />
             {/* High-rise Gulf spire & industrial framework */}
-            <path d="M700 620V250L718 190L736 250V620" fill="#151513" fillOpacity="0.6" />
+            <path d="M700 620V250L718 190L736 250V620" fill="#061426" fillOpacity="0.6" />
             <path d="M718 190V110" />
-            <path d="M785 620V295H865V620" fill="#151513" fillOpacity="0.65" />
+            <path d="M785 620V295H865V620" fill="#061426" fillOpacity="0.65" />
             <path d="M785 335H865M785 375H865M785 415H865M785 455H865M785 495H865" strokeOpacity="0.22" />
             {/* Secondary industrial tower */}
-            <path d="M430 620V340H515V620" fill="#151513" fillOpacity="0.55" />
+            <path d="M430 620V340H515V620" fill="#061426" fillOpacity="0.55" />
             <path d="M430 380H515M430 420H515M430 460H515M430 500H515" strokeOpacity="0.2" />
             {/* Power/safety lines sweeping across */}
             <path d="M290 280Q560 325 960 235" strokeOpacity="0.22" />
@@ -222,7 +222,7 @@ export function HeroSection() {
               <div className="flex items-center justify-between border-b border-sand/15 pb-3.5">
                 <div>
                   <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-sand/65">
-                    GCC Safety &amp; Career Index
+                    GCC Professional Toolkit
                   </p>
                   <p className="mt-1 text-2xl font-semibold tracking-tight text-sand-light">
                     OSHA · IOSH · NEBOSH
@@ -230,31 +230,31 @@ export function HeroSection() {
                 </div>
                 <span className="inline-flex items-center gap-1.5 rounded border border-sand/25 bg-charcoal-surface px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-sand">
                   <span className="h-1.5 w-1.5 rounded-full bg-electric" />
-                  Phase 1
+                  Resource hub
                 </span>
               </div>
 
               {/* Clean Electric Blue safety KPI curve */}
               <div className="mt-4 rounded border border-sand/15 bg-charcoal/85 p-3.5">
                 <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-wider text-sand/65">
-                  <span>TRIR / LTIFR &amp; Gratuity Reference</span>
+                  <span>Illustrative KPI visual · no live data</span>
                   <span className="text-sand">200k / 1M Hrs</span>
                 </div>
                 <svg
                   viewBox="0 0 320 76"
                   className="mt-2.5 h-16 w-full"
                   role="img"
-                  aria-label="Illustrative safety KPI trend curve"
+                  aria-label="Illustrative KPI trend — not live data"
                 >
                   <defs>
                     <linearGradient id="gulfBlueArea" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0%" stopColor="#2F6BFF" stopOpacity="0.38" />
-                      <stop offset="100%" stopColor="#2F6BFF" stopOpacity="0" />
+                      <stop offset="0%" stopColor="#D8B35A" stopOpacity="0.38" />
+                      <stop offset="100%" stopColor="#D8B35A" stopOpacity="0" />
                     </linearGradient>
                   </defs>
-                  <line x1="0" y1="20" x2="320" y2="20" stroke="#D8CBB3" strokeOpacity="0.1" />
-                  <line x1="0" y1="45" x2="320" y2="45" stroke="#D8CBB3" strokeOpacity="0.1" />
-                  <line x1="0" y1="68" x2="320" y2="68" stroke="#D8CBB3" strokeOpacity="0.14" />
+                  <line x1="0" y1="20" x2="320" y2="20" stroke="#D8B35A" strokeOpacity="0.1" />
+                  <line x1="0" y1="45" x2="320" y2="45" stroke="#D8B35A" strokeOpacity="0.1" />
+                  <line x1="0" y1="68" x2="320" y2="68" stroke="#D8B35A" strokeOpacity="0.14" />
                   <path
                     d="M0 64 L54 58 L112 52 L170 40 L235 28 L320 14 L320 74 L0 74 Z"
                     fill="url(#gulfBlueArea)"
@@ -262,11 +262,11 @@ export function HeroSection() {
                   <path
                     d="M0 64 L54 58 L112 52 L170 40 L235 28 L320 14"
                     fill="none"
-                    stroke="#2F6BFF"
+                    stroke="#D8B35A"
                     strokeWidth="2.2"
                   />
-                  <circle cx="170" cy="40" r="3" fill="#2F6BFF" />
-                  <circle cx="320" cy="14" r="3.5" fill="#D8CBB3" stroke="#2F6BFF" strokeWidth="1.5" />
+                  <circle cx="170" cy="40" r="3" fill="#D8B35A" />
+                  <circle cx="320" cy="14" r="3.5" fill="#D8B35A" stroke="#D8B35A" strokeWidth="1.5" />
                 </svg>
                 <div className="mt-1.5 flex items-center justify-between font-mono text-[10px] uppercase tracking-wider text-sand/55">
                   <span>UAE Law 33</span>
@@ -275,7 +275,7 @@ export function HeroSection() {
                 </div>
               </div>
 
-              {/* 3 quick-launch Phase 1 tool tiles */}
+              {/* 3 quick-launch Resource hub tool tiles */}
               <div className="mt-3.5 grid grid-cols-3 gap-2">
                 <Link
                   href="/tools/cv-builder"
