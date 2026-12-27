@@ -46,6 +46,17 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ ok: false, error: check.error }, { status: 400 });
   }
 
+  if (!isSupabaseConfigured()) {
+    return NextResponse.json(
+      {
+        ok: false,
+        requiresSetup: true,
+        error: "Job submissions are temporarily unavailable until the Gulf Opportunities database is connected. No listing has been saved.",
+      },
+      { status: 503 }
+    );
+  }
+
   const data = check.data;
   const dedupeHash = crypto
     .createHash("sha256")
