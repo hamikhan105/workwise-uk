@@ -4,25 +4,25 @@
 
 @layer base {
   :root {
-    /* AegisHSE Editorial Light Alabaster & Warm Parchment Surface Tokens */
-    --color-canvas: 245 241 232; /* #F5F1E8 */
+    /* Premium navy, white and gold light theme */
+    --color-canvas: 247 249 252; /* #F7F9FC */
     --color-surface: 255 255 255; /* #FFFFFF */
-    --color-surface-alt: 216 203 179; /* #D8CBB3 */
-    --color-ink: 30 30 28; /* #1E1E1C */
-    --color-ink-muted: 92 88 79; /* #5C584F */
-    --color-ink-subtle: 120 115 104;
-    --color-hairline: 30 30 28;
+    --color-surface-alt: 232 238 246; /* #E8EEF6 */
+    --color-ink: 11 30 52; /* #0B1E34 */
+    --color-ink-muted: 72 89 109; /* #48596D */
+    --color-ink-subtle: 112 127 145; /* #707F91 */
+    --color-hairline: 25 53 80; /* #193550 */
     color-scheme: light;
   }
 
   .dark {
-    --color-canvas: 30 30 28; /* #1E1E1C */
-    --color-surface: 41 41 38; /* #292926 */
-    --color-surface-alt: 61 60 55; /* #3D3C37 */
-    --color-ink: 245 241 232; /* #F5F1E8 */
-    --color-ink-muted: 216 203 179; /* #D8CBB3 */
-    --color-ink-subtle: 168 164 154; /* #A8A49A */
-    --color-hairline: 216 203 179;
+    --color-canvas: 6 20 38; /* #061426 */
+    --color-surface: 13 36 60; /* #0D243C */
+    --color-surface-alt: 24 51 77; /* #18334D */
+    --color-ink: 245 248 252; /* #F5F8FC */
+    --color-ink-muted: 198 210 224; /* #C6D2E0 */
+    --color-ink-subtle: 145 163 183; /* #91A3B7 */
+    --color-hairline: 188 206 225; /* #BCCEE1 */
     color-scheme: dark;
   }
 
@@ -42,7 +42,7 @@
   }
 
   :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
-    outline: 2px solid #7aa0ff;
+    outline: 2px solid #D8B35A;
     outline-offset: 2px;
     border-radius: 6px;
   }
@@ -63,15 +63,15 @@
 
   .bg-editorial-grid {
     background-image:
-      linear-gradient(to right, rgba(216, 203, 179, 0.07) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(216, 203, 179, 0.07) 1px, transparent 1px);
+      linear-gradient(to right, rgba(216, 179, 90, 0.08) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(216, 179, 90, 0.08) 1px, transparent 1px);
     background-size: 64px 64px;
   }
 
   .bg-hero-atmosphere {
     background-image:
-      radial-gradient(ellipse 65% 55% at 78% 28%, rgba(216, 203, 179, 0.14), transparent 70%),
-      radial-gradient(ellipse 45% 40% at 88% 72%, rgba(47, 107, 255, 0.14), transparent 72%);
+      radial-gradient(ellipse 65% 55% at 78% 28%, rgba(216, 179, 90, 0.16), transparent 70%),
+      radial-gradient(ellipse 45% 40% at 88% 72%, rgba(30, 74, 115, 0.15), transparent 72%);
   }
 
   .border-hairline-subtle {
@@ -93,7 +93,7 @@
 }
 
 .aegis-skeleton {
-  background: linear-gradient(90deg, #eae3d6 25%, #f6f2ea 50%, #eae3d6 75%);
+  background: linear-gradient(90deg, #e8eef6 25%, #f7f9fc 50%, #e8eef6 75%);
   background-size: 200% 100%;
   animation: aegisShimmer 1.4s ease-in-out infinite;
 }
