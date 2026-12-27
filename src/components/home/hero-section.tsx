@@ -44,14 +44,14 @@ export function HeroSection() {
         >
           <defs>
             <linearGradient id="heroSkyFade" x1="0" y1="0" x2="1" y2="0.4">
-              <stop offset="0%" stopColor="#5B1E34" stopOpacity="1" />
-              <stop offset="48%" stopColor="#5B1E34" stopOpacity="0.45" />
+              <stop offset="0%" stopColor="#173B63" stopOpacity="1" />
+              <stop offset="48%" stopColor="#173B63" stopOpacity="0.45" />
               <stop offset="100%" stopColor="#B8DD3A" stopOpacity="0.16" />
             </linearGradient>
             <linearGradient id="heroBottomFade" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#5B1E34" stopOpacity="0.2" />
-              <stop offset="80%" stopColor="#5B1E34" stopOpacity="0.88" />
-              <stop offset="100%" stopColor="#5B1E34" stopOpacity="1" />
+              <stop offset="0%" stopColor="#173B63" stopOpacity="0.2" />
+              <stop offset="80%" stopColor="#173B63" stopOpacity="0.88" />
+              <stop offset="100%" stopColor="#173B63" stopOpacity="1" />
             </linearGradient>
           </defs>
           <rect width="960" height="640" fill="url(#heroSkyFade)" />
@@ -66,12 +66,12 @@ export function HeroSection() {
             {/* Suspended hoist cables */}
             <path d="M745 173V310M751 173V310" strokeDasharray="3 3" />
             {/* High-rise Gulf spire & industrial framework */}
-            <path d="M700 620V250L718 190L736 250V620" fill="#3A1221" fillOpacity="0.6" />
+            <path d="M700 620V250L718 190L736 250V620" fill="#102C4C" fillOpacity="0.6" />
             <path d="M718 190V110" />
-            <path d="M785 620V295H865V620" fill="#3A1221" fillOpacity="0.65" />
+            <path d="M785 620V295H865V620" fill="#102C4C" fillOpacity="0.65" />
             <path d="M785 335H865M785 375H865M785 415H865M785 455H865M785 495H865" strokeOpacity="0.22" />
             {/* Secondary industrial tower */}
-            <path d="M430 620V340H515V620" fill="#3A1221" fillOpacity="0.55" />
+            <path d="M430 620V340H515V620" fill="#102C4C" fillOpacity="0.55" />
             <path d="M430 380H515M430 420H515M430 460H515M430 500H515" strokeOpacity="0.2" />
             {/* Power/safety lines sweeping across */}
             <path d="M290 280Q560 325 960 235" strokeOpacity="0.22" />
