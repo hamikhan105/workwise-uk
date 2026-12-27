@@ -111,7 +111,7 @@ export function SiteFooter() {
             &copy; {year} {SITE_CONFIG.name}. Serving UAE, Saudi Arabia, Qatar, Oman, Kuwait &amp; Bahrain.
           </p>
           <p className="font-mono text-[11px] uppercase tracking-wider">
-            Anti-Scam Vetted · Zero Candidate Fees
+            Applicant Safety First · Zero Candidate Fees
           </p>
         </div>
       </div>
