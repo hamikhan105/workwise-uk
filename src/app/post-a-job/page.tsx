@@ -10,10 +10,15 @@ import {
   JOB_CATEGORIES,
   JOB_TYPES,
   QUALIFICATION_LEVELS,
+  SITE_CONFIG,
 } from "@/config/site";
 import { Button } from "@/components/ui/button";
 
 export default function PostAJobPage() {
+  const submissionStorageReady = Boolean(
+    process.env.NEXT_PUBLIC_SUPABASE_URL &&
+      process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
+  );
   const [title, setTitle] = useState("");
   const [company, setCompany] = useState("");
   const [country, setCountry] = useState("UAE");
@@ -118,7 +123,7 @@ export default function PostAJobPage() {
   return (
     <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
       <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-ink-subtle">
-        — Employer Submission Portal · 12 GCC Job Sectors
+        — Employer Submission Portal · 15 GCC Job Sectors
       </p>
       <h1 className="mt-2 text-3xl font-semibold tracking-tight text-sand-ink dark:text-sand sm:text-5xl">
         Post a Gulf{" "}
@@ -135,7 +140,22 @@ export default function PostAJobPage() {
         </p>
       </div>
 
-      {status.state === "success" ? (
+      {!submissionStorageReady ? (
+        <div role="status" className="mt-8 rounded-xl border border-sand/50 bg-surface p-6 shadow-sm sm:p-8">
+          <div className="flex items-start gap-3">
+            <ShieldAlert className="mt-0.5 h-5 w-5 shrink-0 text-sand-ink dark:text-sand" aria-hidden="true" />
+            <div>
+              <h2 className="text-base font-semibold text-ink">Employer submissions are temporarily paused</h2>
+              <p className="mt-2 text-sm leading-relaxed text-ink-muted">
+                The secure jobs database is not connected yet, so this site cannot save a vacancy. No form details have been collected or queued. Please contact the employer desk by email instead.
+              </p>
+              <a href={`mailto:${SITE_CONFIG.businessEmail}`} className="mt-4 inline-flex rounded-md bg-charcoal px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-charcoal-elevated">
+                Email the Employer Desk
+              </a>
+            </div>
+          </div>
+        </div>
+      ) : status.state === "success" ? (
         <div
           role="status"
           className="mt-8 rounded-md border border-emerald-500/35 bg-emerald-500/10 p-6"
@@ -239,7 +259,7 @@ export default function PostAJobPage() {
 
             <div>
               <label htmlFor="job-category" className="block text-xs font-medium text-ink">
-                Main Job Category (12 Sectors) *
+                Main Job Category (15 Sectors) *
               </label>
               <select
                 id="job-category"
