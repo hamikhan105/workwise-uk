@@ -28,15 +28,31 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ ok: false, error: check.error }, { status: 400 });
   }
 
-  if (isSupabaseConfigured()) {
-    await supabaseRest("contact_messages", {
-      method: "POST",
-      body: check.data,
-    });
+  if (!isSupabaseConfigured()) {
+    return NextResponse.json(
+      {
+        ok: false,
+        requiresSetup: true,
+        error: "The contact form is temporarily unavailable because secure message storage is not connected. Please contact us using the email addresses shown on this page.",
+      },
+      { status: 503 }
+    );
+  }
+
+  const { error } = await supabaseRest("contact_messages", {
+    method: "POST",
+    body: check.data,
+  });
+
+  if (error) {
+    return NextResponse.json(
+      { ok: false, error: "We could not save your message. Please email our support desk instead." },
+      { status: 503 }
+    );
   }
 
   return NextResponse.json({
     ok: true,
-    message: "Your message has been received by the Gulf Opportunities desk.",
-  });
+    message: "Your message has been securely saved for review by the Gulf Opportunities team.",
+  }, { status: 201 });
 }
