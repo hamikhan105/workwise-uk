@@ -10,26 +10,26 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        // AegisHSE Editorial Palette
+        // Premium Gulf Opportunities navy, white and gold palette
         charcoal: {
-          DEFAULT: "#1E1E1C",
-          deep: "#151513",
-          surface: "#292926",
-          elevated: "#292926",
-          border: "#3D3C37",
+          DEFAULT: "#0A1D34",
+          deep: "#061426",
+          surface: "#102944",
+          elevated: "#173553",
+          border: "#294763",
         },
         sand: {
-          DEFAULT: "#D8CBB3",
-          light: "#F5F1E8",
-          soft: "#EAE2D3",
-          muted: "#A8A49A",
-          ink: "#5C584F",
+          DEFAULT: "#D8B35A",
+          light: "#F4E7C4",
+          soft: "#E9D7A6",
+          muted: "#BBA36B",
+          ink: "#80601D",
         },
         electric: {
-          DEFAULT: "#2F6BFF",
-          hover: "#2457D6",
-          soft: "#7AA0FF",
-          lightLink: "#1A43B8",
+          DEFAULT: "#1E4A73",
+          hover: "#153858",
+          soft: "#E2C477",
+          lightLink: "#1B4B78",
         },
         semantic: {
           success: "#15803D",
@@ -57,11 +57,11 @@ const config: Config = {
         aegis: "8px",
       },
       boxShadow: {
-        "aegis-card": "0 4px 20px rgba(30, 30, 28, 0.06)",
-        "aegis-card-hover": "0 10px 28px rgba(30, 30, 28, 0.11)",
-        "aegis-popover": "0 16px 40px rgba(30, 30, 28, 0.16)",
+        "aegis-card": "0 4px 20px rgba(10, 29, 52, 0.06)",
+        "aegis-card-hover": "0 10px 28px rgba(10, 29, 52, 0.11)",
+        "aegis-popover": "0 16px 40px rgba(10, 29, 52, 0.16)",
         "electric-glow":
-          "0 0 0 1px rgba(47, 107, 255, 0.35), 0 10px 30px -12px rgba(47, 107, 255, 0.45)",
+          "0 0 0 1px rgba(216, 179, 90, 0.35), 0 10px 30px -12px rgba(216, 179, 90, 0.28)",
       },
     },
   },
