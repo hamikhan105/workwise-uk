@@ -47,7 +47,7 @@ export const SITE_CONFIG = {
   seoTitle: "Gulf Opportunities — GCC Careers, HSE Certifications, Safety Tools & Salary Guides",
   description:
     "International recruitment, career development, HSE certifications directory, and practical safety toolkit for UAE, Saudi Arabia, Qatar, Oman, Kuwait, and Bahrain.",
-  domain: process.env.NEXT_PUBLIC_SITE_URL || "https://workwise-uk.vercel.app",
+  domain: process.env.NEXT_PUBLIC_SITE_URL || "https://gulf-opportunities.vercel.app",
   supportEmail: "hello@gulfopportunities.com",
   businessEmail: "partners@gulfopportunities.com",
   location: "Dubai, United Arab Emirates (GCC Regional Desk)",
