@@ -6,6 +6,10 @@ import { SITE_CONFIG } from "@/config/site";
 import { Button } from "@/components/ui/button";
 
 export default function ContactPage() {
+  const contactStorageReady = Boolean(
+    process.env.NEXT_PUBLIC_SUPABASE_URL &&
+      process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
+  );
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [type, setType] = useState<"contact" | "write_for_us" | "service_inquiry" | "data_deletion">("contact");
@@ -95,7 +99,27 @@ export default function ContactPage() {
         </div>
 
         <div className="lg:col-span-8">
-          {status.state === "success" ? (
+          {!contactStorageReady ? (
+            <div role="status" className="rounded-xl border border-sand/50 bg-surface p-6 shadow-sm sm:p-8">
+              <div className="flex items-start gap-3">
+                <Mail className="mt-0.5 h-5 w-5 shrink-0 text-sand-ink dark:text-sand" aria-hidden="true" />
+                <div>
+                  <h2 className="text-base font-semibold text-ink">Contact form temporarily unavailable</h2>
+                  <p className="mt-2 text-sm leading-relaxed text-ink-muted">
+                    Secure message storage is not connected yet. Please use the email addresses below; this page will not collect or submit your message until storage is ready.
+                  </p>
+                  <div className="mt-4 flex flex-col gap-2 text-sm">
+                    <a href={`mailto:${SITE_CONFIG.supportEmail}`} className="font-semibold text-electric hover:underline">
+                      General support: {SITE_CONFIG.supportEmail}
+                    </a>
+                    <a href={`mailto:${SITE_CONFIG.businessEmail}`} className="font-semibold text-electric hover:underline">
+                      Employers: {SITE_CONFIG.businessEmail}
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          ) : status.state === "success" ? (
             <div
               role="status"
               className="rounded-md border border-emerald-500/35 bg-emerald-500/10 p-6"
