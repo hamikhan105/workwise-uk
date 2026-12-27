@@ -5,6 +5,7 @@ import { shouldShowDevSamples } from "@/lib/validation";
 import { getActiveJobs } from "@/lib/jobs-repository";
 import { HeroSection } from "@/components/home/hero-section";
 import { JobCategoriesSection } from "@/components/home/job-categories-section";
+import { IndustryShowcaseSection } from "@/components/home/industry-showcase-section";
 import { LatestJobsSection } from "@/components/home/latest-jobs-section";
 import { ToolsSection } from "@/components/home/tools-section";
 import { ArticlesSection } from "@/components/home/articles-section";
@@ -21,6 +22,7 @@ export default async function HomePage() {
     <>
       <HeroSection />
       <JobCategoriesSection />
+      <IndustryShowcaseSection />
       <LatestJobsSection
         jobs={jobs}
         showDevSamples={source === "dev_samples"}
