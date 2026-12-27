@@ -36,7 +36,7 @@ export function LatestJobsSection({
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
             <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-ink-subtle">
-              — Gulf Job Board · 12 Sectors
+              — Gulf Job Board · 15 Sectors
             </p>
             <h2
               id="latest-jobs-heading"
@@ -55,16 +55,15 @@ export function LatestJobsSection({
           </Link>
         </div>
 
-        {/* 6 GCC Country Filter Tabs */}
+        {/* 6 GCC Country Filter Buttons */}
         <div
-          role="tablist"
+          role="group"
           aria-label="Filter jobs by GCC country"
           className="mt-7 flex flex-wrap gap-2"
         >
           <button
             type="button"
-            role="tab"
-            aria-selected={selectedCountry === "all"}
+            aria-pressed={selectedCountry === "all"}
             onClick={() => setSelectedCountry("all")}
             className={`rounded border px-3 py-1.5 font-mono text-xs uppercase tracking-wider transition-colors ${
               selectedCountry === "all"
@@ -80,8 +79,7 @@ export function LatestJobsSection({
               <button
                 key={country.code}
                 type="button"
-                role="tab"
-                aria-selected={active}
+                aria-pressed={active}
                 onClick={() => setSelectedCountry(country.name)}
                 className={`rounded border px-3 py-1.5 font-mono text-xs uppercase tracking-wider transition-colors ${
                   active
@@ -97,16 +95,16 @@ export function LatestJobsSection({
 
         <div className="mt-7">
           {showDevSamples ? (
-            <DevSampleBanner context="12-sector Gulf sample job listings" />
+            <DevSampleBanner context="15-sector Gulf sample job listings" />
           ) : null}
 
           {visibleJobs.length === 0 ? (
             <EmptyState
-              title="No active HSE openings in this country yet"
-              description="We only publish employer-submitted, admin-verified, or permitted-feed listings with active expiry dates. Employers can post roles directly."
+              title={selectedCountry === "all" ? "No live Gulf job listings yet" : `No live listings in ${selectedCountry} yet`}
+              description="This board only displays active, approved employer or authorized-feed vacancies. We do not present sample or unverified roles as real jobs. Employer publishing will open once secure job storage is connected."
               action={
-                <LinkButton href="/post-a-job" variant="primary" size="md">
-                  Post a Gulf HSE Job
+                <LinkButton href="/contact" variant="outline" size="md">
+                  Contact Employer Desk
                 </LinkButton>
               }
             />
