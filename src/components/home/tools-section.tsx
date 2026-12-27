@@ -27,7 +27,7 @@ export function ToolsSection() {
   return (
     <section
       aria-labelledby="tools-heading"
-      className="border-b border-charcoal/15 bg-sand-soft py-16 text-charcoal sm:py-20"
+      className="border-b border-hairline/30 bg-canvas py-16 text-charcoal sm:py-20"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
@@ -60,11 +60,11 @@ export function ToolsSection() {
               <Link
                 key={tool.slug}
                 href={tool.href}
-                className="group flex flex-col justify-between rounded-md border border-charcoal/20 bg-sand-light p-6 transition-all hover:border-electric"
+                className="group flex flex-col justify-between rounded-md border border-sand/55 bg-surface p-6 transition-all hover:border-electric"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2">
-                    <span className="flex h-9 w-9 items-center justify-center rounded border border-charcoal/15 bg-charcoal text-sand">
+                    <span className="flex h-9 w-9 items-center justify-center rounded border border-sand/45 bg-charcoal text-sand">
                       <Icon className="h-4 w-4" aria-hidden="true" />
                     </span>
                     <span className="rounded bg-charcoal px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-sand">
@@ -84,7 +84,7 @@ export function ToolsSection() {
                   </p>
                 </div>
 
-                <div className="mt-5 border-t border-charcoal/15 pt-4">
+                <div className="mt-5 border-t border-sand/45 pt-4">
                   <ul className="flex flex-wrap gap-1.5">
                     {tool.highlights.map((item) => (
                       <li
