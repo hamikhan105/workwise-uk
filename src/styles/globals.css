@@ -4,24 +4,24 @@
 
 @layer base {
   :root {
-    /* Gulf Opportunities: warm off-white, deep maroon and lime-green */
+    /* Gulf Opportunities: warm off-white, premium deep blue and lime-green */
     --color-canvas: 250 249 245; /* #FAF9F5 */
     --color-surface: 255 255 255; /* #FFFFFF */
     --color-surface-alt: 243 239 233; /* #F3EFE9 */
-    --color-ink: 57 22 36; /* #391624 */
-    --color-ink-muted: 103 76 84; /* #674C54 */
-    --color-ink-subtle: 132 112 117; /* #847075 */
+    --color-ink: 23 50 79; /* #17324F */
+    --color-ink-muted: 76 96 117; /* #4C6075 */
+    --color-ink-subtle: 112 130 147; /* #708293 */
     --color-hairline: 137 171 27; /* #89AB1B - lime accent */
     color-scheme: light;
   }
 
   .dark {
-    --color-canvas: 30 15 22; /* #1E0F16 */
-    --color-surface: 50 24 35; /* #321823 */
-    --color-surface-alt: 66 35 48; /* #422330 */
-    --color-ink: 255 249 244; /* #FFF9F4 */
-    --color-ink-muted: 224 205 211; /* #E0CDD3 */
-    --color-ink-subtle: 188 168 175; /* #BCA8AF */
+    --color-canvas: 13 27 44; /* #0D1B2C */
+    --color-surface: 22 41 61; /* #16293D */
+    --color-surface-alt: 31 53 75; /* #1F354B */
+    --color-ink: 245 249 253; /* #F5F9FD */
+    --color-ink-muted: 204 217 230; /* #CCD9E6 */
+    --color-ink-subtle: 157 176 194; /* #9DB0C2 */
     --color-hairline: 137 171 27; /* #89AB1B */
     color-scheme: dark;
   }
@@ -71,7 +71,7 @@
   .bg-hero-atmosphere {
     background-image:
       radial-gradient(ellipse 65% 55% at 78% 28%, rgba(184, 221, 58, 0.18), transparent 70%),
-      radial-gradient(ellipse 45% 40% at 88% 72%, rgba(91, 30, 52, 0.14), transparent 72%);
+      radial-gradient(ellipse 45% 40% at 88% 72%, rgba(23, 59, 99, 0.14), transparent 72%);
   }
 
   .border-hairline-subtle {
@@ -128,7 +128,7 @@
 
 .industry-3d-card:hover {
   transform: perspective(1200px) rotateX(2deg) rotateY(-2deg) translateY(-8px) translateZ(12px);
-  box-shadow: 0 28px 70px -28px rgba(58, 18, 33, 0.5);
+  box-shadow: 0 28px 70px -28px rgba(10, 35, 61, 0.5);
 }
 
 .industry-3d-card:hover .industry-3d-card__image {
