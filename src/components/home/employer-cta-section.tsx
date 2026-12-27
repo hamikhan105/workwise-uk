@@ -4,7 +4,7 @@ import { LinkButton } from "@/components/ui/button";
 const EMPLOYER_POINTS = [
   "Reach OSHA, IOSH, and NEBOSH-qualified HSE talent across all 6 GCC states",
   "Direct employer apply links with click analytics, duplicate filtering & auto-expiry",
-  "Zero fees charged to job seekers — strict anti-scam verification on every post",
+  "Zero fees for job seekers — moderation and applicant-fee checks before publication",
 ];
 
 export function EmployerCtaSection() {
@@ -24,7 +24,7 @@ export function EmployerCtaSection() {
               id="employer-cta-heading"
               className="mt-4 text-3xl font-semibold leading-tight text-sand sm:text-4xl"
             >
-              Hire verified safety leaders{" "}
+              Find skilled safety professionals{" "}
               <em className="font-serif font-normal italic text-sand-light">
                 without recruitment noise.
               </em>
