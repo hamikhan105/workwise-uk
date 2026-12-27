@@ -30,7 +30,7 @@ export function PhaseStubPage({
           </span>
           <span className="inline-flex items-center gap-1.5 rounded-sm border border-electric/35 bg-electric/10 px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-electric dark:text-electric-soft">
             <Layers className="h-3 w-3" aria-hidden="true" />
-            Scheduled for {phase}
+            Coming Soon · {phase}
           </span>
         </div>
 
@@ -41,7 +41,7 @@ export function PhaseStubPage({
 
         <div className="mt-8 border-t border-hairline/15 pt-6">
           <h2 className="font-mono text-xs uppercase tracking-[0.14em] text-ink-muted">
-            Included in {phase}
+            Planned for {phase}
           </h2>
           <ul className="mt-3 grid grid-cols-1 gap-2.5 text-sm text-ink-subtle sm:grid-cols-2">
             {plannedItems.map((item) => (
