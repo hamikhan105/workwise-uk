@@ -4,25 +4,25 @@
 
 @layer base {
   :root {
-    /* Premium navy, white and gold light theme */
-    --color-canvas: 247 249 252; /* #F7F9FC */
+    /* Gulf Opportunities: warm off-white, deep maroon and lime-green */
+    --color-canvas: 250 249 245; /* #FAF9F5 */
     --color-surface: 255 255 255; /* #FFFFFF */
-    --color-surface-alt: 232 238 246; /* #E8EEF6 */
-    --color-ink: 11 30 52; /* #0B1E34 */
-    --color-ink-muted: 72 89 109; /* #48596D */
-    --color-ink-subtle: 112 127 145; /* #707F91 */
-    --color-hairline: 25 53 80; /* #193550 */
+    --color-surface-alt: 243 239 233; /* #F3EFE9 */
+    --color-ink: 57 22 36; /* #391624 */
+    --color-ink-muted: 103 76 84; /* #674C54 */
+    --color-ink-subtle: 132 112 117; /* #847075 */
+    --color-hairline: 137 171 27; /* #89AB1B - lime accent */
     color-scheme: light;
   }
 
   .dark {
-    --color-canvas: 6 20 38; /* #061426 */
-    --color-surface: 13 36 60; /* #0D243C */
-    --color-surface-alt: 24 51 77; /* #18334D */
-    --color-ink: 245 248 252; /* #F5F8FC */
-    --color-ink-muted: 198 210 224; /* #C6D2E0 */
-    --color-ink-subtle: 145 163 183; /* #91A3B7 */
-    --color-hairline: 188 206 225; /* #BCCEE1 */
+    --color-canvas: 30 15 22; /* #1E0F16 */
+    --color-surface: 50 24 35; /* #321823 */
+    --color-surface-alt: 66 35 48; /* #422330 */
+    --color-ink: 255 249 244; /* #FFF9F4 */
+    --color-ink-muted: 224 205 211; /* #E0CDD3 */
+    --color-ink-subtle: 188 168 175; /* #BCA8AF */
+    --color-hairline: 137 171 27; /* #89AB1B */
     color-scheme: dark;
   }
 
@@ -42,7 +42,7 @@
   }
 
   :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
-    outline: 2px solid #D8B35A;
+    outline: 2px solid #B8DD3A;
     outline-offset: 2px;
     border-radius: 6px;
   }
@@ -63,15 +63,15 @@
 
   .bg-editorial-grid {
     background-image:
-      linear-gradient(to right, rgba(216, 179, 90, 0.08) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(216, 179, 90, 0.08) 1px, transparent 1px);
+      linear-gradient(to right, rgba(184, 221, 58, 0.11) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(184, 221, 58, 0.11) 1px, transparent 1px);
     background-size: 64px 64px;
   }
 
   .bg-hero-atmosphere {
     background-image:
-      radial-gradient(ellipse 65% 55% at 78% 28%, rgba(216, 179, 90, 0.16), transparent 70%),
-      radial-gradient(ellipse 45% 40% at 88% 72%, rgba(30, 74, 115, 0.15), transparent 72%);
+      radial-gradient(ellipse 65% 55% at 78% 28%, rgba(184, 221, 58, 0.18), transparent 70%),
+      radial-gradient(ellipse 45% 40% at 88% 72%, rgba(91, 30, 52, 0.14), transparent 72%);
   }
 
   .border-hairline-subtle {
@@ -93,7 +93,7 @@
 }
 
 .aegis-skeleton {
-  background: linear-gradient(90deg, #e8eef6 25%, #f7f9fc 50%, #e8eef6 75%);
+  background: linear-gradient(90deg, #F3EFE9 25%, #FAF9F5 50%, #F3EFE9 75%);
   background-size: 200% 100%;
   animation: aegisShimmer 1.4s ease-in-out infinite;
 }
