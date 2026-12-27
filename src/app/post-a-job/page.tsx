@@ -343,10 +343,10 @@ export default function PostAJobPage() {
                     key={cert}
                     type="button"
                     onClick={() => toggleCert(cert)}
-                    className={`rounded border px-2.5 py-1 text-xs transition-colors ${
+                    className={`rounded border px-2.5 py-1 text-xs font-medium transition-colors ${
                       selected
-                        ? "border-electric bg-electric text-white"
-                        : "border-hairline/25 bg-canvas text-ink-muted hover:text-ink"
+                        ? "border-maroon bg-maroon text-white"
+                        : "border-maroon/25 bg-maroon-light/60 text-maroon hover:bg-maroon hover:text-white dark:border-maroon-soft/35 dark:bg-maroon/20 dark:text-[#F9D6DD]"
                     }`}
                   >
                     {cert}

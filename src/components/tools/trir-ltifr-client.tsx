@@ -169,10 +169,10 @@ export function TrirLtifrClient() {
               <button
                 type="button"
                 onClick={() => setLtifrBase(1000000)}
-                className={`rounded border px-3 py-2 text-xs font-medium ${
+                className={`rounded border px-3 py-2 text-xs font-medium transition-colors ${
                   ltifrBase === 1000000
-                    ? "border-electric bg-electric text-white"
-                    : "border-hairline/25 bg-canvas text-ink-muted"
+                    ? "border-maroon bg-maroon text-white"
+                    : "border-maroon/25 bg-maroon-light/70 text-maroon hover:bg-maroon hover:text-white dark:border-maroon-soft/35 dark:bg-maroon/20 dark:text-[#F9D6DD]"
                 }`}
               >
                 1,000,000 hrs (GCC / IOGP)
@@ -180,10 +180,10 @@ export function TrirLtifrClient() {
               <button
                 type="button"
                 onClick={() => setLtifrBase(200000)}
-                className={`rounded border px-3 py-2 text-xs font-medium ${
+                className={`rounded border px-3 py-2 text-xs font-medium transition-colors ${
                   ltifrBase === 200000
-                    ? "border-electric bg-electric text-white"
-                    : "border-hairline/25 bg-canvas text-ink-muted"
+                    ? "border-maroon bg-maroon text-white"
+                    : "border-maroon/25 bg-maroon-light/70 text-maroon hover:bg-maroon hover:text-white dark:border-maroon-soft/35 dark:bg-maroon/20 dark:text-[#F9D6DD]"
                 }`}
               >
                 200,000 hrs (OSHA)

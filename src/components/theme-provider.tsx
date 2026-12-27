@@ -11,10 +11,10 @@ interface ThemeContextValue {
 }
 
 const ThemeContext = createContext<ThemeContextValue | null>(null);
-const STORAGE_KEY = "gulf-opportunities-theme";
+const STORAGE_KEY = "gulf-opportunities-theme-v2";
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [theme, setThemeState] = useState<ThemeMode>("dark");
+  const [theme, setThemeState] = useState<ThemeMode>("light");
 
   useEffect(() => {
     try {
@@ -23,10 +23,11 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
         setThemeState(saved);
         document.documentElement.classList.toggle("dark", saved === "dark");
       } else {
-        document.documentElement.classList.add("dark");
+        setThemeState("light");
+        document.documentElement.classList.remove("dark");
       }
     } catch {
-      document.documentElement.classList.add("dark");
+      document.documentElement.classList.remove("dark");
     }
   }, []);
 

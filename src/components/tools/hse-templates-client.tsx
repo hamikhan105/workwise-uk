@@ -160,11 +160,15 @@ export function HseTemplatesClient() {
             onClick={() => handleSelect(tpl)}
             className={`w-full rounded-md border p-4 text-left transition-colors ${
               tpl.id === selectedId
-                ? "border-electric bg-surface text-ink"
-                : "border-hairline/20 bg-surface/60 text-ink-muted hover:border-hairline/40 hover:text-ink"
+                ? "border-maroon bg-maroon text-white shadow-sm"
+                : "border-maroon/25 bg-maroon-light/60 text-maroon hover:border-maroon hover:bg-maroon/10 dark:border-maroon-soft/35 dark:bg-maroon/20 dark:text-[#F9D6DD]"
             }`}
           >
-            <p className="font-mono text-[10px] uppercase tracking-wider text-sand-ink dark:text-sand">
+            <p
+              className={`font-mono text-[10px] uppercase tracking-wider ${
+                tpl.id === selectedId ? "text-white/80" : "text-maroon/80 dark:text-[#F9D6DD]/80"
+              }`}
+            >
               {tpl.category}
             </p>
             <p className="mt-1 text-sm font-semibold">{tpl.title}</p>

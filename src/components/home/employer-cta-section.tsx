@@ -1,76 +1,131 @@
+import Image from "next/image";
 import { ArrowRight, Building2, CheckCircle2, ShieldAlert } from "lucide-react";
 import { LinkButton } from "@/components/ui/button";
+import { Tilt3DCard } from "@/components/ui/tilt-3d-card";
+import { ScrollReveal } from "@/components/ui/scroll-reveal";
 
 const EMPLOYER_POINTS = [
-  "Reach OSHA, IOSH, and NEBOSH-qualified HSE talent across all 6 GCC states",
-  "Direct employer apply links with click analytics, duplicate filtering & auto-expiry",
-  "Zero fees for job seekers — moderation and applicant-fee checks before publication",
+  {
+    lead: "Qualified GCC Talent:",
+    text: "Reach OSHA, IOSH, NEBOSH, DHA, and engineering professionals across all 6 Gulf states.",
+  },
+  {
+    lead: "Direct & Measurable Hiring:",
+    text: "Direct employer application links with click analytics, duplicate filtering, and automatic expiry.",
+  },
+  {
+    lead: "Strict Zero-Fee Policy:",
+    text: "Zero fees charged to job seekers — backed by mandatory anti-scam moderation on every post.",
+  },
 ];
 
 export function EmployerCtaSection() {
   return (
     <section
       aria-labelledby="employer-cta-heading"
-      className="border-b border-hairline/15 bg-charcoal py-16 text-sand-light sm:py-20"
+      className="bg-canvas py-14 sm:py-16"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 items-center gap-10 rounded-md border border-sand/20 bg-charcoal-surface p-8 sm:p-10 lg:grid-cols-12 lg:p-12">
-          <div className="lg:col-span-7">
-            <div className="inline-flex items-center gap-2 rounded border border-sand/25 bg-charcoal px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-sand">
-              <Building2 className="h-3.5 w-3.5 text-sand" aria-hidden="true" />
-              For GCC Employers &amp; Contractors
-            </div>
-            <h2
-              id="employer-cta-heading"
-              className="mt-4 text-3xl font-semibold leading-tight text-sand sm:text-4xl"
-            >
-              Find skilled safety professionals{" "}
-              <em className="font-serif font-normal italic text-sand-light">
-                without recruitment noise.
-              </em>
-            </h2>
-            <p className="mt-4 max-w-xl text-sm leading-relaxed text-sand/80 sm:text-base">
-              Submit real HSE vacancies in UAE, Saudi Arabia, Qatar, Oman, Kuwait, or Bahrain. Every listing passes moderation before going live.
-            </p>
-            <ul className="mt-6 space-y-2.5 text-sm text-sand/90">
-              {EMPLOYER_POINTS.map((point) => (
-                <li key={point} className="flex items-start gap-2.5">
-                  <CheckCircle2
-                    className="mt-0.5 h-4 w-4 shrink-0 text-sand"
-                    aria-hidden="true"
-                  />
-                  <span>{point}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
+        <ScrollReveal>
+          <div className="section-blue-royal relative overflow-hidden rounded-2xl border border-blue-300/30 p-7 text-white sm:p-10 lg:p-12">
+            <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-editorial-grid opacity-35" />
 
-          <div className="flex flex-col gap-3 border-t border-sand/15 pt-6 lg:col-span-5 lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0">
-            <div className="rounded border border-sand/20 bg-charcoal p-4 text-xs leading-relaxed text-sand/80">
-              <p className="flex items-center gap-1.5 font-mono uppercase tracking-wider text-sand">
-                <ShieldAlert className="h-3.5 w-3.5" aria-hidden="true" />
-                Applicant Protection Guarantee
-              </p>
-              <p className="mt-1.5">
-                Gulf Opportunities strictly prohibits applicant fees. Employers must confirm zero candidate fees during job submission.
-              </p>
-            </div>
-            <div className="mt-2 flex flex-col gap-3">
-              <LinkButton href="/post-a-job" variant="primary" size="lg">
-                Post a Gulf HSE Job
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </LinkButton>
-              <LinkButton
-                href="/services"
-                variant="outline"
-                size="lg"
-                className="border-sand/30 bg-transparent text-sand-light hover:border-sand/60 hover:bg-charcoal"
-              >
-                Explore Employer &amp; Career Services
-              </LinkButton>
+            <div className="relative grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
+              <div className="lg:col-span-7">
+                <div className="topic-badge-dark">
+                  <Building2 className="h-3.5 w-3.5 text-[#F6C85F]" aria-hidden="true" />
+                  <span>For GCC Employers &amp; Contractors</span>
+                </div>
+
+                <h2
+                  id="employer-cta-heading"
+                  className="mt-4 text-3xl font-bold leading-tight text-white sm:text-4xl"
+                >
+                  Hire verified safety &amp; technical leaders{" "}
+                  <span className="topic-highlight-dark">
+                    <em className="font-serif font-normal italic">
+                      without recruitment noise.
+                    </em>
+                  </span>
+                </h2>
+
+                <p className="mt-4 max-w-xl text-sm leading-relaxed text-blue-100/95 sm:text-base">
+                  Submit genuine vacancies in{" "}
+                  <strong className="font-bold text-white">
+                    UAE, Saudi Arabia, Qatar, Oman, Kuwait, or Bahrain
+                  </strong>
+                  . Every job listing passes <strong className="font-bold text-white">human moderation</strong> before going live to keep our board trusted and high-converting.
+                </p>
+
+                <ul className="mt-6 space-y-3 text-sm text-blue-50">
+                  {EMPLOYER_POINTS.map((point) => (
+                    <li key={point.lead} className="flex items-start gap-2.5">
+                      <CheckCircle2
+                        className="mt-0.5 h-4 w-4 shrink-0 text-[#F6C85F]"
+                        aria-hidden="true"
+                      />
+                      <span>
+                        <strong className="font-bold text-white">{point.lead}</strong> {point.text}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+
+                <div className="mt-7 flex flex-wrap gap-3">
+                  <LinkButton href="/post-a-job" variant="secondary" size="lg">
+                    Post a Gulf Job
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  </LinkButton>
+                  <LinkButton
+                    href="/services"
+                    variant="outline"
+                    size="lg"
+                    className="border-blue-200/40 bg-white/10 text-white backdrop-blur-sm hover:border-white/75 hover:bg-white/20"
+                  >
+                    Explore Employer Services
+                  </LinkButton>
+                </div>
+              </div>
+
+              <div className="perspective-stage flex flex-col gap-4 lg:col-span-5">
+                <Tilt3DCard maxTilt={6} className="rounded-xl">
+                  <div className="img-3d-frame relative aspect-[16/10] w-full overflow-hidden rounded-xl border border-blue-200/35">
+                    <Image
+                      src="/images/jobs-corporate-hiring.jpg"
+                      alt="GCC employer reviewing candidate credentials during a modern corporate interview"
+                      fill
+                      sizes="(max-width: 1024px) 100vw, 40vw"
+                      className="object-cover"
+                    />
+                    <div
+                      aria-hidden="true"
+                      className="absolute inset-0 bg-gradient-to-t from-[#08214A]/85 via-transparent to-transparent"
+                    />
+                    <div className="absolute bottom-3 left-3 right-3">
+                      <span className="inline-block rounded-full bg-maroon/95 px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-white">
+                        Direct Employer Hiring
+                      </span>
+                      <p className="mt-1 text-sm font-bold text-white">
+                        Connect directly with certified GCC candidates
+                      </p>
+                    </div>
+                  </div>
+                </Tilt3DCard>
+
+                <div className="rounded-xl border border-blue-200/25 bg-[#071D42]/85 p-4 text-xs leading-relaxed text-blue-100/90 backdrop-blur-sm">
+                  <p className="flex items-center gap-1.5 font-mono font-bold uppercase tracking-wider text-white">
+                    <ShieldAlert className="h-4 w-4 text-[#F6C85F]" aria-hidden="true" />
+                    Applicant Protection Guarantee
+                  </p>
+                  <p className="mt-1.5">
+                    <strong className="font-bold text-white">Gulf Opportunities strictly prohibits applicant fees.</strong>{" "}
+                    Every employer must confirm <strong className="font-bold text-white">zero candidate charges</strong> before submitting a vacancy.
+                  </p>
+                </div>
+              </div>
             </div>
           </div>
-        </div>
+        </ScrollReveal>
       </div>
     </section>
   );

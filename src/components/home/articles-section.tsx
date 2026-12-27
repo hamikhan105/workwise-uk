@@ -2,6 +2,8 @@ import Link from "next/link";
 import { ArrowRight, BookOpen, ShieldAlert } from "lucide-react";
 import type { GulfArticle } from "@/data/gulf-samples";
 import { DevSampleBanner, EmptyState } from "@/components/ui/states";
+import { TopicHeader } from "@/components/ui/section-header";
+import { ScrollReveal } from "@/components/ui/scroll-reveal";
 
 interface ArticlesSectionProps {
   articles: GulfArticle[];
@@ -17,95 +19,99 @@ export function ArticlesSection({
   return (
     <section
       aria-labelledby="articles-heading"
-      className="border-b border-hairline/15 bg-canvas py-16 sm:py-20"
+      className="bg-canvas py-14 sm:py-16"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-          <div>
-            <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-ink-subtle">
-              — HSE Editorial &amp; Compliance Desk
-            </p>
-            <h2
-              id="articles-heading"
-              className="mt-2 text-3xl font-semibold tracking-tight text-sand-ink dark:text-sand sm:text-4xl"
-            >
-              Gulf labor law, certifications &amp;{" "}
-              <em className="font-serif font-normal italic text-ink">safety guides.</em>
-            </h2>
-          </div>
-          <Link
-            href="/blog"
-            className="text-sm font-medium text-electric hover:text-electric-hover"
-          >
-            Read all articles →
-          </Link>
-        </div>
-
-        <div className="mt-7">
-          {showDevSamples ? (
-            <DevSampleBanner context="sample HSE articles" />
-          ) : null}
-
-          {visibleArticles.length === 0 ? (
-            <EmptyState
-              title="Articles publishing soon"
-              description="Our Gulf labor law, OSHA/IOSH/NEBOSH guidance, and anti-scam checklists are being prepared."
-            />
-          ) : (
-            <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
-              {visibleArticles.map((article) => (
-                <article
-                  key={article.slug}
-                  className="flex flex-col justify-between rounded-md border border-hairline/15 bg-surface p-6 transition-colors hover:border-hairline/35"
+        <ScrollReveal>
+          <div className="section-blue-3d rounded-2xl p-6 sm:p-8 lg:p-10">
+            <TopicHeader
+              headingId="articles-heading"
+              eyebrow="HSE Editorial & Compliance Desk"
+              titlePrefix="Gulf labor law, certifications &"
+              highlightedTopic="safety guides."
+              description={
+                <>
+                  Evidence-backed career playbooks covering{" "}
+                  <strong className="font-bold text-gulfblue-deep dark:text-white">
+                    UAE Gratuity Law, NEBOSH vs IOSH vs OSHA comparisons
+                  </strong>
+                  , <strong className="font-bold text-gulfblue-deep dark:text-white">TRIR/LTIFR metrics</strong>, and{" "}
+                  <strong className="font-bold text-maroon dark:text-maroon-soft">anti-scam protection checklists</strong>.
+                </>
+              }
+              action={
+                <Link
+                  href="/blog"
+                  className="tab-maroon-3d-active inline-flex items-center gap-1.5 rounded-lg px-4 py-2 text-xs font-bold"
                 >
-                  <div>
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="rounded bg-surface-alt px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-ink-muted">
-                        {article.category}
-                      </span>
-                      <span className="font-mono text-[10px] uppercase tracking-wider text-ink-subtle">
-                        {article.readTime} · Updated {article.updatedAt}
-                      </span>
-                    </div>
+                  Read all articles
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+              }
+            />
 
-                    <h3 className="mt-4 text-xl font-semibold leading-snug text-ink">
-                      <Link
-                        href={`/blog/${article.slug}`}
-                        className="hover:text-electric"
-                      >
-                        {article.title}
-                      </Link>
-                    </h3>
+            <div className="mt-8">
+              {showDevSamples ? (
+                <DevSampleBanner context="sample HSE articles" />
+              ) : null}
 
-                    <p className="mt-2.5 text-sm leading-relaxed text-ink-muted">
-                      {article.excerpt}
-                    </p>
-                  </div>
+              {visibleArticles.length === 0 ? (
+                <EmptyState
+                  title="Articles publishing soon"
+                  description="Our Gulf labor law, OSHA/IOSH/NEBOSH guidance, and anti-scam checklists are being prepared."
+                />
+              ) : (
+                <div className="perspective-stage grid grid-cols-1 gap-5 md:grid-cols-2">
+                  {visibleArticles.map((article) => (
+                    <article
+                      key={article.slug}
+                      className="card-3d group flex flex-col justify-between rounded-xl p-6"
+                    >
+                      <div>
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <span className="rounded-full border border-maroon/25 bg-maroon-light px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-maroon dark:border-maroon-soft/35 dark:bg-maroon/30 dark:text-[#FFD6DE]">
+                            {article.category}
+                          </span>
+                          <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-ink-subtle">
+                            {article.readTime} · Updated {article.updatedAt}
+                          </span>
+                        </div>
 
-                  <div className="mt-5 space-y-3 border-t border-hairline/15 pt-4">
-                    <p className="flex items-start gap-1.5 text-[11px] text-ink-subtle">
-                      <ShieldAlert className="mt-0.5 h-3.5 w-3.5 shrink-0 text-sand-ink dark:text-sand" aria-hidden="true" />
-                      <span>{article.disclaimer}</span>
-                    </p>
-                    <div className="flex items-center justify-between text-xs text-ink-subtle">
-                      <span className="inline-flex items-center gap-1.5">
-                        <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
-                        {article.author}
-                      </span>
-                      <Link
-                        href={`/blog/${article.slug}`}
-                        className="inline-flex items-center gap-1 font-medium text-electric hover:text-electric-hover"
-                      >
-                        Read guide
-                        <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                      </Link>
-                    </div>
-                  </div>
-                </article>
-              ))}
+                        <h3 className="mt-4 text-xl font-bold leading-snug text-gulfblue-deep transition-colors group-hover:text-maroon dark:text-white dark:group-hover:text-maroon-soft">
+                          <Link href={`/blog/${article.slug}`}>{article.title}</Link>
+                        </h3>
+
+                        <p className="mt-2.5 text-sm leading-relaxed text-ink-muted">
+                          {article.excerpt}
+                        </p>
+                      </div>
+
+                      <div className="mt-5 space-y-3 border-t border-gulfblue-border/75 pt-4 dark:border-hairline/15">
+                        <p className="flex items-start gap-1.5 text-[11px] text-ink-subtle">
+                          <ShieldAlert className="mt-0.5 h-3.5 w-3.5 shrink-0 text-gulfblue-mid dark:text-blue-300" aria-hidden="true" />
+                          <span>{article.disclaimer}</span>
+                        </p>
+                        <div className="flex items-center justify-between text-xs text-ink-subtle">
+                          <span className="inline-flex items-center gap-1.5 font-medium">
+                            <BookOpen className="h-3.5 w-3.5 text-gulfblue-mid" aria-hidden="true" />
+                            {article.author}
+                          </span>
+                          <Link
+                            href={`/blog/${article.slug}`}
+                            className="inline-flex items-center gap-1 font-bold text-maroon transition-colors hover:text-gulfblue-deep dark:text-maroon-soft"
+                          >
+                            Read guide
+                            <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                          </Link>
+                        </div>
+                      </div>
+                    </article>
+                  ))}
+                </div>
+              )}
             </div>
-          )}
-        </div>
+          </div>
+        </ScrollReveal>
       </div>
     </section>
   );

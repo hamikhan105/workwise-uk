@@ -9,6 +9,7 @@ import {
   SALARY_GUIDE_METADATA,
   type ExperienceBand,
 } from "@/data/salary-guide";
+import { TopicHeader } from "@/components/ui/section-header";
 
 const CATEGORIES = Array.from(new Set(GCC_SALARY_BENCHMARKS.map((b) => b.category)));
 const EXPERIENCE_BANDS: ExperienceBand[] = [
@@ -41,170 +42,206 @@ export function SalaryGuideClient() {
   );
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
-      <div className="border-b border-hairline/15 pb-8">
-        <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-ink-subtle">
-          — Indicative GCC Compensation Reference · Updated {SALARY_GUIDE_METADATA.lastUpdated}
-        </p>
-        <h1 className="mt-2 text-3xl font-semibold tracking-tight text-sand-ink dark:text-sand sm:text-5xl">
-          GCC salary{" "}
-          <em className="font-serif font-normal italic text-ink">guide.</em>
-        </h1>
-        <p className="mt-3 max-w-2xl text-sm leading-relaxed text-ink-muted">
-          Compare estimated monthly compensation ranges across UAE, Saudi Arabia, Qatar, Oman, Kuwait, and Bahrain in local currencies (AED, SAR, QAR, OMR, KWD, BHD) and USD reference equivalents.
-        </p>
-      </div>
+    <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-12 lg:px-8">
+      <div className="section-blue-3d rounded-2xl p-6 sm:p-8 lg:p-10">
+        <TopicHeader
+          as="h1"
+          eyebrow={`Indicative GCC Compensation Reference · Updated ${SALARY_GUIDE_METADATA.lastUpdated}`}
+          titlePrefix="GCC salary"
+          highlightedTopic="guide."
+          description={
+            <>
+              Compare estimated{" "}
+              <strong className="font-bold text-gulfblue-deep dark:text-white">
+                monthly compensation ranges
+              </strong>{" "}
+              across <strong className="font-bold text-gulfblue-deep dark:text-white">UAE, Saudi Arabia, Qatar, Oman, Kuwait, and Bahrain</strong> in local currencies (
+              <strong className="font-bold text-maroon dark:text-maroon-soft">AED, SAR, QAR, OMR, KWD, BHD</strong>) and USD reference equivalents.
+            </>
+          }
+        />
 
-      {/* Prominent Estimate & Methodology Notice */}
-      <div className="mt-6 flex items-start gap-3 rounded-md border border-amber-500/35 bg-amber-500/10 p-5 text-xs leading-relaxed text-ink-muted">
-        <Info className="mt-0.5 h-4 w-4 shrink-0 text-amber-500" aria-hidden="true" />
-        <div>
-          <p className="font-semibold text-ink">
-            Estimated Market Benchmarks — Not Guaranteed Offers
-          </p>
-          <p className="mt-1">{SALARY_GUIDE_METADATA.sourceAndMethodology}</p>
-        </div>
-      </div>
-
-      {/* 6-Country Side-by-Side Comparison (Mid-Level HSE) */}
-      <section className="mt-8">
-        <h2 className="text-xl font-semibold text-sand-ink dark:text-sand">
-          6-Country Comparison: Mid-Level HSE Roles (3–6 Years Experience — Estimated)
-        </h2>
-        <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {hseComparison.map((row) => (
-            <div
-              key={row.id}
-              className="rounded-md border border-hairline/20 bg-surface p-5"
+        {/* Quick Country Maroon Tabs */}
+        <div className="mt-6 flex flex-wrap gap-2" role="tablist" aria-label="Filter salary guide by country">
+          <button
+            type="button"
+            role="tab"
+            aria-selected={country === "All"}
+            onClick={() => setCountry("All")}
+            className={`rounded-lg px-3.5 py-1.5 font-mono text-xs font-bold uppercase tracking-wider ${
+              country === "All" ? "tab-maroon-3d-active" : "tab-maroon-3d"
+            }`}
+          >
+            All 6 GCC
+          </button>
+          {GCC_COUNTRIES.map((c) => (
+            <button
+              key={c.code}
+              type="button"
+              role="tab"
+              aria-selected={country === c.name}
+              onClick={() => setCountry(c.name)}
+              className={`rounded-lg px-3.5 py-1.5 font-mono text-xs font-bold uppercase tracking-wider ${
+                country === c.name ? "tab-maroon-3d-active" : "tab-maroon-3d"
+              }`}
             >
-              <div className="flex items-center justify-between">
-                <span className="font-semibold text-ink">{row.country}</span>
-                <span className="rounded bg-canvas px-2 py-0.5 font-mono text-[10px] uppercase text-ink-subtle">
-                  {row.currency} · Estimate
-                </span>
-              </div>
-              <p className="mt-2 font-mono text-xl font-semibold text-ink">
-                {row.monthlyMin.toLocaleString("en-US")}–{row.monthlyMax.toLocaleString("en-US")}{" "}
-                {row.currency}
-                <span className="text-xs font-normal text-ink-subtle"> / mo</span>
-              </p>
-              <p className="mt-1 font-mono text-xs text-ink-subtle">
-                Approx. ${row.usdApproxMin.toLocaleString("en-US")}–$
-                {row.usdApproxMax.toLocaleString("en-US")} USD / mo
-              </p>
-              <p className="mt-2 text-xs text-ink-muted">{row.notes}</p>
-            </div>
+              {c.name} ({c.currency})
+            </button>
           ))}
         </div>
-      </section>
 
-      {/* Filter Controls */}
-      <section
-        aria-label="Filter salary estimates"
-        className="mt-10 rounded-md border border-hairline/20 bg-surface p-5"
-      >
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+        {/* Prominent Estimate & Methodology Notice */}
+        <div className="mt-6 flex items-start gap-3 rounded-xl border border-amber-500/35 bg-amber-500/10 p-5 text-xs leading-relaxed text-ink-muted">
+          <Info className="mt-0.5 h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400" aria-hidden="true" />
           <div>
-            <label htmlFor="sal-country" className="block text-xs font-medium text-ink">
-              GCC Country
-            </label>
-            <select
-              id="sal-country"
-              value={country}
-              onChange={(e) => setCountry(e.target.value)}
-              className="mt-1 h-10 w-full rounded border border-hairline/25 bg-canvas px-3 text-sm text-ink"
-            >
-              <option value="All">All 6 GCC Countries</option>
-              {GCC_COUNTRIES.map((c) => (
-                <option key={c.code} value={c.name}>{c.name} ({c.currency})</option>
-              ))}
-            </select>
-          </div>
-          <div>
-            <label htmlFor="sal-category" className="block text-xs font-medium text-ink">
-              Professional Sector
-            </label>
-            <select
-              id="sal-category"
-              value={category}
-              onChange={(e) => setCategory(e.target.value)}
-              className="mt-1 h-10 w-full rounded border border-hairline/25 bg-canvas px-3 text-sm text-ink"
-            >
-              <option value="All">All Sectors</option>
-              {CATEGORIES.map((cat) => (
-                <option key={cat} value={cat}>{cat}</option>
-              ))}
-            </select>
-          </div>
-          <div>
-            <label htmlFor="sal-exp" className="block text-xs font-medium text-ink">
-              Experience Level
-            </label>
-            <select
-              id="sal-exp"
-              value={experience}
-              onChange={(e) => setExperience(e.target.value)}
-              className="mt-1 h-10 w-full rounded border border-hairline/25 bg-canvas px-3 text-sm text-ink"
-            >
-              <option value="All">All Experience Levels</option>
-              {EXPERIENCE_BANDS.map((exp) => (
-                <option key={exp} value={exp}>{exp}</option>
-              ))}
-            </select>
+            <p className="font-bold text-ink">
+              Estimated Market Benchmarks — Not Guaranteed Offers
+            </p>
+            <p className="mt-1">{SALARY_GUIDE_METADATA.sourceAndMethodology}</p>
           </div>
         </div>
-      </section>
 
-      {/* Detailed Table */}
-      <div className="mt-6 overflow-x-auto rounded-md border border-hairline/20 bg-surface">
-        <table className="w-full min-w-[720px] text-left text-sm">
-          <thead className="border-b border-hairline/20 bg-canvas font-mono text-[11px] uppercase tracking-wider text-ink-subtle">
-            <tr>
-              <th className="px-4 py-3">Country</th>
-              <th className="px-4 py-3">Role &amp; Sector</th>
-              <th className="px-4 py-3">Experience</th>
-              <th className="px-4 py-3">Estimated Monthly Range</th>
-              <th className="px-4 py-3">Approx. USD / Mo</th>
-              <th className="px-4 py-3">Market Context</th>
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-hairline/15">
-            {filtered.map((row) => (
-              <tr key={row.id} className="hover:bg-canvas/50">
-                <td className="px-4 py-3.5 font-medium text-ink">{row.country}</td>
-                <td className="px-4 py-3.5">
-                  <p className="font-semibold text-ink">{row.roleTitle}</p>
-                  <p className="text-xs text-ink-subtle">{row.category}</p>
-                </td>
-                <td className="px-4 py-3.5 text-xs text-ink-muted">{row.experience}</td>
-                <td className="px-4 py-3.5 font-mono text-xs font-semibold text-ink">
+        {/* 6-Country Side-by-Side Comparison (Mid-Level HSE) */}
+        <section className="mt-8">
+          <h2 className="text-xl font-bold text-gulfblue-deep dark:text-white">
+            <span className="topic-highlight">6-Country Comparison:</span> Mid-Level HSE Roles (3–6 Years Experience — Estimated)
+          </h2>
+          <div className="perspective-stage mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {hseComparison.map((row) => (
+              <div
+                key={row.id}
+                className="card-3d rounded-xl p-5"
+              >
+                <div className="flex items-center justify-between">
+                  <span className="text-base font-bold text-gulfblue-deep dark:text-white">{row.country}</span>
+                  <span className="rounded-full bg-maroon-light px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase text-maroon dark:bg-maroon/30 dark:text-[#FFD6DE]">
+                    {row.currency} · Estimate
+                  </span>
+                </div>
+                <p className="mt-2.5 font-mono text-xl font-bold text-ink">
                   {row.monthlyMin.toLocaleString("en-US")}–{row.monthlyMax.toLocaleString("en-US")}{" "}
                   {row.currency}
-                </td>
-                <td className="px-4 py-3.5 font-mono text-xs text-ink-muted">
-                  ${row.usdApproxMin.toLocaleString("en-US")}–$
-                  {row.usdApproxMax.toLocaleString("en-US")}
-                </td>
-                <td className="px-4 py-3.5 text-xs text-ink-subtle">{row.notes}</td>
-              </tr>
+                  <span className="text-xs font-normal text-ink-subtle"> / mo</span>
+                </p>
+                <p className="mt-1 font-mono text-xs font-semibold text-gulfblue-mid dark:text-blue-300">
+                  Approx. ${row.usdApproxMin.toLocaleString("en-US")}–$
+                  {row.usdApproxMax.toLocaleString("en-US")} USD / mo
+                </p>
+                <p className="mt-2 text-xs text-ink-muted">{row.notes}</p>
+              </div>
             ))}
-          </tbody>
-        </table>
-      </div>
+          </div>
+        </section>
 
-      <div className="mt-8 flex flex-col justify-between gap-4 rounded-md border border-hairline/20 bg-surface p-5 text-xs text-ink-muted sm:flex-row sm:items-center">
-        <p className="flex items-start gap-2">
-          <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-sand-ink dark:text-sand" aria-hidden="true" />
-          <span>
-            Estimating end-of-service payout in the UAE? Remember statutory gratuity is calculated on <strong>basic salary only</strong> (excluding housing &amp; transport allowances).
-          </span>
-        </p>
-        <Link
-          href="/tools/uae-gratuity-calculator"
-          className="shrink-0 font-semibold text-electric hover:underline"
+        {/* Filter Controls */}
+        <section
+          aria-label="Filter salary estimates"
+          className="mt-8 rounded-xl border border-gulfblue-border bg-surface/95 p-5 shadow-sm dark:border-hairline/20"
         >
-          Open UAE Gratuity Calculator →
-        </Link>
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+            <div>
+              <label htmlFor="sal-country" className="block text-xs font-bold text-gulfblue-deep dark:text-blue-100">
+                GCC Country
+              </label>
+              <select
+                id="sal-country"
+                value={country}
+                onChange={(e) => setCountry(e.target.value)}
+                className="mt-1 h-10 w-full rounded-lg border border-gulfblue-border bg-canvas px-3 text-sm text-ink focus:border-maroon focus:outline-none dark:border-hairline/25"
+              >
+                <option value="All">All 6 GCC Countries</option>
+                {GCC_COUNTRIES.map((c) => (
+                  <option key={c.code} value={c.name}>{c.name} ({c.currency})</option>
+                ))}
+              </select>
+            </div>
+            <div>
+              <label htmlFor="sal-category" className="block text-xs font-bold text-gulfblue-deep dark:text-blue-100">
+                Professional Sector
+              </label>
+              <select
+                id="sal-category"
+                value={category}
+                onChange={(e) => setCategory(e.target.value)}
+                className="mt-1 h-10 w-full rounded-lg border border-gulfblue-border bg-canvas px-3 text-sm text-ink focus:border-maroon focus:outline-none dark:border-hairline/25"
+              >
+                <option value="All">All Sectors</option>
+                {CATEGORIES.map((cat) => (
+                  <option key={cat} value={cat}>{cat}</option>
+                ))}
+              </select>
+            </div>
+            <div>
+              <label htmlFor="sal-exp" className="block text-xs font-bold text-gulfblue-deep dark:text-blue-100">
+                Experience Level
+              </label>
+              <select
+                id="sal-exp"
+                value={experience}
+                onChange={(e) => setExperience(e.target.value)}
+                className="mt-1 h-10 w-full rounded-lg border border-gulfblue-border bg-canvas px-3 text-sm text-ink focus:border-maroon focus:outline-none dark:border-hairline/25"
+              >
+                <option value="All">All Experience Levels</option>
+                {EXPERIENCE_BANDS.map((exp) => (
+                  <option key={exp} value={exp}>{exp}</option>
+                ))}
+              </select>
+            </div>
+          </div>
+        </section>
+
+        {/* Detailed Table */}
+        <div className="mt-6 overflow-x-auto rounded-xl border border-gulfblue-border bg-surface shadow-sm dark:border-hairline/20">
+          <table className="w-full min-w-[720px] text-left text-sm">
+            <thead className="border-b border-gulfblue-border bg-gulfblue-deep font-mono text-[11px] font-bold uppercase tracking-wider text-white">
+              <tr>
+                <th className="px-4 py-3.5">Country</th>
+                <th className="px-4 py-3.5">Role &amp; Sector</th>
+                <th className="px-4 py-3.5">Experience</th>
+                <th className="px-4 py-3.5">Estimated Monthly Range</th>
+                <th className="px-4 py-3.5">Approx. USD / Mo</th>
+                <th className="px-4 py-3.5">Market Context</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-gulfblue-border/60 dark:divide-hairline/15">
+              {filtered.map((row) => (
+                <tr key={row.id} className="transition-colors hover:bg-gulfblue-mist/70 dark:hover:bg-canvas/50">
+                  <td className="px-4 py-3.5 font-bold text-gulfblue-deep dark:text-white">{row.country}</td>
+                  <td className="px-4 py-3.5">
+                    <p className="font-bold text-ink">{row.roleTitle}</p>
+                    <p className="text-xs font-medium text-maroon dark:text-maroon-soft">{row.category}</p>
+                  </td>
+                  <td className="px-4 py-3.5 text-xs font-semibold text-ink-muted">{row.experience}</td>
+                  <td className="px-4 py-3.5 font-mono text-xs font-bold text-gulfblue-deep dark:text-white">
+                    {row.monthlyMin.toLocaleString("en-US")}–{row.monthlyMax.toLocaleString("en-US")}{" "}
+                    {row.currency}
+                  </td>
+                  <td className="px-4 py-3.5 font-mono text-xs font-semibold text-ink-muted">
+                    ${row.usdApproxMin.toLocaleString("en-US")}–$
+                    {row.usdApproxMax.toLocaleString("en-US")}
+                  </td>
+                  <td className="px-4 py-3.5 text-xs text-ink-subtle">{row.notes}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        <div className="mt-8 flex flex-col justify-between gap-4 rounded-xl border border-gulfblue-border bg-surface p-5 text-xs text-ink-muted shadow-sm dark:border-hairline/20 sm:flex-row sm:items-center">
+          <p className="flex items-start gap-2">
+            <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-maroon dark:text-maroon-soft" aria-hidden="true" />
+            <span>
+              Estimating end-of-service payout in the UAE? Remember statutory gratuity is calculated on{" "}
+              <strong className="font-bold text-ink">basic salary only</strong> (excluding housing &amp; transport allowances).
+            </span>
+          </p>
+          <Link
+            href="/tools/uae-gratuity-calculator"
+            className="tab-maroon-3d-active shrink-0 rounded-lg px-4 py-2 font-bold"
+          >
+            Open UAE Gratuity Calculator →
+          </Link>
+        </div>
       </div>
     </div>
   );

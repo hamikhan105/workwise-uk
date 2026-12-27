@@ -7,6 +7,8 @@ import { GCC_COUNTRIES } from "@/config/site";
 import type { PlatformJob } from "@/lib/jobs-repository";
 import { DevSampleBanner, EmptyState } from "@/components/ui/states";
 import { LinkButton } from "@/components/ui/button";
+import { TopicHeader } from "@/components/ui/section-header";
+import { ScrollReveal } from "@/components/ui/scroll-reveal";
 
 interface LatestJobsSectionProps {
   jobs: PlatformJob[];
@@ -30,154 +32,161 @@ export function LatestJobsSection({
   return (
     <section
       aria-labelledby="latest-jobs-heading"
-      className="border-b border-hairline/15 bg-canvas py-16 sm:py-20"
+      className="bg-canvas py-14 sm:py-16"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-          <div>
-            <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-ink-subtle">
-              — Gulf Job Board · 15 Sectors
-            </p>
-            <h2
-              id="latest-jobs-heading"
-              className="mt-2 text-3xl font-semibold tracking-tight text-sand-ink dark:text-sand sm:text-4xl"
-            >
-              Latest openings across the{" "}
-              <em className="font-serif font-normal italic text-ink">Gulf.</em>
-            </h2>
-          </div>
-          <Link
-            href="/jobs"
-            className="inline-flex items-center gap-1.5 text-sm font-medium text-electric hover:text-electric-hover"
-          >
-            <span>Filter all jobs</span>
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </Link>
-        </div>
-
-        {/* 6 GCC Country Filter Buttons */}
-        <div
-          role="group"
-          aria-label="Filter jobs by GCC country"
-          className="mt-7 flex flex-wrap gap-2"
-        >
-          <button
-            type="button"
-            aria-pressed={selectedCountry === "all"}
-            onClick={() => setSelectedCountry("all")}
-            className={`rounded border px-3 py-1.5 font-mono text-xs uppercase tracking-wider transition-colors ${
-              selectedCountry === "all"
-                ? "border-electric bg-electric text-white"
-                : "border-hairline/20 bg-surface text-ink-muted hover:border-hairline/40 hover:text-ink"
-            }`}
-          >
-            All GCC
-          </button>
-          {GCC_COUNTRIES.map((country) => {
-            const active = selectedCountry === country.name;
-            return (
-              <button
-                key={country.code}
-                type="button"
-                aria-pressed={active}
-                onClick={() => setSelectedCountry(country.name)}
-                className={`rounded border px-3 py-1.5 font-mono text-xs uppercase tracking-wider transition-colors ${
-                  active
-                    ? "border-electric bg-electric text-white"
-                    : "border-hairline/20 bg-surface text-ink-muted hover:border-hairline/40 hover:text-ink"
-                }`}
-              >
-                {country.name}
-              </button>
-            );
-          })}
-        </div>
-
-        <div className="mt-7">
-          {showDevSamples ? (
-            <DevSampleBanner context="15-sector Gulf sample job listings" />
-          ) : null}
-
-          {visibleJobs.length === 0 ? (
-            <EmptyState
-              title={selectedCountry === "all" ? "No live Gulf job listings yet" : `No live listings in ${selectedCountry} yet`}
-              description="This board only displays active, approved employer or authorized-feed vacancies. We do not present sample or unverified roles as real jobs. Employer publishing will open once secure job storage is connected."
+        <ScrollReveal>
+          <div className="section-blue-3d rounded-2xl p-6 sm:p-8 lg:p-10">
+            <TopicHeader
+              headingId="latest-jobs-heading"
+              eyebrow="Gulf Job Board · 15 Active Sectors"
+              titlePrefix="Latest openings across the"
+              highlightedTopic="Gulf."
+              description={
+                <>
+                  Filter active openings by country. Every listing is screened for{" "}
+                  <strong className="font-bold text-gulfblue-deep dark:text-white">
+                    zero candidate fees
+                  </strong>{" "}
+                  and clear <strong className="font-bold text-gulfblue-deep dark:text-white">qualification &amp; salary transparency</strong>.
+                </>
+              }
               action={
-                <LinkButton href="/contact" variant="outline" size="md">
-                  Contact Employer Desk
-                </LinkButton>
+                <Link
+                  href="/jobs"
+                  className="btn-3d inline-flex items-center gap-1.5 rounded-lg border border-gulfblue-mid bg-gulfblue px-4 py-2 text-xs font-bold text-white hover:bg-gulfblue-deep"
+                >
+                  <span>Filter all jobs</span>
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
               }
             />
-          ) : (
-            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-              {visibleJobs.map((job) => (
-                <article
-                  key={job.id}
-                  className="group flex flex-col justify-between rounded-md border border-hairline/15 bg-surface p-5 transition-colors hover:border-electric/50"
-                >
-                  <div>
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <div className="flex flex-wrap items-center gap-1.5">
-                        <span className="rounded bg-surface-alt px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-ink-muted">
-                          {job.categoryLabel}
-                        </span>
-                        {job.isFeatured ? (
-                          <span className="rounded border border-sand/40 bg-sand/15 px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-sand-ink dark:text-sand">
-                            Featured
-                          </span>
-                        ) : null}
-                      </div>
-                      {job.isSample ? (
-                        <span className="rounded border border-hairline/25 bg-canvas px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-ink-subtle">
-                          Sample Listing
-                        </span>
-                      ) : job.isVerifiedEmployer ? (
-                        <span className="rounded border border-emerald-500/35 bg-emerald-500/10 px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
-                          Verified Employer
-                        </span>
-                      ) : null}
-                    </div>
 
-                    <h3 className="mt-3 text-xl font-semibold leading-snug text-ink group-hover:text-electric">
-                      <Link href={`/jobs/${job.slug}`}>{job.title}</Link>
-                    </h3>
-
-                    <p className="mt-1 text-sm text-ink-muted">{job.company}</p>
-
-                    <div className="mt-3 flex flex-wrap gap-1.5">
-                      {job.certificates.map((cert) => (
-                        <span
-                          key={cert}
-                          className="inline-flex items-center gap-1 rounded border border-hairline/15 bg-canvas px-2 py-0.5 text-[11px] text-ink-muted"
-                        >
-                          <ShieldCheck className="h-3 w-3 text-sand-ink dark:text-sand" aria-hidden="true" />
-                          {cert}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-hairline/15 pt-4 text-xs text-ink-subtle">
-                    <div className="flex flex-wrap items-center gap-4">
-                      <span className="inline-flex items-center gap-1">
-                        <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
-                        {job.city}, {job.country}
-                      </span>
-                      <span className="inline-flex items-center gap-1">
-                        <Briefcase className="h-3.5 w-3.5" aria-hidden="true" />
-                        {job.experienceLevel}
-                      </span>
-                    </div>
-                    <span className="font-mono font-medium text-ink">
-                      {job.salaryMin.toLocaleString("en-US")}–{job.salaryMax.toLocaleString("en-US")}{" "}
-                      {job.salaryCurrency}/mo
-                    </span>
-                  </div>
-                </article>
-              ))}
+            {/* 6 GCC Country Filter Tabs (3D Maroon Tabs) */}
+            <div
+              role="tablist"
+              aria-label="Filter jobs by GCC country"
+              className="mt-7 flex flex-wrap gap-2.5"
+            >
+              <button
+                type="button"
+                role="tab"
+                aria-selected={selectedCountry === "all"}
+                onClick={() => setSelectedCountry("all")}
+                className={`rounded-lg px-3.5 py-2 font-mono text-xs font-bold uppercase tracking-wider ${
+                  selectedCountry === "all" ? "tab-maroon-3d-active" : "tab-maroon-3d"
+                }`}
+              >
+                All GCC
+              </button>
+              {GCC_COUNTRIES.map((country) => {
+                const active = selectedCountry === country.name;
+                return (
+                  <button
+                    key={country.code}
+                    type="button"
+                    role="tab"
+                    aria-selected={active}
+                    onClick={() => setSelectedCountry(country.name)}
+                    className={`rounded-lg px-3.5 py-2 font-mono text-xs font-bold uppercase tracking-wider ${
+                      active ? "tab-maroon-3d-active" : "tab-maroon-3d"
+                    }`}
+                  >
+                    {country.name}
+                  </button>
+                );
+              })}
             </div>
-          )}
-        </div>
+
+            <div className="mt-7">
+              {showDevSamples ? (
+                <DevSampleBanner context="15-sector Gulf sample job listings" />
+              ) : null}
+
+              {visibleJobs.length === 0 ? (
+                <EmptyState
+                  title="No active openings in this country yet"
+                  description="We only publish employer-submitted, admin-verified, or permitted-feed listings with active expiry dates. Employers can post roles directly."
+                  action={
+                    <LinkButton href="/post-a-job" variant="secondary" size="md">
+                      Post a Gulf Job
+                    </LinkButton>
+                  }
+                />
+              ) : (
+                <div className="perspective-stage grid grid-cols-1 gap-5 md:grid-cols-2">
+                  {visibleJobs.map((job) => (
+                    <article
+                      key={job.id}
+                      className="card-3d group flex flex-col justify-between rounded-xl p-5 sm:p-6"
+                    >
+                      <div>
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <div className="flex flex-wrap items-center gap-1.5">
+                            <span className="rounded-md bg-gulfblue-soft px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-gulfblue-deep dark:bg-surface-alt dark:text-blue-200">
+                              {job.categoryLabel}
+                            </span>
+                            {job.isFeatured ? (
+                              <span className="rounded-md border border-maroon/30 bg-maroon-light px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-maroon dark:border-maroon-soft/35 dark:bg-maroon/30 dark:text-[#FFD6DE]">
+                                Featured
+                              </span>
+                            ) : null}
+                          </div>
+                          {job.isSample ? (
+                            <span className="rounded-md border border-hairline/25 bg-canvas px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-ink-subtle">
+                              Sample Listing
+                            </span>
+                          ) : job.isVerifiedEmployer ? (
+                            <span className="rounded-md border border-emerald-500/35 bg-emerald-500/10 px-2 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
+                              Verified Employer
+                            </span>
+                          ) : null}
+                        </div>
+
+                        <h3 className="mt-3 text-xl font-bold leading-snug text-gulfblue-deep transition-colors group-hover:text-maroon dark:text-white dark:group-hover:text-maroon-soft">
+                          <Link href={`/jobs/${job.slug}`}>{job.title}</Link>
+                        </h3>
+
+                        <p className="mt-1 text-sm font-semibold text-ink-muted">{job.company}</p>
+
+                        <div className="mt-3.5 flex flex-wrap gap-1.5">
+                          {job.certificates.map((cert) => (
+                            <span
+                              key={cert}
+                              className="inline-flex items-center gap-1 rounded-md border border-gulfblue-border/80 bg-canvas px-2.5 py-0.5 text-[11px] font-semibold text-gulfblue-deep dark:border-hairline/20 dark:text-blue-100"
+                            >
+                              <ShieldCheck className="h-3 w-3 text-maroon dark:text-maroon-soft" aria-hidden="true" />
+                              {cert}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+
+                      <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-gulfblue-border/75 pt-4 text-xs text-ink-subtle dark:border-hairline/15">
+                        <div className="flex flex-wrap items-center gap-4 font-medium">
+                          <span className="inline-flex items-center gap-1 text-ink-muted">
+                            <MapPin className="h-3.5 w-3.5 text-gulfblue-mid" aria-hidden="true" />
+                            <strong className="font-semibold text-ink">
+                              {job.city}, {job.country}
+                            </strong>
+                          </span>
+                          <span className="inline-flex items-center gap-1">
+                            <Briefcase className="h-3.5 w-3.5 text-gulfblue-mid" aria-hidden="true" />
+                            {job.experienceLevel}
+                          </span>
+                        </div>
+                        <span className="rounded-md bg-gulfblue-soft px-2.5 py-1 font-mono text-xs font-bold text-gulfblue-deep dark:bg-surface-alt dark:text-white">
+                          {job.salaryMin.toLocaleString("en-US")}–{job.salaryMax.toLocaleString("en-US")}{" "}
+                          {job.salaryCurrency}/mo
+                        </span>
+                      </div>
+                    </article>
+                  ))}
+                </div>
+              )}
+            </div>
+          </div>
+        </ScrollReveal>
       </div>
     </section>
   );

@@ -11,6 +11,8 @@ import { ToolsSection } from "@/components/home/tools-section";
 import { ArticlesSection } from "@/components/home/articles-section";
 import { EmployerCtaSection } from "@/components/home/employer-cta-section";
 import { NewsletterSection } from "@/components/home/newsletter-section";
+import { TopicHeader } from "@/components/ui/section-header";
+import { ScrollReveal } from "@/components/ui/scroll-reveal";
 
 export const dynamic = "force-dynamic";
 
@@ -31,93 +33,102 @@ export default async function HomePage() {
       {/* Core Knowledge Pillars: Certifications, HSE Learning Center & GCC Salary Guide */}
       <section
         aria-labelledby="career-pillars-heading"
-        className="border-b border-hairline/15 bg-surface/40 py-16 sm:py-20"
+        className="bg-canvas py-14 sm:py-16"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="max-w-2xl">
-            <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-ink-subtle">
-              — Career &amp; HSE Professional Resources
-            </p>
-            <h2
-              id="career-pillars-heading"
-              className="mt-2 text-3xl font-semibold tracking-tight text-sand-ink dark:text-sand sm:text-4xl"
-            >
-              Certifications, learning &amp;{" "}
-              <em className="font-serif font-normal italic text-ink">salary intelligence.</em>
-            </h2>
-          </div>
+          <ScrollReveal>
+            <div className="section-blue-3d rounded-2xl p-6 sm:p-8 lg:p-10">
+              <TopicHeader
+                headingId="career-pillars-heading"
+                eyebrow="Career & HSE Professional Resources"
+                titlePrefix="Certifications, learning &"
+                highlightedTopic="salary intelligence."
+                description={
+                  <>
+                    Everything you need to advance faster in the Gulf: <strong className="font-bold text-gulfblue-deep dark:text-white">verified credential guides</strong>,{" "}
+                    <strong className="font-bold text-gulfblue-deep dark:text-white">practical interview prep</strong>, and{" "}
+                    <strong className="font-bold text-gulfblue-deep dark:text-white">country-by-country salary benchmarks</strong>.
+                  </>
+                }
+              />
 
-          <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-3">
-            <Link
-              href="/certifications"
-              className="group flex flex-col justify-between rounded-md border border-hairline/20 bg-surface p-6 transition-colors hover:border-electric"
-            >
-              <div>
-                <span className="flex h-10 w-10 items-center justify-center rounded border border-hairline/20 bg-canvas text-sand-ink dark:text-sand">
-                  <Award className="h-5 w-5" aria-hidden="true" />
+              <div className="perspective-stage mt-8 grid grid-cols-1 gap-5 md:grid-cols-3">
+                <Link
+                  href="/certifications"
+                  className="card-3d group flex flex-col justify-between rounded-xl p-6"
+                >
+                  <div>
+                    <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-gulfblue-border bg-gulfblue text-white shadow-md transition-transform duration-300 group-hover:scale-110 group-hover:bg-maroon">
+                      <Award className="h-5 w-5" aria-hidden="true" />
+                    </span>
+                    <h3 className="mt-4 text-xl font-bold text-gulfblue-deep transition-colors group-hover:text-maroon dark:text-white dark:group-hover:text-maroon-soft">
+                      HSE Certifications Directory
+                    </h3>
+                    <p className="mt-2 text-sm leading-relaxed text-ink-muted">
+                      Neutral, accurate guides for <strong className="font-bold text-ink">NEBOSH IGC, NEBOSH Diploma, IOSH Managing Safely, OSHA 10/30/510/511, ASP/CSP, ISO 45001</strong>, First Aid, Fire Safety &amp; Risk Assessment — with official awarding body links.
+                    </p>
+                  </div>
+                  <div className="mt-5 flex items-center justify-between border-t border-gulfblue-border/75 pt-4 text-xs font-bold text-maroon dark:border-hairline/15 dark:text-maroon-soft">
+                    <span>Explore 10 certifications</span>
+                    <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
+                  </div>
+                </Link>
+
+                <Link
+                  href="/learning"
+                  className="card-3d group flex flex-col justify-between rounded-xl p-6"
+                >
+                  <div>
+                    <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-gulfblue-border bg-gulfblue text-white shadow-md transition-transform duration-300 group-hover:scale-110 group-hover:bg-maroon">
+                      <BookOpen className="h-5 w-5" aria-hidden="true" />
+                    </span>
+                    <h3 className="mt-4 text-xl font-bold text-gulfblue-deep transition-colors group-hover:text-maroon dark:text-white dark:group-hover:text-maroon-soft">
+                      HSE Learning Center
+                    </h3>
+                    <p className="mt-2 text-sm leading-relaxed text-ink-muted">
+                      Master <strong className="font-bold text-ink">Safety Officer interview Q&amp;A</strong>,{" "}
+                      <strong className="font-bold text-ink">Risk Assessment, Permit to Work (PTW), Method Statements (RAMS)</strong>, Toolbox Talks, searchable HSE abbreviations, and <strong className="font-bold text-ink">GCC regulations</strong>.
+                    </p>
+                  </div>
+                  <div className="mt-5 flex items-center justify-between border-t border-gulfblue-border/75 pt-4 text-xs font-bold text-maroon dark:border-hairline/15 dark:text-maroon-soft">
+                    <span>Open Learning Center</span>
+                    <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
+                  </div>
+                </Link>
+
+                <Link
+                  href="/salary-guide"
+                  className="card-3d group flex flex-col justify-between rounded-xl p-6"
+                >
+                  <div>
+                    <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-gulfblue-border bg-gulfblue text-white shadow-md transition-transform duration-300 group-hover:scale-110 group-hover:bg-maroon">
+                      <Banknote className="h-5 w-5" aria-hidden="true" />
+                    </span>
+                    <h3 className="mt-4 text-xl font-bold text-gulfblue-deep transition-colors group-hover:text-maroon dark:text-white dark:group-hover:text-maroon-soft">
+                      GCC Salary Guide
+                    </h3>
+                    <p className="mt-2 text-sm leading-relaxed text-ink-muted">
+                      Transparently labeled <strong className="font-bold text-ink">monthly salary benchmarks</strong> across{" "}
+                      <strong className="font-bold text-ink">UAE, Saudi Arabia, Qatar, Oman, Kuwait, and Bahrain</strong> by sector and seniority — complete with methodology notes.
+                    </p>
+                  </div>
+                  <div className="mt-5 flex items-center justify-between border-t border-gulfblue-border/75 pt-4 text-xs font-bold text-maroon dark:border-hairline/15 dark:text-maroon-soft">
+                    <span>Compare GCC salaries</span>
+                    <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
+                  </div>
+                </Link>
+              </div>
+
+              <div className="mt-7 flex items-start gap-2.5 rounded-xl border border-gulfblue-border/80 bg-surface/90 px-4 py-3 text-xs text-ink-muted dark:border-hairline/20">
+                <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-maroon dark:text-maroon-soft" aria-hidden="true" />
+                <span>
+                  <strong className="font-bold text-ink">Independent Career &amp; HSE Platform:</strong>{" "}
+                  We <strong className="font-bold text-ink">never sell certificates</strong>,{" "}
+                  <strong className="font-bold text-ink">never charge applicants</strong>, and never mark employers as verified without completed checks.
                 </span>
-                <h3 className="mt-4 text-xl font-semibold text-ink group-hover:text-electric">
-                  HSE Certifications Directory
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-ink-muted">
-                  Complete neutral guides for NEBOSH IGC, NEBOSH Diploma, IOSH Managing Safely, OSHA 10/30/510/511, ASP/CSP, ISO 45001, First Aid, Fire Safety &amp; Risk Assessment — with official awarding body links.
-                </p>
               </div>
-              <div className="mt-5 flex items-center justify-between border-t border-hairline/15 pt-4 text-xs font-semibold text-electric">
-                <span>Explore 10 certifications</span>
-                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-              </div>
-            </Link>
-
-            <Link
-              href="/learning"
-              className="group flex flex-col justify-between rounded-md border border-hairline/20 bg-surface p-6 transition-colors hover:border-electric"
-            >
-              <div>
-                <span className="flex h-10 w-10 items-center justify-center rounded border border-hairline/20 bg-canvas text-sand-ink dark:text-sand">
-                  <BookOpen className="h-5 w-5" aria-hidden="true" />
-                </span>
-                <h3 className="mt-4 text-xl font-semibold text-ink group-hover:text-electric">
-                  HSE Learning Center
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-ink-muted">
-                  Interview Q&amp;A for Safety Officers, Risk Assessment, Permit to Work (PTW), Method Statement (RAMS), Toolbox Talk guides, searchable HSE abbreviations dictionary, and GCC regulations.
-                </p>
-              </div>
-              <div className="mt-5 flex items-center justify-between border-t border-hairline/15 pt-4 text-xs font-semibold text-electric">
-                <span>Open Learning Center</span>
-                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-              </div>
-            </Link>
-
-            <Link
-              href="/salary-guide"
-              className="group flex flex-col justify-between rounded-md border border-hairline/20 bg-surface p-6 transition-colors hover:border-electric"
-            >
-              <div>
-                <span className="flex h-10 w-10 items-center justify-center rounded border border-hairline/20 bg-canvas text-sand-ink dark:text-sand">
-                  <Banknote className="h-5 w-5" aria-hidden="true" />
-                </span>
-                <h3 className="mt-4 text-xl font-semibold text-ink group-hover:text-electric">
-                  GCC Salary Guide
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-ink-muted">
-                  Transparently labeled market salary benchmarks across UAE, Saudi Arabia, Qatar, Oman, Kuwait, and Bahrain by sector and seniority with methodology notes.
-                </p>
-              </div>
-              <div className="mt-5 flex items-center justify-between border-t border-hairline/15 pt-4 text-xs font-semibold text-electric">
-                <span>Compare GCC salaries</span>
-                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-              </div>
-            </Link>
-          </div>
-
-          <div className="mt-6 flex items-center gap-2 text-xs text-ink-subtle">
-            <ShieldCheck className="h-4 w-4 shrink-0 text-sand-ink dark:text-sand" aria-hidden="true" />
-            <span>
-              Gulf Opportunities is an independent career &amp; HSE information platform. We never sell certificates, never charge applicants, and never label employers verified without completed checks.
-            </span>
-          </div>
+            </div>
+          </ScrollReveal>
         </div>
       </section>
 

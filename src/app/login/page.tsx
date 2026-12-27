@@ -178,7 +178,7 @@ export default function LoginPage() {
       <div
         role="tablist"
         aria-label="Authentication mode"
-        className="mt-6 grid grid-cols-4 gap-1.5 rounded-md border border-hairline/20 bg-surface p-1"
+        className="mt-6 grid grid-cols-4 gap-1.5 rounded-md border border-maroon/25 bg-maroon-light/60 p-1 dark:border-maroon-soft/30 dark:bg-surface"
       >
         {(
           [
@@ -199,8 +199,8 @@ export default function LoginPage() {
             }}
             className={`rounded px-2 py-2 text-xs font-medium transition-colors ${
               mode === tab.id
-                ? "bg-electric text-white"
-                : "text-ink-muted hover:text-ink"
+                ? "bg-maroon text-white shadow-sm"
+                : "text-maroon hover:bg-maroon/10 dark:text-[#F9D6DD] dark:hover:bg-maroon/30"
             }`}
           >
             {tab.label}

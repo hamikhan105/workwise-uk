@@ -8,7 +8,9 @@ import {
   Building2,
   CheckCircle2,
   Clock,
+  FileDown,
   Lock,
+  Pencil,
   ShieldAlert,
   ShieldCheck,
   Trash2,
@@ -85,6 +87,12 @@ export default function EmployerDashboardPage() {
   // Verification form
   const [tradeLicenseRef, setTradeLicenseRef] = useState("");
   const [verifNotes, setVerifNotes] = useState("");
+
+  // Inline Job Editor
+  const [editingJobId, setEditingJobId] = useState<string | null>(null);
+  const [editTitle, setEditTitle] = useState("");
+  const [editCity, setEditCity] = useState("");
+  const [editExpiresAt, setEditExpiresAt] = useState("");
 
   const loadPortal = useCallback(async () => {
     setLoading(true);
@@ -213,6 +221,49 @@ export default function EmployerDashboardPage() {
     await loadPortal();
   };
 
+  const handleSaveJobEdit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!editingJobId) return;
+    setNotice(null);
+    setErrorMsg(null);
+    const res = await fetch("/api/employer/dashboard", {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        action: "update_job",
+        jobId: editingJobId,
+        title: editTitle,
+        city: editCity,
+        expiresAt: editExpiresAt,
+      }),
+    });
+    const json = (await res.json()) as { ok?: boolean; error?: string };
+    if (!res.ok || !json.ok) {
+      setErrorMsg(json.error || "Could not update job.");
+      return;
+    }
+    setEditingJobId(null);
+    setNotice("Job listing updated.");
+    await loadPortal();
+  };
+
+  const handleViewCv = async (applicationId: string) => {
+    setErrorMsg(null);
+    try {
+      const res = await fetch(`/api/employer/cv/${encodeURIComponent(applicationId)}`, {
+        cache: "no-store",
+      });
+      const json = (await res.json()) as { ok?: boolean; signedUrl?: string; error?: string };
+      if (!res.ok || !json.ok || !json.signedUrl) {
+        setErrorMsg(json.error || "Unable to open candidate CV.");
+        return;
+      }
+      window.open(json.signedUrl, "_blank", "noopener,noreferrer");
+    } catch {
+      setErrorMsg("Network error requesting signed CV link.");
+    }
+  };
+
   if (loading) {
     return (
       <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
@@ -303,10 +354,10 @@ export default function EmployerDashboardPage() {
                 setNotice(null);
                 setErrorMsg(null);
               }}
-              className={`inline-flex items-center gap-1.5 rounded-md border px-3 py-2 text-xs font-medium ${
+              className={`inline-flex items-center gap-1.5 rounded-md border px-3 py-2 text-xs font-medium transition-colors ${
                 tab === item.id
-                  ? "border-electric bg-electric text-white"
-                  : "border-hairline/20 bg-surface text-ink-muted hover:text-ink"
+                  ? "border-maroon bg-maroon text-white shadow-sm"
+                  : "border-maroon/25 bg-maroon-light/70 text-maroon hover:border-maroon hover:bg-maroon hover:text-white dark:border-maroon-soft/35 dark:bg-maroon/20 dark:text-[#F9D6DD]"
               }`}
             >
               <Icon className="h-3.5 w-3.5" aria-hidden="true" />
@@ -506,38 +557,95 @@ export default function EmployerDashboardPage() {
               {data.jobs.map((job) => (
                 <div
                   key={job.id}
-                  className="flex flex-wrap items-center justify-between gap-3 rounded-md border border-hairline/20 bg-surface p-4"
+                  className="rounded-md border border-hairline/20 bg-surface p-4"
                 >
-                  <div>
-                    <Link href={`/jobs/${job.slug}`} className="font-semibold text-ink hover:text-electric">
-                      {job.title}
-                    </Link>
-                    <p className="text-xs text-ink-muted">
-                      {job.city}, {job.country} · Expires {job.expires_at.slice(0, 10)}
-                    </p>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <span className="rounded border border-hairline/20 bg-canvas px-2 py-0.5 font-mono text-[10px] uppercase text-ink">
-                      {job.status}
-                    </span>
-                    {job.status !== "expired" ? (
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                      <Link href={`/jobs/${job.slug}`} className="font-semibold text-ink hover:text-electric">
+                        {job.title}
+                      </Link>
+                      <p className="text-xs text-ink-muted">
+                        {job.city}, {job.country} · Expires {job.expires_at.slice(0, 10)}
+                      </p>
+                    </div>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="rounded border border-hairline/20 bg-canvas px-2 py-0.5 font-mono text-[10px] uppercase text-ink">
+                        {job.status}
+                      </span>
                       <button
                         type="button"
-                        onClick={() => handleExpireJob(job.id)}
-                        className="rounded border border-hairline/25 px-2.5 py-1 text-xs text-ink-muted hover:text-ink"
+                        onClick={() => {
+                          setEditingJobId(job.id);
+                          setEditTitle(job.title);
+                          setEditCity(job.city);
+                          setEditExpiresAt(job.expires_at.slice(0, 10));
+                        }}
+                        className="inline-flex items-center gap-1 rounded border border-hairline/25 px-2.5 py-1 text-xs text-ink-muted hover:text-ink"
                       >
-                        Close / Expire
+                        <Pencil className="h-3 w-3" aria-hidden="true" /> Edit
                       </button>
-                    ) : null}
-                    <button
-                      type="button"
-                      onClick={() => handleDeleteJob(job.id)}
-                      aria-label="Delete job"
-                      className="rounded border border-hairline/25 p-1.5 text-ink-subtle hover:text-red-500"
-                    >
-                      <Trash2 className="h-3.5 w-3.5" />
-                    </button>
+                      {job.status !== "expired" ? (
+                        <button
+                          type="button"
+                          onClick={() => handleExpireJob(job.id)}
+                          className="rounded border border-hairline/25 px-2.5 py-1 text-xs text-ink-muted hover:text-ink"
+                        >
+                          Close / Expire
+                        </button>
+                      ) : null}
+                      <button
+                        type="button"
+                        onClick={() => handleDeleteJob(job.id)}
+                        aria-label="Delete job"
+                        className="rounded border border-hairline/25 p-1.5 text-ink-subtle hover:text-red-500"
+                      >
+                        <Trash2 className="h-3.5 w-3.5" />
+                      </button>
+                    </div>
                   </div>
+                  {editingJobId === job.id ? (
+                    <form
+                      onSubmit={handleSaveJobEdit}
+                      className="mt-4 grid grid-cols-1 gap-3 border-t border-hairline/15 pt-4 sm:grid-cols-4"
+                    >
+                      <input
+                        type="text"
+                        required
+                        value={editTitle}
+                        onChange={(e) => setEditTitle(e.target.value)}
+                        placeholder="Job Title"
+                        className="h-9 rounded border border-hairline/25 bg-canvas px-2.5 text-xs text-ink sm:col-span-2"
+                      />
+                      <input
+                        type="text"
+                        required
+                        value={editCity}
+                        onChange={(e) => setEditCity(e.target.value)}
+                        placeholder="City"
+                        className="h-9 rounded border border-hairline/25 bg-canvas px-2.5 text-xs text-ink"
+                      />
+                      <input
+                        type="date"
+                        required
+                        value={editExpiresAt}
+                        onChange={(e) => setEditExpiresAt(e.target.value)}
+                        className="h-9 rounded border border-hairline/25 bg-canvas px-2.5 text-xs text-ink"
+                      />
+                      <div className="flex gap-2 sm:col-span-4">
+                        <Button type="submit" variant="primary" size="sm">
+                          Save Changes
+                        </Button>
+                        <Button
+                          type="button"
+                          variant="outline"
+                          size="sm"
+                          onClick={() => setEditingJobId(null)}
+                        >
+                          Cancel
+                        </Button>
+                      </div>
+                    </form>
+                  ) : null}
                 </div>
               ))}
             </div>
@@ -569,9 +677,14 @@ export default function EmployerDashboardPage() {
                       <p className="mt-1.5 text-xs text-ink-subtle">{app.cover_note}</p>
                     ) : null}
                     {app.cv_filename ? (
-                      <p className="mt-1 font-mono text-[11px] text-electric">
-                        Attached CV: {app.cv_filename}
-                      </p>
+                      <button
+                        type="button"
+                        onClick={() => handleViewCv(app.id)}
+                        className="mt-2 inline-flex items-center gap-1.5 rounded border border-electric/35 bg-electric/10 px-2.5 py-1 font-mono text-[11px] font-medium text-electric hover:bg-electric hover:text-white"
+                      >
+                        <FileDown className="h-3.5 w-3.5" aria-hidden="true" />
+                        View Authorized CV ({app.cv_filename})
+                      </button>
                     ) : null}
                   </div>
                   <div>

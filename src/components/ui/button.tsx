@@ -5,27 +5,27 @@ type ButtonVariant = "primary" | "secondary" | "outline" | "ghost";
 type ButtonSize = "sm" | "md" | "lg";
 
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
-  // Bright lime-green primary CTA with deep-maroon text for clear contrast
+  // Gulf Blue 3D primary CTA
   primary:
-    "bg-sand text-charcoal-deep hover:bg-sand-soft shadow-electric-glow border border-sand",
-  // Deep-maroon secondary CTA for a strong brand anchor
+    "bg-gradient-to-b from-gulfblue-mid to-gulfblue text-white hover:from-gulfblue hover:to-gulfblue-deep shadow-[0_3px_0_#071d40,0_10px_20px_-8px_rgba(9,38,84,0.45)] border border-gulfblue-deep/80",
+  // Rich Maroon 3D CTA matching tab accents
   secondary:
-    "bg-charcoal text-sand-light hover:bg-charcoal-elevated border border-charcoal",
-  // Subtle editorial bordered button ("Read the whitepaper" style)
+    "bg-gradient-to-b from-[#911a33] to-maroon text-white hover:from-maroon hover:to-maroon-hover shadow-[0_3px_0_#4a0b18,0_10px_20px_-8px_rgba(126,22,43,0.48)] border border-maroon-deep",
+  // Crisp off-white / blue-framed outline button
   outline:
-    "bg-surface/80 text-ink border border-hairline/25 hover:border-hairline/50 hover:bg-surface-alt",
+    "bg-surface text-gulfblue-deep border border-gulfblue-border hover:border-gulfblue-mid hover:bg-gulfblue-soft shadow-sm dark:bg-surface/80 dark:text-ink dark:border-hairline/25 dark:hover:bg-surface-alt",
   ghost:
-    "bg-transparent text-ink-muted hover:text-ink hover:bg-surface border border-transparent",
+    "bg-transparent text-ink-muted hover:text-ink hover:bg-gulfblue-soft/70 border border-transparent dark:hover:bg-surface",
 };
 
 const SIZE_CLASSES: Record<ButtonSize, string> = {
-  sm: "h-9 px-3.5 text-xs font-medium",
-  md: "h-10 px-4 text-sm font-medium",
-  lg: "h-12 px-6 text-sm font-medium",
+  sm: "h-9 px-3.5 text-xs font-semibold",
+  md: "h-10 px-4 text-sm font-semibold",
+  lg: "h-12 px-6 text-sm font-semibold",
 };
 
 const BASE_CLASSES =
-  "inline-flex items-center justify-center gap-2 rounded-md transition-all duration-150 disabled:pointer-events-none disabled:opacity-50 whitespace-nowrap";
+  "btn-3d inline-flex items-center justify-center gap-2 rounded-lg disabled:pointer-events-none disabled:opacity-50 whitespace-nowrap";
 
 export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: ButtonVariant;

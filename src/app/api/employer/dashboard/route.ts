@@ -324,12 +324,21 @@ export async function PATCH(request: NextRequest) {
       body.action === "expire_job"
         ? { status: "expired", expires_at: new Date().toISOString() }
         : {
-            title:
-              typeof body.title === "string" ? normalizeText(body.title, 140) : undefined,
-            expires_at:
-              typeof body.expiresAt === "string" && !Number.isNaN(Date.parse(body.expiresAt))
-                ? new Date(body.expiresAt).toISOString()
-                : undefined,
+            ...(typeof body.title === "string" && body.title.trim().length >= 5
+              ? { title: normalizeText(body.title, 140) }
+              : {}),
+            ...(typeof body.city === "string" && body.city.trim().length >= 2
+              ? { city: normalizeText(body.city, 80) }
+              : {}),
+            ...(typeof body.salaryMin === "number" && body.salaryMin >= 0
+              ? { salary_min: body.salaryMin }
+              : {}),
+            ...(typeof body.salaryMax === "number" && body.salaryMax >= 0
+              ? { salary_max: body.salaryMax }
+              : {}),
+            ...(typeof body.expiresAt === "string" && !Number.isNaN(Date.parse(body.expiresAt))
+              ? { expires_at: new Date(body.expiresAt).toISOString() }
+              : {}),
           };
 
     const ownershipFilter = companyId

@@ -54,7 +54,7 @@ export function ToolSeoFooter({
       <AdSlot slotKey={`tool_${toolSlug}_below`} label="Tool Reference Slot" />
 
       {/* Formula, Source & Last Updated Card */}
-      <section className="rounded-md border border-hairline/20 bg-surface p-6 sm:p-8">
+      <section className="rounded-md border border-gulfblue-border bg-gulfblue-mist/80 p-6 dark:border-hairline/20 dark:bg-surface sm:p-8">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-hairline/15 pb-4">
           <h2 className="flex items-center gap-2 text-xl font-semibold text-sand-ink dark:text-sand">
             <Scale className="h-5 w-5" aria-hidden="true" />
@@ -91,7 +91,7 @@ export function ToolSeoFooter({
       </section>
 
       {/* How-To Guide */}
-      <section className="rounded-md border border-hairline/20 bg-surface p-6 sm:p-8">
+      <section className="rounded-md border border-gulfblue-border bg-gulfblue-mist/80 p-6 dark:border-hairline/20 dark:bg-surface sm:p-8">
         <h2 className="flex items-center gap-2 text-xl font-semibold text-sand-ink dark:text-sand">
           <BookOpenCheck className="h-5 w-5" aria-hidden="true" />
           How to Use This Tool
@@ -104,7 +104,7 @@ export function ToolSeoFooter({
       </section>
 
       {/* FAQs */}
-      <section className="rounded-md border border-hairline/20 bg-surface p-6 sm:p-8">
+      <section className="rounded-md border border-gulfblue-border bg-gulfblue-mist/80 p-6 dark:border-hairline/20 dark:bg-surface sm:p-8">
         <h2 className="text-xl font-semibold text-sand-ink dark:text-sand">
           Frequently Asked Questions
         </h2>
@@ -123,7 +123,7 @@ export function ToolSeoFooter({
       </section>
 
       {/* Internal Links */}
-      <section className="rounded-md border border-hairline/15 bg-canvas p-5">
+      <section className="rounded-md border border-gulfblue-border bg-gulfblue-soft/75 p-5 dark:border-hairline/15 dark:bg-canvas">
         <p className="font-mono text-[11px] uppercase tracking-wider text-ink-subtle">
           Related Gulf Opportunities Tools &amp; Pages
         </p>

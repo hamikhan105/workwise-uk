@@ -235,10 +235,10 @@ export function SafetyObservationClient() {
                   key={s}
                   type="button"
                   onClick={() => setFilterStatus(s)}
-                  className={`rounded border px-3 py-1 text-xs font-medium ${
+                  className={`rounded border px-3 py-1 text-xs font-medium transition-colors ${
                     filterStatus === s
-                      ? "border-electric bg-electric text-white"
-                      : "border-hairline/20 bg-surface text-ink-muted"
+                      ? "border-maroon bg-maroon text-white"
+                      : "border-maroon/25 bg-maroon-light/70 text-maroon hover:bg-maroon hover:text-white dark:border-maroon-soft/35 dark:bg-maroon/20 dark:text-[#F9D6DD]"
                   }`}
                 >
                   {s}

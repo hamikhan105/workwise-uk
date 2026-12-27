@@ -90,19 +90,19 @@ export function SiteHeader() {
         : "Candidate";
 
   return (
-    <header className="sticky top-0 z-40 border-b border-hairline/15 bg-canvas/95 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
-        {/* Left: Gulf Opportunities Logo + Primary Navigation */}
-        <div className="flex items-center gap-5 lg:gap-7">
+    <header className="sticky top-0 z-40 border-b border-gulfblue-border/90 bg-canvas/95 shadow-[0_6px_24px_-14px_rgba(9,38,84,0.22)] backdrop-blur-md dark:border-hairline/20">
+      <div className="mx-auto flex h-[68px] max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
+        {/* Left: Gulf Opportunities Logo + Primary 3D Maroon Navigation Tabs */}
+        <div className="flex items-center gap-4 lg:gap-6">
           <Link
             href="/"
-            className="group inline-flex shrink-0 items-center text-ink"
+            className="group inline-flex shrink-0 items-center text-ink transition-transform duration-200 hover:scale-[1.02]"
             aria-label={`${SITE_CONFIG.name} home`}
           >
             <GulfLogo compact />
           </Link>
 
-          <nav aria-label="Primary navigation" className="hidden items-center gap-0.5 xl:flex">
+          <nav aria-label="Primary navigation" className="hidden items-center gap-1.5 lg:flex">
             {HEADER_NAV.map((item) => {
               const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
               return (
@@ -110,10 +110,8 @@ export function SiteHeader() {
                   key={item.href}
                   href={item.href}
                   aria-current={active ? "page" : undefined}
-                  className={`rounded-md px-2.5 py-1.5 text-sm transition-colors ${
-                    active
-                      ? "bg-surface font-medium text-ink"
-                      : "text-ink-subtle hover:bg-surface/60 hover:text-ink"
+                  className={`rounded-lg px-3.5 py-1.5 text-xs font-bold tracking-wide ${
+                    active ? "tab-maroon-3d-active" : "tab-maroon-3d"
                   }`}
                 >
                   {item.label}
@@ -124,15 +122,15 @@ export function SiteHeader() {
         </div>
 
         {/* Right: Search, Theme Toggle, Account / Login, Post a Job */}
-        <div className="hidden items-center gap-2 xl:flex">
+        <div className="hidden items-center gap-2 lg:flex">
           <button
             type="button"
             onClick={() => setSearchOpen((prev) => !prev)}
             aria-expanded={searchOpen}
             aria-label="Toggle site search"
-            className="inline-flex h-9 items-center gap-2 rounded-md border border-hairline/20 bg-surface px-3 text-xs text-ink-muted transition-colors hover:border-hairline/40 hover:text-ink"
+            className="btn-3d inline-flex h-9 items-center gap-2 rounded-lg border border-gulfblue-border bg-surface px-3 text-xs font-semibold text-gulfblue-deep hover:border-gulfblue-mid hover:bg-gulfblue-soft dark:border-hairline/25 dark:text-ink"
           >
-            <Search className="h-3.5 w-3.5" aria-hidden="true" />
+            <Search className="h-3.5 w-3.5 text-maroon" aria-hidden="true" />
             <span>Search</span>
           </button>
 
@@ -142,14 +140,14 @@ export function SiteHeader() {
             <div className="flex items-center gap-1.5">
               <Link
                 href={dashboardHref}
-                className="inline-flex h-9 items-center gap-1.5 rounded-md border border-hairline/20 bg-surface px-3 text-xs font-medium text-ink hover:border-electric hover:text-electric"
+                className="btn-3d inline-flex h-9 items-center gap-1.5 rounded-lg border border-gulfblue-border bg-surface px-3 text-xs font-semibold text-gulfblue-deep hover:border-gulfblue-mid hover:bg-gulfblue-soft dark:border-hairline/25 dark:text-ink"
               >
                 {sessionUser.role === "admin" ? (
-                  <ShieldCheck className="h-3.5 w-3.5 text-electric" aria-hidden="true" />
+                  <ShieldCheck className="h-3.5 w-3.5 text-maroon" aria-hidden="true" />
                 ) : sessionUser.role === "employer" ? (
-                  <Building2 className="h-3.5 w-3.5 text-electric" aria-hidden="true" />
+                  <Building2 className="h-3.5 w-3.5 text-maroon" aria-hidden="true" />
                 ) : (
-                  <User className="h-3.5 w-3.5 text-electric" aria-hidden="true" />
+                  <User className="h-3.5 w-3.5 text-maroon" aria-hidden="true" />
                 )}
                 <span>{dashboardLabel}</span>
               </Link>
@@ -158,7 +156,7 @@ export function SiteHeader() {
                 onClick={handleSignOut}
                 aria-label="Sign out"
                 title="Sign out"
-                className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-hairline/20 bg-surface text-ink-muted hover:border-hairline/40 hover:text-ink"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-gulfblue-border bg-surface text-ink-muted transition-colors hover:border-maroon hover:text-maroon dark:border-hairline/25"
               >
                 <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
               </button>
@@ -167,19 +165,19 @@ export function SiteHeader() {
             <>
               <Link
                 href="/candidate"
-                className="rounded-md px-2.5 py-1.5 text-xs font-medium text-ink-muted transition-colors hover:text-ink"
+                className="rounded-lg px-2.5 py-1.5 text-xs font-semibold text-ink-muted transition-colors hover:bg-gulfblue-soft/70 hover:text-gulfblue-deep dark:hover:text-white"
               >
                 Candidates
               </Link>
               <Link
                 href="/employer"
-                className="rounded-md px-2.5 py-1.5 text-xs font-medium text-ink-muted transition-colors hover:text-ink"
+                className="rounded-lg px-2.5 py-1.5 text-xs font-semibold text-ink-muted transition-colors hover:bg-gulfblue-soft/70 hover:text-gulfblue-deep dark:hover:text-white"
               >
                 Employers
               </Link>
               <Link
                 href="/login"
-                className="rounded-md border border-hairline/20 bg-surface px-3 py-1.5 text-xs font-medium text-ink transition-colors hover:border-hairline/40"
+                className="btn-3d rounded-lg border border-gulfblue-border bg-surface px-3 py-1.5 text-xs font-semibold text-gulfblue-deep hover:border-gulfblue-mid hover:bg-gulfblue-soft dark:border-hairline/25 dark:text-ink"
               >
                 Sign in
               </Link>
@@ -192,7 +190,7 @@ export function SiteHeader() {
         </div>
 
         {/* Mobile / Tablet controls */}
-        <div className="flex items-center gap-2 xl:hidden">
+        <div className="flex items-center gap-2 lg:hidden">
           <ThemeToggle />
           <button
             type="button"
@@ -200,7 +198,7 @@ export function SiteHeader() {
             aria-expanded={mobileOpen}
             aria-controls="mobile-nav-drawer"
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
-            className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-hairline/20 bg-surface text-ink"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-maroon/30 bg-maroon-light text-maroon transition-colors hover:bg-maroon hover:text-white"
           >
             {mobileOpen ? (
               <X className="h-5 w-5" aria-hidden="true" />
@@ -213,13 +211,13 @@ export function SiteHeader() {
 
       {/* Expandable Desktop Search Bar */}
       {searchOpen ? (
-        <div className="hidden border-t border-hairline/15 bg-surface/95 xl:block">
+        <div className="hidden border-t border-gulfblue-border bg-gulfblue-mist/95 backdrop-blur-md dark:border-hairline/20 dark:bg-surface/95 lg:block">
           <form
             onSubmit={handleQuickSearch}
             role="search"
             className="mx-auto flex max-w-7xl items-center gap-3 px-4 py-3 sm:px-6 lg:px-8"
           >
-            <Search className="h-4 w-4 text-ink-subtle" aria-hidden="true" />
+            <Search className="h-4 w-4 text-maroon" aria-hidden="true" />
             <label htmlFor="header-quick-search" className="sr-only">
               Search Gulf jobs, certifications, or cities
             </label>
@@ -230,11 +228,11 @@ export function SiteHeader() {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search NEBOSH, Civil Engineer, ICU Nurse, Dubai, Riyadh, Doha..."
-              className="w-full bg-transparent text-sm text-ink placeholder:text-ink-subtle focus:outline-none"
+              className="w-full bg-transparent text-sm font-medium text-ink placeholder:text-ink-subtle focus:outline-none"
             />
             <button
               type="submit"
-              className="rounded-md bg-electric px-4 py-1.5 text-xs font-medium text-white hover:bg-electric-hover"
+              className="tab-maroon-3d-active rounded-lg px-4 py-1.5 text-xs font-bold"
             >
               Find Jobs
             </button>
@@ -242,7 +240,7 @@ export function SiteHeader() {
               type="button"
               onClick={() => setSearchOpen(false)}
               aria-label="Close search"
-              className="rounded p-1 text-ink-subtle hover:text-ink"
+              className="rounded-lg p-1.5 text-ink-subtle transition-colors hover:bg-surface hover:text-ink"
             >
               <X className="h-4 w-4" aria-hidden="true" />
             </button>
@@ -254,7 +252,7 @@ export function SiteHeader() {
       {mobileOpen ? (
         <div
           id="mobile-nav-drawer"
-          className="border-t border-hairline/15 bg-canvas px-4 pb-6 pt-4 xl:hidden"
+          className="border-t border-gulfblue-border bg-canvas px-4 pb-6 pt-4 shadow-xl dark:border-hairline/20 lg:hidden"
         >
           <form onSubmit={handleQuickSearch} role="search" className="mb-4 flex gap-2">
             <label htmlFor="mobile-quick-search" className="sr-only">
@@ -266,26 +264,25 @@ export function SiteHeader() {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search NEBOSH, Dubai, Riyadh..."
-              className="h-11 min-w-0 flex-1 rounded-md border border-hairline/20 bg-surface px-3 text-sm text-ink placeholder:text-ink-subtle"
+              className="h-10 min-w-0 flex-1 rounded-lg border border-gulfblue-border bg-surface px-3 text-sm text-ink placeholder:text-ink-subtle focus:border-maroon focus:outline-none"
             />
             <button
               type="submit"
-              className="inline-flex h-11 items-center justify-center rounded-md bg-electric px-4 text-xs font-semibold text-white hover:bg-electric-hover"
+              className="tab-maroon-3d-active rounded-lg px-4 text-xs font-bold"
             >
               Go
             </button>
           </form>
 
-          <nav aria-label="Mobile navigation" className="flex flex-col space-y-1">
+          <nav aria-label="Mobile navigation" className="flex flex-col space-y-2">
             {HEADER_NAV.map((item) => {
               const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
               return (
                 <Link
                   key={item.href}
                   href={item.href}
-                  aria-current={active ? "page" : undefined}
-                  className={`rounded-md px-3 py-3 text-sm font-medium transition-colors ${
-                    active ? "bg-surface text-ink" : "text-ink-muted hover:bg-surface"
+                  className={`rounded-lg px-3.5 py-2.5 text-sm font-bold ${
+                    active ? "tab-maroon-3d-active" : "tab-maroon-3d"
                   }`}
                 >
                   {item.label}
@@ -294,30 +291,30 @@ export function SiteHeader() {
             })}
             <Link
               href="/candidate"
-              className="rounded-md px-3 py-2.5 text-sm font-medium text-ink-muted hover:bg-surface"
+              className="rounded-lg px-3 py-2.5 text-sm font-semibold text-ink-muted hover:bg-gulfblue-soft hover:text-gulfblue-deep"
             >
-              Candidate Portal
+              Candidate Dashboard
             </Link>
             <Link
               href="/employer"
-              className="rounded-md px-3 py-2.5 text-sm font-medium text-ink-muted hover:bg-surface"
+              className="rounded-lg px-3 py-2.5 text-sm font-semibold text-ink-muted hover:bg-gulfblue-soft hover:text-gulfblue-deep"
             >
               Employer Portal
             </Link>
             <Link
               href="/resources"
-              className="rounded-md px-3 py-2.5 text-sm font-medium text-ink-muted hover:bg-surface"
+              className="rounded-lg px-3 py-2.5 text-sm font-semibold text-ink-muted hover:bg-gulfblue-soft hover:text-gulfblue-deep"
             >
               Official Training Directories
             </Link>
           </nav>
 
-          <div className="mt-4 grid grid-cols-2 gap-2.5 border-t border-hairline/15 pt-4">
+          <div className="mt-4 grid grid-cols-2 gap-2.5 border-t border-gulfblue-border/70 pt-4">
             {sessionUser ? (
               <button
                 type="button"
                 onClick={handleSignOut}
-                className="inline-flex h-10 items-center justify-center gap-1.5 rounded-md border border-hairline/25 bg-surface px-3 text-sm font-medium text-ink"
+                className="inline-flex h-10 items-center justify-center gap-1.5 rounded-lg border border-gulfblue-border bg-surface px-3 text-sm font-semibold text-ink"
               >
                 <LogOut className="h-4 w-4" aria-hidden="true" />
                 Sign out
@@ -327,7 +324,7 @@ export function SiteHeader() {
                 Sign in
               </LinkButton>
             )}
-            <LinkButton href="/post-a-job" variant="primary" size="md">
+            <LinkButton href="/post-a-job" variant="secondary" size="md">
               Post a Job
             </LinkButton>
           </div>

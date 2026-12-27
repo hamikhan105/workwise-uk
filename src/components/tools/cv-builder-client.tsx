@@ -170,10 +170,10 @@ export function CvBuilderClient() {
           <button
             type="button"
             onClick={() => updateField("template", "charcoal")}
-            className={`rounded border px-3 py-1 text-xs font-medium ${
+            className={`rounded border px-3 py-1 text-xs font-medium transition-colors ${
               draft.template === "charcoal"
-                ? "border-electric bg-electric text-white"
-                : "border-hairline/25 bg-canvas text-ink-muted"
+                ? "border-maroon bg-maroon text-white"
+                : "border-maroon/25 bg-maroon-light/70 text-maroon hover:bg-maroon hover:text-white dark:border-maroon-soft/35 dark:bg-maroon/20 dark:text-[#F9D6DD]"
             }`}
           >
             Executive Gulf
@@ -181,10 +181,10 @@ export function CvBuilderClient() {
           <button
             type="button"
             onClick={() => updateField("template", "classic")}
-            className={`rounded border px-3 py-1 text-xs font-medium ${
+            className={`rounded border px-3 py-1 text-xs font-medium transition-colors ${
               draft.template === "classic"
-                ? "border-electric bg-electric text-white"
-                : "border-hairline/25 bg-canvas text-ink-muted"
+                ? "border-maroon bg-maroon text-white"
+                : "border-maroon/25 bg-maroon-light/70 text-maroon hover:bg-maroon hover:text-white dark:border-maroon-soft/35 dark:bg-maroon/20 dark:text-[#F9D6DD]"
             }`}
           >
             Classic ATS Clean

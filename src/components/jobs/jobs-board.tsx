@@ -2,6 +2,7 @@
 
 import React, { useMemo, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { useSearchParams } from "next/navigation";
 import {
   Briefcase,
@@ -28,6 +29,8 @@ import type { PlatformJob } from "@/lib/jobs-repository";
 import { DevSampleBanner, EmptyState } from "@/components/ui/states";
 import { Button, LinkButton } from "@/components/ui/button";
 import { AdSlot } from "@/components/ui/ad-slot";
+import { TopicHeader } from "@/components/ui/section-header";
+import { Tilt3DCard } from "@/components/ui/tilt-3d-card";
 
 interface JobsBoardProps {
   jobs: PlatformJob[];
@@ -166,49 +169,92 @@ export function JobsBoard({ jobs, showDevSamples }: JobsBoardProps) {
   );
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
-      {/* Header */}
-      <div className="flex flex-col justify-between gap-4 border-b border-hairline/15 pb-8 sm:flex-row sm:items-end">
-        <div>
-          <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-ink-subtle">
-            — 15 GCC Job Sectors · 6 Gulf Countries
-          </p>
-          <h1 className="mt-2 text-3xl font-semibold tracking-tight text-sand-ink dark:text-sand sm:text-5xl">
-            Find Gulf jobs,{" "}
-            <em className="font-serif font-normal italic text-ink">transparently.</em>
-          </h1>
-          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-ink-muted">
-            Search roles across HSE &amp; Safety, Civil, Mechanical, Electrical &amp; Environmental Engineering, Oil &amp; Gas, Construction, Healthcare, Nursing, HVAC, IT, Logistics, Security, Hospitality, and Finance across UAE, Saudi Arabia, Qatar, Oman, Kuwait, and Bahrain.
-          </p>
+    <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-12 lg:px-8">
+      {/* Royal Blue 3D Banner Header with Job Photography */}
+      <div className="section-blue-royal overflow-hidden rounded-2xl border border-blue-300/30 p-6 text-white sm:p-8 lg:p-10">
+        <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
+          <div className="lg:col-span-8">
+            <TopicHeader
+              as="h1"
+              dark
+              eyebrow="15 GCC Job Sectors · 6 Gulf Countries"
+              titlePrefix="Find Gulf jobs,"
+              highlightedTopic="transparently."
+              description={
+                <>
+                  Search vetted roles across{" "}
+                  <strong className="font-bold text-white">
+                    HSE &amp; Safety, Civil, Mechanical, Electrical &amp; Environmental Engineering
+                  </strong>
+                  , Oil &amp; Gas, Construction,{" "}
+                  <strong className="font-bold text-white">
+                    Healthcare, Nursing, HVAC, IT, Logistics, Security, Hospitality, and Finance
+                  </strong>{" "}
+                  in <strong className="font-bold text-white">UAE, Saudi Arabia, Qatar, Oman, Kuwait, and Bahrain</strong>.
+                </>
+              }
+            />
+            <div className="mt-5 flex flex-wrap gap-3">
+              <LinkButton href="/post-a-job" variant="secondary" size="md">
+                Post a Job
+              </LinkButton>
+              <LinkButton
+                href="/tools/cv-builder"
+                variant="outline"
+                size="md"
+                className="border-blue-200/40 bg-white/10 text-white hover:border-white/75 hover:bg-white/20"
+              >
+                Build Free Gulf CV
+              </LinkButton>
+            </div>
+          </div>
+
+          <div className="perspective-stage hidden lg:col-span-4 lg:block">
+            <Tilt3DCard maxTilt={6} className="rounded-xl">
+              <div className="img-3d-frame relative aspect-[16/10] w-full overflow-hidden rounded-xl border border-blue-200/35">
+                <Image
+                  src="/images/jobs-engineering-oilgas.jpg"
+                  alt="Engineers inspecting modern industrial and energy projects across the GCC"
+                  fill
+                  sizes="32vw"
+                  className="object-cover"
+                />
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 bg-gradient-to-t from-[#08214A]/80 via-transparent to-transparent"
+                />
+                <span className="absolute bottom-2.5 left-3 rounded-full bg-maroon/95 px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-white">
+                  Zero Candidate Fees
+                </span>
+              </div>
+            </Tilt3DCard>
+          </div>
         </div>
-        <LinkButton href="/post-a-job" variant="primary" size="md">
-          Post a Job
-        </LinkButton>
       </div>
 
       {/* Zero-Fee Scam Warning Banner */}
-      <div className="mt-6 flex items-start gap-3 rounded-md border border-sand/30 bg-surface p-4 text-xs leading-relaxed text-ink-muted">
+      <div className="mt-6 flex items-start gap-3 rounded-xl border border-maroon/25 bg-maroon-light/65 p-4 text-xs leading-relaxed text-ink-muted shadow-sm dark:border-maroon-soft/30 dark:bg-maroon/20">
         <ShieldAlert
-          className="mt-0.5 h-4 w-4 shrink-0 text-sand-ink dark:text-sand"
+          className="mt-0.5 h-4 w-4 shrink-0 text-maroon dark:text-maroon-soft"
           aria-hidden="true"
         />
         <p>
-          <strong className="text-ink">Applicant Safety Notice:</strong> Gulf Opportunities never charges job seekers. Never pay recruitment, visa stamping, or medical fees to any employer or agent. Use the <strong>Report</strong> button on any job page if asked for money.
+          <strong className="font-bold text-maroon dark:text-[#FFD6DE]">Applicant Safety Notice:</strong>{" "}
+          Gulf Opportunities <strong className="font-bold text-ink">never charges job seekers</strong>. Never pay recruitment, visa stamping, or medical fees to any employer or agent. Use the{" "}
+          <strong className="font-bold text-ink">Report</strong> button on any job page if asked for money.
         </p>
       </div>
 
-      {/* Quick 15-Sector Horizontal Filter Pills */}
-      <div className="mt-6 flex flex-wrap gap-1.5" aria-label="Quick category filter">
+      {/* Quick 15-Sector Horizontal 3D Maroon Filter Tabs */}
+      <div className="mt-6 flex flex-wrap gap-2" aria-label="Quick category filter">
         <button
           type="button"
           onClick={() => {
             setCategory("");
             setPage(1);
           }}
-          className={`rounded border px-2.5 py-1 text-xs font-medium transition-colors ${
-            category === ""
-              ? "border-electric bg-electric text-white"
-              : "border-hairline/20 bg-surface text-ink-muted hover:text-ink"
+          className={`rounded-lg px-3 py-1.5 text-xs font-bold ${
+            category === "" ? "tab-maroon-3d-active" : "tab-maroon-3d"
           }`}
         >
           All 15 Sectors
@@ -221,10 +267,8 @@ export function JobsBoard({ jobs, showDevSamples }: JobsBoardProps) {
               setCategory(cat.slug);
               setPage(1);
             }}
-            className={`rounded border px-2.5 py-1 text-xs font-medium transition-colors ${
-              category === cat.slug
-                ? "border-electric bg-electric text-white"
-                : "border-hairline/20 bg-surface text-ink-muted hover:text-ink"
+            className={`rounded-lg px-3 py-1.5 text-xs font-bold ${
+              category === cat.slug ? "tab-maroon-3d-active" : "tab-maroon-3d"
             }`}
           >
             {cat.label}
@@ -232,21 +276,23 @@ export function JobsBoard({ jobs, showDevSamples }: JobsBoardProps) {
         ))}
       </div>
 
-      {/* Precision Filter Panel */}
+      {/* Precision Blue 3D Filter Panel */}
       <section
         aria-label="Job filters"
-        className="mt-5 rounded-md border border-hairline/20 bg-surface p-4 sm:p-5"
+        className="section-blue-3d mt-5 rounded-2xl p-5 sm:p-6"
       >
-        <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-ink-muted">
-            <Filter className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>Search &amp; Precision Filters ({filteredJobs.length} matching)</span>
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-wider text-gulfblue-deep dark:text-blue-200">
+            <Filter className="h-3.5 w-3.5 text-maroon" aria-hidden="true" />
+            <span>
+              Search &amp; Precision Filters (<strong>{filteredJobs.length}</strong> matching)
+            </span>
           </div>
           {hasActiveFilters ? (
             <button
               type="button"
               onClick={resetFilters}
-              className="inline-flex items-center gap-1.5 text-xs font-medium text-electric hover:underline"
+              className="inline-flex items-center gap-1.5 text-xs font-bold text-maroon hover:underline dark:text-maroon-soft"
             >
               <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
               Reset all filters
@@ -261,7 +307,7 @@ export function JobsBoard({ jobs, showDevSamples }: JobsBoardProps) {
               Keyword
             </label>
             <Search
-              className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-subtle"
+              className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gulfblue-mid"
               aria-hidden="true"
             />
             <input
@@ -273,7 +319,7 @@ export function JobsBoard({ jobs, showDevSamples }: JobsBoardProps) {
                 setPage(1);
               }}
               placeholder="Role, skill, ref code, or company..."
-              className="h-10 w-full rounded border border-hairline/20 bg-canvas pl-9 pr-3 text-sm text-ink placeholder:text-ink-subtle focus:border-electric focus:outline-none"
+              className="h-10 w-full rounded-lg border border-gulfblue-border bg-surface pl-9 pr-3 text-sm text-ink placeholder:text-ink-subtle focus:border-maroon focus:outline-none dark:border-hairline/25 dark:bg-canvas"
             />
           </div>
 
@@ -290,7 +336,7 @@ export function JobsBoard({ jobs, showDevSamples }: JobsBoardProps) {
                 setCity("");
                 setPage(1);
               }}
-              className="h-10 w-full rounded border border-hairline/20 bg-canvas px-3 text-sm text-ink focus:border-electric focus:outline-none"
+              className="h-10 w-full rounded-lg border border-gulfblue-border bg-surface px-3 text-sm text-ink focus:border-maroon focus:outline-none dark:border-hairline/25 dark:bg-canvas"
             >
               <option value="">All 6 GCC Countries</option>
               {GCC_COUNTRIES.map((c) => (
@@ -313,7 +359,7 @@ export function JobsBoard({ jobs, showDevSamples }: JobsBoardProps) {
                 setCity(e.target.value);
                 setPage(1);
               }}
-              className="h-10 w-full rounded border border-hairline/20 bg-canvas px-3 text-sm text-ink focus:border-electric focus:outline-none"
+              className="h-10 w-full rounded-lg border border-gulfblue-border bg-surface px-3 text-sm text-ink focus:border-maroon focus:outline-none dark:border-hairline/25 dark:bg-canvas"
             >
               <option value="">All Cities</option>
               {availableCities.map((c) => (
@@ -336,7 +382,7 @@ export function JobsBoard({ jobs, showDevSamples }: JobsBoardProps) {
                 setCategory(e.target.value);
                 setPage(1);
               }}
-              className="h-10 w-full rounded border border-hairline/20 bg-canvas px-3 text-sm text-ink focus:border-electric focus:outline-none"
+              className="h-10 w-full rounded-lg border border-gulfblue-border bg-surface px-3 text-sm text-ink focus:border-maroon focus:outline-none dark:border-hairline/25 dark:bg-canvas"
             >
               <option value="">All 15 Job Categories</option>
               {JOB_CATEGORIES.map((cat) => (
@@ -359,7 +405,7 @@ export function JobsBoard({ jobs, showDevSamples }: JobsBoardProps) {
                 setExperience(e.target.value);
                 setPage(1);
               }}
-              className="h-10 w-full rounded border border-hairline/20 bg-canvas px-3 text-sm text-ink focus:border-electric focus:outline-none"
+              className="h-10 w-full rounded-lg border border-gulfblue-border bg-surface px-3 text-sm text-ink focus:border-maroon focus:outline-none dark:border-hairline/25 dark:bg-canvas"
             >
               <option value="">Any Experience</option>
               {EXPERIENCE_LEVELS.map((lvl) => (
@@ -382,7 +428,7 @@ export function JobsBoard({ jobs, showDevSamples }: JobsBoardProps) {
                 setQualification(e.target.value);
                 setPage(1);
               }}
-              className="h-10 w-full rounded border border-hairline/20 bg-canvas px-3 text-sm text-ink focus:border-electric focus:outline-none"
+              className="h-10 w-full rounded-lg border border-gulfblue-border bg-surface px-3 text-sm text-ink focus:border-maroon focus:outline-none dark:border-hairline/25 dark:bg-canvas"
             >
               <option value="">Any Qualification</option>
               {QUALIFICATION_LEVELS.map((q) => (
@@ -405,7 +451,7 @@ export function JobsBoard({ jobs, showDevSamples }: JobsBoardProps) {
                 setCertificate(e.target.value);
                 setPage(1);
               }}
-              className="h-10 w-full rounded border border-hairline/20 bg-canvas px-3 text-sm text-ink focus:border-electric focus:outline-none"
+              className="h-10 w-full rounded-lg border border-gulfblue-border bg-surface px-3 text-sm text-ink focus:border-maroon focus:outline-none dark:border-hairline/25 dark:bg-canvas"
             >
               <option value="">Any Certification / License</option>
               {CERTIFICATIONS_AND_LICENSES.map((cert) => (
@@ -428,7 +474,7 @@ export function JobsBoard({ jobs, showDevSamples }: JobsBoardProps) {
                 setJobType(e.target.value);
                 setPage(1);
               }}
-              className="h-10 w-full rounded border border-hairline/20 bg-canvas px-3 text-sm text-ink focus:border-electric focus:outline-none"
+              className="h-10 w-full rounded-lg border border-gulfblue-border bg-surface px-3 text-sm text-ink focus:border-maroon focus:outline-none dark:border-hairline/25 dark:bg-canvas"
             >
               <option value="">Any Employment Type</option>
               {JOB_TYPES.map((t) => (
@@ -448,7 +494,7 @@ export function JobsBoard({ jobs, showDevSamples }: JobsBoardProps) {
                 setMinSalaryUsd(Number(e.target.value));
                 setPage(1);
               }}
-              className="h-10 w-full rounded border border-hairline/20 bg-canvas px-2 text-xs text-ink focus:border-electric focus:outline-none"
+              className="h-10 w-full rounded-lg border border-gulfblue-border bg-surface px-2 text-xs text-ink focus:border-maroon focus:outline-none dark:border-hairline/25 dark:bg-canvas"
             >
               {SALARY_OPTIONS.map((opt) => (
                 <option key={opt.value} value={opt.value}>
@@ -463,7 +509,7 @@ export function JobsBoard({ jobs, showDevSamples }: JobsBoardProps) {
                 setPostedWithinDays(e.target.value);
                 setPage(1);
               }}
-              className="h-10 w-full rounded border border-hairline/20 bg-canvas px-2 text-xs text-ink focus:border-electric focus:outline-none"
+              className="h-10 w-full rounded-lg border border-gulfblue-border bg-surface px-2 text-xs text-ink focus:border-maroon focus:outline-none dark:border-hairline/25 dark:bg-canvas"
             >
               {DATE_OPTIONS.map((opt) => (
                 <option key={opt.value} value={opt.value}>
@@ -475,8 +521,8 @@ export function JobsBoard({ jobs, showDevSamples }: JobsBoardProps) {
         </div>
 
         {activeCategoryObj ? (
-          <div className="mt-4 border-t border-hairline/15 pt-3">
-            <p className="font-mono text-[10px] uppercase tracking-wider text-ink-subtle">
+          <div className="mt-4 border-t border-gulfblue-border/75 pt-3">
+            <p className="font-mono text-[10px] font-bold uppercase tracking-wider text-gulfblue-deep dark:text-blue-200">
               Common {activeCategoryObj.label} Roles (Click to search):
             </p>
             <div className="mt-2 flex flex-wrap gap-1.5">
@@ -488,7 +534,7 @@ export function JobsBoard({ jobs, showDevSamples }: JobsBoardProps) {
                     setKeyword(roleName);
                     setPage(1);
                   }}
-                  className="rounded border border-hairline/15 bg-canvas px-2 py-0.5 text-[11px] text-ink-muted hover:border-electric hover:text-electric"
+                  className="tab-maroon-3d rounded-md px-2.5 py-1 text-[11px] font-bold"
                 >
                   {roleName}
                 </button>
@@ -507,68 +553,64 @@ export function JobsBoard({ jobs, showDevSamples }: JobsBoardProps) {
       {/* Results */}
       {paginatedJobs.length === 0 ? (
         <EmptyState
-          title={
-            hasActiveFilters
-              ? "No live Gulf jobs match your current filters"
-              : "No live Gulf job listings are published yet"
-          }
-          description="This directory displays only active, approved employer or authorized-feed vacancies. Sample or unverified roles are never presented as real jobs. Live publishing will open when secure job storage is connected."
+          title="No active Gulf jobs match your current filters"
+          description="We only publish real, non-expired employer submissions or authorized feed listings once approved. Widen your filters or post a vacancy directly."
           action={
             hasActiveFilters ? (
               <Button type="button" variant="outline" size="md" onClick={resetFilters}>
                 Clear all filters
               </Button>
             ) : (
-              <LinkButton href="/contact" variant="outline" size="md">
-                Contact Employer Desk
+              <LinkButton href="/post-a-job" variant="secondary" size="md">
+                Post a Job
               </LinkButton>
             )
           }
         />
       ) : (
         <>
-          <div className="space-y-4">
+          <div className="perspective-stage space-y-4">
             {paginatedJobs.map((job) => (
               <article
                 key={job.id}
-                className="rounded-md border border-hairline/15 bg-surface p-5 transition-colors hover:border-electric/50 sm:p-6"
+                className="card-3d rounded-xl p-5 sm:p-6"
               >
                 <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="rounded bg-surface-alt px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-ink-muted">
+                      <span className="rounded-md bg-gulfblue-soft px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-gulfblue-deep dark:bg-surface-alt dark:text-blue-200">
                         {job.categoryLabel}
                       </span>
-                      <span className="rounded border border-hairline/15 bg-canvas px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-ink-subtle">
+                      <span className="rounded-md border border-gulfblue-border/80 bg-canvas px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-ink-muted dark:border-hairline/20">
                         {job.contractType}
                       </span>
                       <span className="font-mono text-[10px] text-ink-subtle">
-                        Ref: {job.referenceCode}
+                        Ref: <strong>{job.referenceCode}</strong>
                       </span>
                       {job.isFeatured ? (
-                        <span className="rounded border border-sand/40 bg-sand/15 px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-sand-ink dark:text-sand">
+                        <span className="rounded-md border border-maroon/30 bg-maroon-light px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-maroon dark:border-maroon-soft/35 dark:bg-maroon/30 dark:text-[#FFD6DE]">
                           Featured
                         </span>
                       ) : null}
                       {job.isSample ? (
-                        <span className="rounded border border-amber-500/35 bg-amber-500/10 px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-amber-600 dark:text-amber-400">
+                        <span className="rounded-md border border-amber-500/35 bg-amber-500/10 px-2 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400">
                           Sample Preview
                         </span>
                       ) : job.isVerifiedEmployer ? (
-                        <span className="rounded border border-emerald-500/35 bg-emerald-500/10 px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+                        <span className="rounded-md border border-emerald-500/35 bg-emerald-500/10 px-2 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
                           Verified Employer
                         </span>
                       ) : null}
                     </div>
 
-                    <h2 className="mt-2.5 text-xl font-semibold text-ink sm:text-2xl">
-                      <Link href={`/jobs/${job.slug}`} className="hover:text-electric">
+                    <h2 className="mt-2.5 text-xl font-bold text-gulfblue-deep sm:text-2xl dark:text-white">
+                      <Link href={`/jobs/${job.slug}`} className="transition-colors hover:text-maroon dark:hover:text-maroon-soft">
                         {job.title}
                       </Link>
                     </h2>
 
-                    <p className="mt-1 text-sm text-ink-muted">
-                      {job.company} · <span className="text-ink-subtle">{job.sourceName}</span>
+                    <p className="mt-1 text-sm font-semibold text-ink-muted">
+                      {job.company} · <span className="font-normal text-ink-subtle">{job.sourceName}</span>
                     </p>
 
                     <p className="mt-2.5 line-clamp-2 text-sm leading-relaxed text-ink-subtle">
@@ -576,17 +618,17 @@ export function JobsBoard({ jobs, showDevSamples }: JobsBoardProps) {
                     </p>
 
                     <div className="mt-3.5 flex flex-wrap gap-1.5">
-                      <span className="inline-flex items-center gap-1 rounded border border-hairline/15 bg-canvas px-2 py-0.5 text-xs text-ink-subtle">
-                        <GraduationCap className="h-3 w-3" aria-hidden="true" />
+                      <span className="inline-flex items-center gap-1 rounded-md border border-gulfblue-border/75 bg-canvas px-2.5 py-0.5 text-xs font-medium text-ink-muted dark:border-hairline/20">
+                        <GraduationCap className="h-3.5 w-3.5 text-gulfblue-mid" aria-hidden="true" />
                         {job.qualification}
                       </span>
                       {job.certificates.map((cert) => (
                         <span
                           key={cert}
-                          className="inline-flex items-center gap-1 rounded border border-hairline/15 bg-canvas px-2 py-0.5 text-xs text-ink-muted"
+                          className="inline-flex items-center gap-1 rounded-md border border-gulfblue-border/75 bg-canvas px-2.5 py-0.5 text-xs font-semibold text-gulfblue-deep dark:border-hairline/20 dark:text-blue-100"
                         >
                           <ShieldCheck
-                            className="h-3 w-3 text-sand-ink dark:text-sand"
+                            className="h-3.5 w-3.5 text-maroon dark:text-maroon-soft"
                             aria-hidden="true"
                           />
                           {cert}
@@ -595,9 +637,9 @@ export function JobsBoard({ jobs, showDevSamples }: JobsBoardProps) {
                     </div>
                   </div>
 
-                  <div className="flex shrink-0 flex-col items-start gap-2 border-t border-hairline/15 pt-4 sm:items-end sm:border-t-0 sm:pt-0">
+                  <div className="flex shrink-0 flex-col items-start gap-2 border-t border-gulfblue-border/70 pt-4 sm:items-end sm:border-t-0 sm:pt-0">
                     {job.salaryMax > 0 ? (
-                      <p className="font-mono text-sm font-semibold text-ink">
+                      <p className="rounded-lg bg-gulfblue-soft px-3 py-1 font-mono text-sm font-bold text-gulfblue-deep dark:bg-surface-alt dark:text-white">
                         {job.salaryMin.toLocaleString("en-US")}–
                         {job.salaryMax.toLocaleString("en-US")} {job.salaryCurrency}
                         <span className="text-xs font-normal text-ink-subtle"> / mo</span>
@@ -605,21 +647,21 @@ export function JobsBoard({ jobs, showDevSamples }: JobsBoardProps) {
                     ) : (
                       <p className="font-mono text-xs text-ink-subtle">Salary not disclosed</p>
                     )}
-                    <div className="flex flex-wrap gap-3 text-xs text-ink-subtle sm:justify-end">
-                      <span className="inline-flex items-center gap-1">
-                        <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
+                    <div className="flex flex-wrap gap-3 text-xs text-ink-muted sm:justify-end">
+                      <span className="inline-flex items-center gap-1 font-semibold text-ink">
+                        <MapPin className="h-3.5 w-3.5 text-gulfblue-mid" aria-hidden="true" />
                         {job.city}, {job.country}
                       </span>
                       <span className="inline-flex items-center gap-1">
-                        <Briefcase className="h-3.5 w-3.5" aria-hidden="true" />
+                        <Briefcase className="h-3.5 w-3.5 text-gulfblue-mid" aria-hidden="true" />
                         {job.experienceLevel}
                       </span>
                     </div>
                     <p className="inline-flex items-center gap-1 font-mono text-[11px] text-ink-subtle">
                       <CalendarClock className="h-3 w-3" aria-hidden="true" />
-                      Deadline {job.expiresAt.slice(0, 10)}
+                      Deadline <strong>{job.expiresAt.slice(0, 10)}</strong>
                     </p>
-                    <LinkButton href={`/jobs/${job.slug}`} variant="primary" size="sm" className="mt-1">
+                    <LinkButton href={`/jobs/${job.slug}`} variant="secondary" size="sm" className="mt-1">
                       View Details
                     </LinkButton>
                   </div>
@@ -631,17 +673,17 @@ export function JobsBoard({ jobs, showDevSamples }: JobsBoardProps) {
           {totalPages > 1 ? (
             <nav
               aria-label="Job results pagination"
-              className="mt-8 flex items-center justify-between border-t border-hairline/15 pt-6 text-xs text-ink-muted"
+              className="mt-8 flex items-center justify-between border-t border-gulfblue-border pt-6 text-xs font-semibold text-ink-muted"
             >
               <span>
-                Page {safePage} of {totalPages} ({filteredJobs.length} roles)
+                Page <strong>{safePage}</strong> of <strong>{totalPages}</strong> ({filteredJobs.length} roles)
               </span>
               <div className="flex items-center gap-2">
                 <button
                   type="button"
                   disabled={safePage <= 1}
                   onClick={() => setPage((p) => Math.max(1, p - 1))}
-                  className="inline-flex items-center gap-1 rounded border border-hairline/25 bg-surface px-3 py-1.5 font-medium text-ink disabled:opacity-40"
+                  className="tab-maroon-3d inline-flex items-center gap-1 rounded-lg px-3.5 py-1.5 font-bold disabled:opacity-40"
                 >
                   <ChevronLeft className="h-3.5 w-3.5" /> Previous
                 </button>
@@ -649,7 +691,7 @@ export function JobsBoard({ jobs, showDevSamples }: JobsBoardProps) {
                   type="button"
                   disabled={safePage >= totalPages}
                   onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-                  className="inline-flex items-center gap-1 rounded border border-hairline/25 bg-surface px-3 py-1.5 font-medium text-ink disabled:opacity-40"
+                  className="tab-maroon-3d inline-flex items-center gap-1 rounded-lg px-3.5 py-1.5 font-bold disabled:opacity-40"
                 >
                   Next <ChevronRight className="h-3.5 w-3.5" />
                 </button>

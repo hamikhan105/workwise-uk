@@ -29,22 +29,22 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 const siteUrl = (
-  process.env.NEXT_PUBLIC_SITE_URL || "https://gulf-opportunities.vercel.app"
+  process.env.NEXT_PUBLIC_SITE_URL || "https://workwise-uk.vercel.app"
 ).replace(/\/$/, "");
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#102C4C" },
-    { media: "(prefers-color-scheme: light)", color: "#FAF9F5" },
+    { media: "(prefers-color-scheme: light)", color: "#FAF8F4" },
+    { media: "(prefers-color-scheme: dark)", color: "#0B1424" },
   ],
 };
 
 export const metadata: Metadata = {
   title: {
     default: SITE_CONFIG.seoTitle,
-    template: `%s | ${SITE_CONFIG.name}`,
+    template: "%s | Gulf Opportunities",
   },
   description: SITE_CONFIG.description,
   metadataBase: new URL(siteUrl),

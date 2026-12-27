@@ -249,10 +249,10 @@ export default function AdminDashboardPage() {
               key={item.id}
               type="button"
               onClick={() => setTab(item.id)}
-              className={`inline-flex items-center gap-1.5 rounded-md border px-3 py-2 text-xs font-medium ${
+              className={`inline-flex items-center gap-1.5 rounded-md border px-3 py-2 text-xs font-medium transition-colors ${
                 tab === item.id
-                  ? "border-electric bg-electric text-white"
-                  : "border-hairline/20 bg-surface text-ink-muted hover:text-ink"
+                  ? "border-maroon bg-maroon text-white shadow-sm"
+                  : "border-maroon/25 bg-maroon-light/70 text-maroon hover:border-maroon hover:bg-maroon hover:text-white dark:border-maroon-soft/35 dark:bg-maroon/20 dark:text-[#F9D6DD]"
               }`}
             >
               <Icon className="h-3.5 w-3.5" aria-hidden="true" />

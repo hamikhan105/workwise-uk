@@ -36,7 +36,7 @@ export default function AboutPage() {
         .
       </p>
 
-      <section className="mt-8 rounded-md border border-hairline/20 bg-surface p-6 sm:p-8">
+      <section className="mt-8 rounded-md border border-gulfblue-border bg-gulfblue-mist/85 p-6 dark:border-hairline/20 dark:bg-surface sm:p-8">
         <h2 className="text-xl font-semibold text-sand-ink dark:text-sand">
           Our Editorial &amp; Trust Commitments
         </h2>
@@ -50,7 +50,7 @@ export default function AboutPage() {
         </ul>
       </section>
 
-      <section className="mt-6 flex items-start gap-3 rounded-md border border-hairline/20 bg-surface p-5 text-xs leading-relaxed text-ink-muted">
+      <section className="mt-6 flex items-start gap-3 rounded-md border border-gulfblue-border bg-gulfblue-soft/75 p-5 text-xs leading-relaxed text-ink-muted dark:border-hairline/20 dark:bg-surface">
         <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-sand-ink dark:text-sand" aria-hidden="true" />
         <p>
           <strong className="text-ink">Independence Notice:</strong> Gulf Opportunities is not endorsed by or affiliated with OSHA, IOSH, or NEBOSH. Official names are referenced purely for career guidance, and no official awarding-body logos are used without permission.

@@ -4,6 +4,7 @@ import { ArrowRight, BookOpen, ShieldAlert } from "lucide-react";
 import { SAMPLE_GULF_ARTICLES } from "@/data/gulf-samples";
 import { shouldShowDevSamples } from "@/lib/validation";
 import { DevSampleBanner, EmptyState } from "@/components/ui/states";
+import { TopicHeader } from "@/components/ui/section-header";
 
 export const metadata: Metadata = {
   title: "Gulf HSE Career & Safety Blog",
@@ -16,79 +17,82 @@ export default function BlogIndexPage() {
   const articles = showSamples ? SAMPLE_GULF_ARTICLES : [];
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
-      <div className="border-b border-hairline/15 pb-8">
-        <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-ink-subtle">
-          — Gulf Opportunities Editorial
-        </p>
-        <h1 className="mt-2 text-3xl font-semibold tracking-tight text-sand-ink dark:text-sand sm:text-5xl">
-          GCC HSE &amp; career{" "}
-          <em className="font-serif font-normal italic text-ink">insights.</em>
-        </h1>
-        <p className="mt-3 max-w-2xl text-sm leading-relaxed text-ink-muted">
-          Evidence-based articles referencing official GCC labor ministries, OSHA, IOSH, NEBOSH, and IOGP methodologies. Sponsored posts are always clearly labelled.
-        </p>
-      </div>
+    <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-12 lg:px-8">
+      <div className="section-blue-3d rounded-2xl p-6 sm:p-8 lg:p-10">
+        <TopicHeader
+          as="h1"
+          eyebrow="Gulf Opportunities Editorial Desk"
+          titlePrefix="GCC HSE & career"
+          highlightedTopic="insights."
+          description={
+            <>
+              Evidence-based articles referencing{" "}
+              <strong className="font-bold text-gulfblue-deep dark:text-white">
+                official GCC labor ministries, OSHA, IOSH, NEBOSH, and IOGP methodologies
+              </strong>
+              . Sponsored content is always <strong className="font-bold text-maroon dark:text-maroon-soft">clearly labeled</strong>.
+            </>
+          }
+        />
 
-      <div className="mt-8">
-        {showSamples ? <DevSampleBanner context="sample blog articles" /> : null}
+        <div className="mt-8">
+          {showSamples ? <DevSampleBanner context="sample blog articles" /> : null}
 
-        {articles.length === 0 ? (
-          <EmptyState
-            title="Articles publishing soon"
-            description="Approved articles from our Supabase editorial desk will appear here."
-          />
-        ) : (
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-            {articles.map((post) => (
-              <article
-                key={post.slug}
-                className="flex flex-col justify-between rounded-md border border-hairline/20 bg-surface p-6 transition-colors hover:border-electric/50"
-              >
-                <div>
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="rounded bg-surface-alt px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-ink-muted">
-                      {post.category}
-                    </span>
-                    <span className="font-mono text-[10px] uppercase tracking-wider text-ink-subtle">
-                      {post.readTime} · Updated {post.updatedAt}
-                    </span>
+          {articles.length === 0 ? (
+            <EmptyState
+              title="Articles publishing soon"
+              description="Approved articles from our Supabase editorial desk will appear here."
+            />
+          ) : (
+            <div className="perspective-stage grid grid-cols-1 gap-6 md:grid-cols-2">
+              {articles.map((post) => (
+                <article
+                  key={post.slug}
+                  className="card-3d group flex flex-col justify-between rounded-xl p-6"
+                >
+                  <div>
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="rounded-full border border-maroon/25 bg-maroon-light px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-maroon dark:border-maroon-soft/35 dark:bg-maroon/30 dark:text-[#FFD6DE]">
+                        {post.category}
+                      </span>
+                      <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-ink-subtle">
+                        {post.readTime} · Updated {post.updatedAt}
+                      </span>
+                    </div>
+
+                    <h2 className="mt-4 text-2xl font-bold leading-snug text-gulfblue-deep transition-colors group-hover:text-maroon dark:text-white dark:group-hover:text-maroon-soft">
+                      <Link href={`/blog/${post.slug}`}>{post.title}</Link>
+                    </h2>
+
+                    <p className="mt-2.5 text-sm leading-relaxed text-ink-muted">
+                      {post.excerpt}
+                    </p>
                   </div>
 
-                  <h2 className="mt-4 text-2xl font-semibold leading-snug text-ink">
-                    <Link href={`/blog/${post.slug}`} className="hover:text-electric">
-                      {post.title}
-                    </Link>
-                  </h2>
-
-                  <p className="mt-2.5 text-sm leading-relaxed text-ink-muted">
-                    {post.excerpt}
-                  </p>
-                </div>
-
-                <div className="mt-6 space-y-3 border-t border-hairline/15 pt-4">
-                  <p className="flex items-start gap-1.5 text-[11px] text-ink-subtle">
-                    <ShieldAlert className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                    <span>{post.disclaimer}</span>
-                  </p>
-                  <div className="flex items-center justify-between text-xs text-ink-subtle">
-                    <span className="inline-flex items-center gap-1.5">
-                      <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
-                      {post.author}
-                    </span>
-                    <Link
-                      href={`/blog/${post.slug}`}
-                      className="inline-flex items-center gap-1 font-medium text-electric hover:text-electric-hover"
-                    >
-                      Read article
-                      <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                    </Link>
+                  <div className="mt-6 space-y-3 border-t border-gulfblue-border/75 pt-4 dark:border-hairline/15">
+                    <p className="flex items-start gap-1.5 text-[11px] text-ink-subtle">
+                      <ShieldAlert className="mt-0.5 h-3.5 w-3.5 shrink-0 text-gulfblue-mid dark:text-blue-300" aria-hidden="true" />
+                      <span>{post.disclaimer}</span>
+                    </p>
+                    <div className="flex items-center justify-between text-xs text-ink-subtle">
+                      <span className="inline-flex items-center gap-1.5 font-medium">
+                        <BookOpen className="h-3.5 w-3.5 text-gulfblue-mid" aria-hidden="true" />
+                        {post.author}
+                      </span>
+                      <Link
+                        href={`/blog/${post.slug}`}
+                        className="inline-flex items-center gap-1 font-bold text-maroon transition-colors hover:text-gulfblue-deep dark:text-maroon-soft"
+                      >
+                        Read article
+                        <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                      </Link>
+                    </div>
                   </div>
-                </div>
-              </article>
-            ))}
-          </div>
-        )}
+                </article>
+              ))}
+            </div>
+          )}
+        </div>
       </div>
     </div>
   );

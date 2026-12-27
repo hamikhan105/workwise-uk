@@ -10,37 +10,56 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        // Gulf Opportunities: deep blue section palette with maroon button palette
-        charcoal: {
-          DEFAULT: "#173B63",
-          deep: "#102C4C",
-          surface: "#204A73",
-          elevated: "#2B5A85",
-          border: "#52779B",
-        },
-        sand: {
-          DEFAULT: "#EDF2F8",
-          light: "#F5F7FA",
-          soft: "#E2EAF2",
-          muted: "#B8C9D9",
-          ink: "#17324F",
-        },
-        electric: {
-          DEFAULT: "#7F1D3D",
-          hover: "#68172F",
-          soft: "#F5E9ED",
-          lightLink: "#7F1D3D",
+        // Off-White Canvas, Rich Maroon Tabs & Layered Gulf Blue Sections Palette
+        offwhite: {
+          DEFAULT: "#FAF8F4",
+          warm: "#F5F2EB",
+          pure: "#FDFCFA",
         },
         maroon: {
-          DEFAULT: "#7F1D3D",
-          hover: "#68172F",
-          soft: "#F5E9ED",
+          DEFAULT: "#7E162B",
+          hover: "#631021",
+          deep: "#4E0C19",
+          light: "#FAECF0",
+          soft: "#E07A90",
+          border: "#9E253D",
+        },
+        gulfblue: {
+          deep: "#092654",
+          DEFAULT: "#123F85",
+          mid: "#1E59B5",
+          bright: "#2E70D8",
+          soft: "#E6EFFC",
+          mist: "#EFF5FE",
+          ice: "#D7E6FC",
+          border: "#B7D0F5",
+        },
+        charcoal: {
+          DEFAULT: "#121C2D",
+          deep: "#0B1629",
+          surface: "#152238",
+          elevated: "#1C2E4A",
+          border: "#2A4063",
+        },
+        sand: {
+          DEFAULT: "#93C5FD",
+          light: "#F8F7F4",
+          soft: "#E8F0FC",
+          muted: "#94A3B8",
+          ink: "#0B2D5C",
+        },
+        electric: {
+          DEFAULT: "#1D56A3",
+          hover: "#134280",
+          soft: "#93C5FD",
+          lightLink: "#0B2D5C",
         },
         semantic: {
           success: "#15803D",
           warning: "#B45309",
           error: "#B91C1C",
         },
+        // Semantic theme tokens mapped via CSS custom properties (preserved for legacy routes)
         canvas: "rgb(var(--color-canvas) / <alpha-value>)",
         surface: "rgb(var(--color-surface) / <alpha-value>)",
         "surface-alt": "rgb(var(--color-surface-alt) / <alpha-value>)",
@@ -54,13 +73,18 @@ const config: Config = {
         serif: ["var(--font-instrument-serif)", "Georgia", "serif"],
         mono: ["var(--font-jetbrains-mono)", "ui-monospace", "monospace"],
       },
-      maxWidth: { aegis: "1200px" },
-      borderRadius: { aegis: "8px" },
+      maxWidth: {
+        aegis: "1200px",
+      },
+      borderRadius: {
+        aegis: "8px",
+      },
       boxShadow: {
-        "aegis-card": "0 4px 20px rgba(23, 59, 99, 0.06)",
-        "aegis-card-hover": "0 10px 28px rgba(23, 59, 99, 0.11)",
-        "aegis-popover": "0 16px 40px rgba(23, 59, 99, 0.16)",
-        "electric-glow": "0 0 0 1px rgba(127, 29, 61, 0.22), 0 10px 30px -12px rgba(127, 29, 61, 0.18)",
+        "aegis-card": "0 4px 20px rgba(30, 30, 28, 0.06)",
+        "aegis-card-hover": "0 10px 28px rgba(30, 30, 28, 0.11)",
+        "aegis-popover": "0 16px 40px rgba(30, 30, 28, 0.16)",
+        "electric-glow":
+          "0 0 0 1px rgba(47, 107, 255, 0.35), 0 10px 30px -12px rgba(47, 107, 255, 0.45)",
       },
     },
   },
