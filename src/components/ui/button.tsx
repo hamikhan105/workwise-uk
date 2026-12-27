@@ -5,12 +5,12 @@ type ButtonVariant = "primary" | "secondary" | "outline" | "ghost";
 type ButtonSize = "sm" | "md" | "lg";
 
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
-  // Electric Blue pop CTA matching the uploaded VOLTA UI
+  // Bright lime-green primary CTA with deep-maroon text for clear contrast
   primary:
-    "bg-electric text-white hover:bg-electric-hover shadow-electric-glow border border-electric",
-  // Warm Sand solid button for high-contrast charcoal surfaces
+    "bg-sand text-charcoal-deep hover:bg-sand-soft shadow-electric-glow border border-sand",
+  // Deep-maroon secondary CTA for a strong brand anchor
   secondary:
-    "bg-sand text-charcoal hover:bg-sand-soft border border-sand",
+    "bg-charcoal text-sand-light hover:bg-charcoal-elevated border border-charcoal",
   // Subtle editorial bordered button ("Read the whitepaper" style)
   outline:
     "bg-surface/80 text-ink border border-hairline/25 hover:border-hairline/50 hover:bg-surface-alt",
