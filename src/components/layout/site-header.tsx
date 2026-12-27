@@ -102,7 +102,7 @@ export function SiteHeader() {
             <GulfLogo compact />
           </Link>
 
-          <nav aria-label="Primary navigation" className="hidden items-center gap-0.5 lg:flex">
+          <nav aria-label="Primary navigation" className="hidden items-center gap-0.5 xl:flex">
             {HEADER_NAV.map((item) => {
               const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
               return (
@@ -124,7 +124,7 @@ export function SiteHeader() {
         </div>
 
         {/* Right: Search, Theme Toggle, Account / Login, Post a Job */}
-        <div className="hidden items-center gap-2 lg:flex">
+        <div className="hidden items-center gap-2 xl:flex">
           <button
             type="button"
             onClick={() => setSearchOpen((prev) => !prev)}
@@ -192,7 +192,7 @@ export function SiteHeader() {
         </div>
 
         {/* Mobile / Tablet controls */}
-        <div className="flex items-center gap-2 lg:hidden">
+        <div className="flex items-center gap-2 xl:hidden">
           <ThemeToggle />
           <button
             type="button"
@@ -200,7 +200,7 @@ export function SiteHeader() {
             aria-expanded={mobileOpen}
             aria-controls="mobile-nav-drawer"
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-hairline/20 bg-surface text-ink"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-hairline/20 bg-surface text-ink"
           >
             {mobileOpen ? (
               <X className="h-5 w-5" aria-hidden="true" />
@@ -213,7 +213,7 @@ export function SiteHeader() {
 
       {/* Expandable Desktop Search Bar */}
       {searchOpen ? (
-        <div className="hidden border-t border-hairline/15 bg-surface/95 lg:block">
+        <div className="hidden border-t border-hairline/15 bg-surface/95 xl:block">
           <form
             onSubmit={handleQuickSearch}
             role="search"
@@ -254,7 +254,7 @@ export function SiteHeader() {
       {mobileOpen ? (
         <div
           id="mobile-nav-drawer"
-          className="border-t border-hairline/15 bg-canvas px-4 pb-6 pt-4 lg:hidden"
+          className="border-t border-hairline/15 bg-canvas px-4 pb-6 pt-4 xl:hidden"
         >
           <form onSubmit={handleQuickSearch} role="search" className="mb-4 flex gap-2">
             <label htmlFor="mobile-quick-search" className="sr-only">
@@ -266,11 +266,11 @@ export function SiteHeader() {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search NEBOSH, Dubai, Riyadh..."
-              className="h-10 min-w-0 flex-1 rounded-md border border-hairline/20 bg-surface px-3 text-sm text-ink placeholder:text-ink-subtle"
+              className="h-11 min-w-0 flex-1 rounded-md border border-hairline/20 bg-surface px-3 text-sm text-ink placeholder:text-ink-subtle"
             />
             <button
               type="submit"
-              className="rounded-md bg-electric px-3.5 text-xs font-medium text-white hover:bg-electric-hover"
+              className="inline-flex h-11 items-center justify-center rounded-md bg-electric px-4 text-xs font-semibold text-white hover:bg-electric-hover"
             >
               Go
             </button>
@@ -283,7 +283,8 @@ export function SiteHeader() {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`rounded-md px-3 py-2.5 text-sm font-medium ${
+                  aria-current={active ? "page" : undefined}
+                  className={`rounded-md px-3 py-3 text-sm font-medium transition-colors ${
                     active ? "bg-surface text-ink" : "text-ink-muted hover:bg-surface"
                   }`}
                 >
@@ -295,7 +296,7 @@ export function SiteHeader() {
               href="/candidate"
               className="rounded-md px-3 py-2.5 text-sm font-medium text-ink-muted hover:bg-surface"
             >
-              Candidate Dashboard
+              Candidate Portal
             </Link>
             <Link
               href="/employer"
