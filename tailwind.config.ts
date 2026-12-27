@@ -10,13 +10,13 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        // Gulf Opportunities palette: maroon surfaces with lime-green accents
+        // Gulf Opportunities palette: premium deep-blue surfaces with lime-green accents
         charcoal: {
-          DEFAULT: "#5B1E34",
-          deep: "#3A1221",
-          surface: "#6D2A41",
-          elevated: "#7A3850",
-          border: "#96516A",
+          DEFAULT: "#173B63",
+          deep: "#102C4C",
+          surface: "#204A73",
+          elevated: "#2B5A85",
+          border: "#52779B",
         },
         sand: {
           DEFAULT: "#B8DD3A",
@@ -57,9 +57,9 @@ const config: Config = {
         aegis: "8px",
       },
       boxShadow: {
-        "aegis-card": "0 4px 20px rgba(91, 30, 52, 0.06)",
-        "aegis-card-hover": "0 10px 28px rgba(91, 30, 52, 0.11)",
-        "aegis-popover": "0 16px 40px rgba(91, 30, 52, 0.16)",
+        "aegis-card": "0 4px 20px rgba(23, 59, 99, 0.06)",
+        "aegis-card-hover": "0 10px 28px rgba(23, 59, 99, 0.11)",
+        "aegis-popover": "0 16px 40px rgba(23, 59, 99, 0.16)",
         "electric-glow":
           "0 0 0 1px rgba(184, 221, 58, 0.35), 0 10px 30px -12px rgba(184, 221, 58, 0.28)",
       },
