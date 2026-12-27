@@ -507,16 +507,20 @@ export function JobsBoard({ jobs, showDevSamples }: JobsBoardProps) {
       {/* Results */}
       {paginatedJobs.length === 0 ? (
         <EmptyState
-          title="No active Gulf jobs match your current filters"
-          description="We only publish real, non-expired employer submissions or authorized feed listings once approved. Widen your filters or post a vacancy directly."
+          title={
+            hasActiveFilters
+              ? "No live Gulf jobs match your current filters"
+              : "No live Gulf job listings are published yet"
+          }
+          description="This directory displays only active, approved employer or authorized-feed vacancies. Sample or unverified roles are never presented as real jobs. Live publishing will open when secure job storage is connected."
           action={
             hasActiveFilters ? (
               <Button type="button" variant="outline" size="md" onClick={resetFilters}>
                 Clear all filters
               </Button>
             ) : (
-              <LinkButton href="/post-a-job" variant="primary" size="md">
-                Post a Job
+              <LinkButton href="/contact" variant="outline" size="md">
+                Contact Employer Desk
               </LinkButton>
             )
           }
