@@ -210,7 +210,7 @@ export function HeroSection() {
                   0 Fees
                 </dd>
                 <dt className="mt-1 text-xs leading-snug text-sand/65">
-                  Always free for job seekers &amp; anti-scam vetted
+                  No applicant fees · verify every offer
                 </dt>
               </div>
             </dl>
