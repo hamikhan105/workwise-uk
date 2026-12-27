@@ -118,7 +118,7 @@ export function IndustryShowcaseSection() {
                   className="industry-3d-card__image object-cover"
                 />
 
-                <div className="absolute inset-0 bg-gradient-to-t from-[#260d18]/95 via-[#260d18]/35 to-[#260d18]/5 transition-opacity duration-500 group-hover:from-[#260d18]/90" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#071A2D]/95 via-[#071A2D]/35 to-[#071A2D]/5 transition-opacity duration-500 group-hover:from-[#071A2D]/90" />
                 <div className="absolute inset-0 rounded-2xl ring-1 ring-inset ring-white/15 transition-colors duration-500 group-hover:ring-sand/70" />
 
                 <div className="industry-3d-card__content absolute inset-x-0 bottom-0 p-5 sm:p-6">
