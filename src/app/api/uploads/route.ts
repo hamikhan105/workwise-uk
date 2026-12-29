@@ -32,10 +32,17 @@ function withRefreshedSession(
     session.accessToken !== original.accessToken ||
     session.refreshToken !== original.refreshToken
   ) {
-    const { exp: _exp, ...user } = session;
     response.cookies.set(
       SESSION_COOKIE_NAME,
-      createSessionCookieValue(user),
+      createSessionCookieValue({
+        id: session.id,
+        email: session.email,
+        fullName: session.fullName,
+        role: session.role,
+        accessToken: session.accessToken,
+        refreshToken: session.refreshToken,
+        companyId: session.companyId,
+      }),
       sessionCookieOptions()
     );
   }
