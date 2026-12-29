@@ -169,7 +169,7 @@ export async function POST(request: NextRequest) {
         accessToken: refreshed.data.access_token,
         refreshToken: refreshed.data.refresh_token ?? session.refreshToken,
       };
-      accessToken = activeSession.accessToken;
+      accessToken = refreshed.data.access_token;
       uploadRes = await uploadObject(accessToken);
     }
   }
