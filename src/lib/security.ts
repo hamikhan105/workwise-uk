@@ -159,6 +159,10 @@ export function validateUploadedFile(
   return { ok: true, safeName };
 }
 
+// Keep one random fallback per process so local/test sessions can be
+// verified after signing. This value is never accepted in production.
+const DEVELOPMENT_SESSION_SECRET = `gulf-opportunities-local-${crypto.randomBytes(32).toString("hex")}`;
+
 function getSigningSecret(): string {
   const secret = process.env.AUTH_SESSION_SECRET;
 
@@ -172,9 +176,7 @@ function getSigningSecret(): string {
     );
   }
 
-  // A process-local secret is acceptable only for local development.
-  // Production must always use the separately provisioned secret above.
-  return `gulf-opportunities-local-${crypto.randomBytes(32).toString("hex")}`;
+  return DEVELOPMENT_SESSION_SECRET;
 }
 
 export function signSessionPayload(payload: object): string {
