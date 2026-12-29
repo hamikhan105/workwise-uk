@@ -59,7 +59,8 @@ export async function supabaseRest<T>(
   }
 
   try {
-    const response = await fetch(`${baseUrl.replace(/\\/$/, "")}/rest/v1/${pathWithQuery}`, {
+    const normalizedBaseUrl = baseUrl.endsWith("/") ? baseUrl.slice(0, -1) : baseUrl;
+    const response = await fetch(`${normalizedBaseUrl}/rest/v1/${pathWithQuery}`, {
       method: options.method ?? "GET",
       headers,
       body: options.body !== undefined ? JSON.stringify(options.body) : undefined,
