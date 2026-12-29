@@ -64,16 +64,22 @@ export async function POST(request: NextRequest) {
   const bucket = kind === "cv" ? "candidate-cvs" : "profile-media";
   const storagePath = `${session.id}/${Date.now()}-${validation.safeName}`;
 
+  // New Supabase sb_secret_ keys are API keys, not JWTs. They belong only
+  // in the apikey header. Legacy service_role JWTs still need Authorization.
+  const storageHeaders: Record<string, string> = {
+    apikey: serviceKey,
+    "Content-Type": file.type,
+    "x-upsert": "true",
+  };
+  if (!serviceKey.startsWith("sb_")) {
+    storageHeaders.Authorization = `Bearer ${serviceKey}`;
+  }
+
   const uploadRes = await fetch(
     `${supabaseUrl.replace(/\/$/, "")}/storage/v1/object/${bucket}/${storagePath}`,
     {
       method: "POST",
-      headers: {
-        apikey: serviceKey,
-        Authorization: `Bearer ${serviceKey}`,
-        "Content-Type": file.type,
-        "x-upsert": "true",
-      },
+      headers: storageHeaders,
       body: bytes,
     }
   );

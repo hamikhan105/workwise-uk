@@ -160,24 +160,19 @@ export async function getActiveJobs(): Promise<{
     )}&order=is_featured.desc,created_at.desc&limit=100`;
     const { data, error } = await supabaseRest<SupabaseJobRow[]>(query);
 
-    if (!error && Array.isArray(data) && data.length > 0) {
-      const mapped = data.map(mapSupabaseRow);
+    // A successful empty result means the database is reachable; it simply
+    // has no approved, unexpired jobs yet.
+    if (!error && Array.isArray(data)) {
       return {
-        jobs: mapped,
+        jobs: data.map(mapSupabaseRow),
         source: "supabase",
-        supabaseConnected: true,
-      };
-    }
-
-    if (!shouldShowDevSamples()) {
-      return {
-        jobs: [],
-        source: "empty",
         supabaseConnected: true,
       };
     }
   }
 
+  // Do not report a configured URL/key as a healthy connection when the
+  // actual PostgREST request failed.
   if (shouldShowDevSamples()) {
     const activeSamples = filterActiveUniqueJobs(SAMPLE_GULF_JOBS).map(
       toPlatformJobFromSample
@@ -185,14 +180,14 @@ export async function getActiveJobs(): Promise<{
     return {
       jobs: activeSamples,
       source: "dev_samples",
-      supabaseConnected: isSupabaseConfigured(),
+      supabaseConnected: false,
     };
   }
 
   return {
     jobs: [],
     source: "empty",
-    supabaseConnected: isSupabaseConfigured(),
+    supabaseConnected: false,
   };
 }
 

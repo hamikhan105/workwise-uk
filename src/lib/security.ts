@@ -160,11 +160,21 @@ export function validateUploadedFile(
 }
 
 function getSigningSecret(): string {
-  return (
-    process.env.AUTH_SESSION_SECRET ||
-    process.env.SUPABASE_SERVICE_ROLE_KEY ||
-    "gulf-opportunities-dev-ephemeral-secret-change-in-production"
-  );
+  const secret = process.env.AUTH_SESSION_SECRET;
+
+  if (secret && secret.length >= 32) {
+    return secret;
+  }
+
+  if (process.env.NODE_ENV === "production") {
+    throw new Error(
+      "AUTH_SESSION_SECRET must be configured with at least 32 characters in production."
+    );
+  }
+
+  // A process-local secret is acceptable only for local development.
+  // Production must always use the separately provisioned secret above.
+  return `gulf-opportunities-local-${crypto.randomBytes(32).toString("hex")}`;
 }
 
 export function signSessionPayload(payload: object): string {
