@@ -1,5 +1,13 @@
+import { randomUUID } from "crypto";
 import { NextRequest, NextResponse } from "next/server";
-import { requireRole } from "@/lib/auth";
+import {
+  createSessionCookieValue,
+  requireRole,
+  SESSION_COOKIE_NAME,
+  sessionCookieOptions,
+  supabaseAuthCall,
+  type SessionData,
+} from "@/lib/auth";
 import {
   checkRateLimit,
   getClientIp,
@@ -9,10 +17,45 @@ import {
 } from "@/lib/security";
 import { isSupabaseConfigured, supabaseRest } from "@/lib/supabase";
 
+type RefreshedAuth = {
+  access_token?: string;
+  refresh_token?: string;
+  user?: { id?: string };
+};
+
+function withRefreshedSession(
+  response: NextResponse,
+  session: SessionData,
+  original: SessionData
+): NextResponse {
+  if (
+    session.accessToken !== original.accessToken ||
+    session.refreshToken !== original.refreshToken
+  ) {
+    const { exp: _exp, ...user } = session;
+    response.cookies.set(
+      SESSION_COOKIE_NAME,
+      createSessionCookieValue(user),
+      sessionCookieOptions()
+    );
+  }
+  return response;
+}
+
+function storageObjectUrl(
+  supabaseUrl: string,
+  bucket: string,
+  path: string
+): string {
+  const encodedPath = path.split("/").map(encodeURIComponent).join("/");
+  return `${supabaseUrl.replace(/\/$/, "")}/storage/v1/object/${bucket}/${encodedPath}`;
+}
+
 export async function POST(request: NextRequest) {
   if (!verifySameOrigin(request)) {
     return NextResponse.json({ ok: false, error: "Invalid origin." }, { status: 403 });
   }
+
   const limit = checkRateLimit("file-upload", getClientIp(request), 10, 10 * 60 * 1000);
   if (!limit.allowed) {
     return NextResponse.json({ ok: false, error: "Upload rate limit exceeded." }, { status: 429 });
@@ -23,9 +66,34 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ ok: false, error }, { status: 401 });
   }
 
+  // The signed app cookie alone is not a Supabase identity. Storage policies
+  // require the real Supabase Auth JWT so ownership is enforced by Postgres.
+  if (!session.accessToken) {
+    return NextResponse.json(
+      {
+        ok: false,
+        requiresLogin: true,
+        error: "Please sign in with your Supabase account again before uploading.",
+      },
+      { status: 401 }
+    );
+  }
+
+  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const publishableKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  if (!isSupabaseConfigured() || !supabaseUrl || !publishableKey) {
+    return NextResponse.json(
+      { ok: false, requiresSetup: true, error: "Supabase is not configured for file uploads." },
+      { status: 503 }
+    );
+  }
+
   const formData = await request.formData().catch(() => null);
   if (!formData) {
-    return NextResponse.json({ ok: false, error: "Expected multipart form data." }, { status: 400 });
+    return NextResponse.json(
+      { ok: false, error: "Expected multipart form data." },
+      { status: 400 }
+    );
   }
 
   const kindRaw = formData.get("kind");
@@ -34,6 +102,13 @@ export async function POST(request: NextRequest) {
 
   if (kind === "company_logo" && session.role !== "employer" && session.role !== "admin") {
     return NextResponse.json({ ok: false, error: "Employer role required." }, { status: 403 });
+  }
+
+  if (kind === "company_logo" && !session.companyId && session.role !== "admin") {
+    return NextResponse.json(
+      { ok: false, error: "No employer company is linked to this account. Complete your company profile first." },
+      { status: 409 }
+    );
   }
 
   const file = formData.get("file");
@@ -47,59 +122,75 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ ok: false, error: validation.error }, { status: 400 });
   }
 
-  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
-  if (!isSupabaseConfigured() || !supabaseUrl || !serviceKey) {
-    return NextResponse.json(
-      {
-        ok: false,
-        requiresSetup: true,
-        error:
-          "File validated successfully, but secure cloud storage requires NEXT_PUBLIC_SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, and storage buckets ('candidate-cvs', 'profile-media') to be configured.",
-      },
-      { status: 503 }
-    );
-  }
-
   const bucket = kind === "cv" ? "candidate-cvs" : "profile-media";
-  const storagePath = `${session.id}/${Date.now()}-${validation.safeName}`;
+  const storagePath = `${session.id}/${Date.now()}-${randomUUID()}-${validation.safeName}`;
+  let activeSession = session;
+  let accessToken = session.accessToken;
 
-  // New Supabase sb_secret_ keys are API keys, not JWTs. They belong only
-  // in the apikey header. Legacy service_role JWTs still need Authorization.
-  const storageHeaders: Record<string, string> = {
-    apikey: serviceKey,
-    "Content-Type": file.type,
-    "x-upsert": "true",
-  };
-  if (!serviceKey.startsWith("sb_")) {
-    storageHeaders.Authorization = `Bearer ${serviceKey}`;
-  }
-
-  const uploadRes = await fetch(
-    `${supabaseUrl.replace(/\/$/, "")}/storage/v1/object/${bucket}/${storagePath}`,
-    {
+  const uploadObject = (token: string) =>
+    fetch(storageObjectUrl(supabaseUrl, bucket, storagePath), {
       method: "POST",
-      headers: storageHeaders,
+      headers: {
+        apikey: publishableKey,
+        Authorization: `Bearer ${token}`,
+        "Content-Type": file.type,
+      },
       body: bytes,
+      cache: "no-store",
+    });
+
+  let uploadRes = await uploadObject(accessToken);
+
+  // Supabase access tokens expire before the app's longer-lived session
+  // cookie. Refresh once, then persist the rotated token pair in the cookie.
+  if (uploadRes.status === 401 && activeSession.refreshToken) {
+    const refreshed = await supabaseAuthCall<RefreshedAuth>(
+      "token?grant_type=refresh_token",
+      {
+        method: "POST",
+        body: { refresh_token: activeSession.refreshToken },
+      }
+    );
+
+    if (
+      !refreshed.error &&
+      refreshed.data?.access_token &&
+      (!refreshed.data.user?.id || refreshed.data.user.id === session.id)
+    ) {
+      activeSession = {
+        ...session,
+        accessToken: refreshed.data.access_token,
+        refreshToken: refreshed.data.refresh_token ?? session.refreshToken,
+      };
+      accessToken = activeSession.accessToken;
+      uploadRes = await uploadObject(accessToken);
     }
-  );
+  }
 
   if (!uploadRes.ok) {
     const errText = await uploadRes.text();
-    return NextResponse.json(
+    const status = uploadRes.status === 401 || uploadRes.status === 403 ? 401 : 502;
+    const response = NextResponse.json(
       {
         ok: false,
-        error: `Storage upload failed (${uploadRes.status}). Ensure bucket "${bucket}" exists in Supabase Storage. ${errText.slice(0, 120)}`,
+        requiresLogin: status === 401,
+        error:
+          status === 401
+            ? "Your Supabase session expired or does not have permission to upload. Please sign in again."
+            : `Storage upload failed (${uploadRes.status}). ${errText.slice(0, 160)}`,
       },
-      { status: 502 }
+      { status }
     );
+    return withRefreshedSession(response, activeSession, session);
   }
 
+  let metadataResult: { error: string | null } = { error: null };
+
   if (kind === "cv") {
-    await supabaseRest("candidate_profiles", {
+    metadataResult = await supabaseRest("candidate_profiles?on_conflict=user_id", {
       method: "POST",
-      useServiceRole: true,
-      prefer: "resolution=merge-duplicates",
+      accessToken,
+      prefer: "resolution=merge-duplicates,return=minimal",
       body: {
         user_id: session.id,
         cv_storage_path: storagePath,
@@ -111,25 +202,49 @@ export async function POST(request: NextRequest) {
     });
   } else if (kind === "avatar") {
     const publicUrl = `${supabaseUrl.replace(/\/$/, "")}/storage/v1/object/public/${bucket}/${storagePath}`;
-    await supabaseRest("candidate_profiles", {
+    metadataResult = await supabaseRest("candidate_profiles?on_conflict=user_id", {
       method: "POST",
-      useServiceRole: true,
-      prefer: "resolution=merge-duplicates",
+      accessToken,
+      prefer: "resolution=merge-duplicates,return=minimal",
       body: { user_id: session.id, avatar_url: publicUrl },
     });
   } else if (kind === "company_logo" && session.companyId) {
     const publicUrl = `${supabaseUrl.replace(/\/$/, "")}/storage/v1/object/public/${bucket}/${storagePath}`;
-    await supabaseRest(`companies?id=eq.${encodeURIComponent(session.companyId)}`, {
-      method: "PATCH",
-      useServiceRole: true,
-      body: { logo_url: publicUrl, updated_at: new Date().toISOString() },
-    });
+    metadataResult = await supabaseRest(
+      `companies?id=eq.${encodeURIComponent(session.companyId)}`,
+      {
+        method: "PATCH",
+        accessToken,
+        prefer: "return=minimal",
+        body: { logo_url: publicUrl, updated_at: new Date().toISOString() },
+      }
+    );
   }
 
-  return NextResponse.json({
+  if (metadataResult.error) {
+    // Do not leave an unreferenced CV/image behind when its profile update fails.
+    await fetch(storageObjectUrl(supabaseUrl, bucket, storagePath), {
+      method: "DELETE",
+      headers: {
+        apikey: publishableKey,
+        Authorization: `Bearer ${accessToken}`,
+      },
+      cache: "no-store",
+    }).catch(() => undefined);
+
+    const response = NextResponse.json(
+      { ok: false, error: "File uploaded but profile details could not be saved. Please retry." },
+      { status: 502 }
+    );
+    return withRefreshedSession(response, activeSession, session);
+  }
+
+  const response = NextResponse.json({
     ok: true,
     storagePath,
     fileName: validation.safeName,
     sizeBytes: bytes.byteLength,
+    bucket,
   });
+  return withRefreshedSession(response, activeSession, session);
 }
