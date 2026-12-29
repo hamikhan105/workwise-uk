@@ -160,6 +160,12 @@ export async function getActiveJobs(): Promise<{
     )}&order=is_featured.desc,created_at.desc&limit=100`;
     const { data, error } = await supabaseRest<SupabaseJobRow[]>(query);
 
+    if (error) {
+      // Keep the precise PostgREST failure in server logs for diagnosis,
+      // never in the public jobs API response.
+      console.error("[supabase.jobs] Approved jobs query failed:", error);
+    }
+
     // A successful empty result means the database is reachable; it simply
     // has no approved, unexpired jobs yet.
     if (!error && Array.isArray(data)) {
