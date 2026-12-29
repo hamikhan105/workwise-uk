@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { checkRateLimit, getClientIp, verifySameOrigin } from "@/lib/security";
 import { normalizeText } from "@/lib/validation";
-import { isSupabaseConfigured, supabaseRest } from "@/lib/supabase";
+import { isSupabaseConfigured } from "@/lib/supabase";
 import {
   createSessionCookieValue,
   SESSION_COOKIE_NAME,
@@ -101,50 +101,10 @@ export async function POST(request: NextRequest) {
   }
 
   const userId = data?.user?.id ?? data?.id;
-  const canWriteWithService = Boolean(process.env.SUPABASE_SERVICE_ROLE_KEY);
+  // The database's on_auth_user_created trigger creates profiles,
+  // candidate profiles, and employer company records for every new Auth user.
+  // Registration therefore does not need a privileged service-role key.
 
-  if (userId && canWriteWithService) {
-    await supabaseRest("profiles", {
-      method: "POST",
-      useServiceRole: true,
-      prefer: "resolution=merge-duplicates",
-      body: {
-        id: userId,
-        email,
-        full_name: fullName,
-        role,
-        company_name: role === "employer" ? companyName : null,
-      },
-    });
-
-    if (role === "job_seeker") {
-      await supabaseRest("candidate_profiles", {
-        method: "POST",
-        useServiceRole: true,
-        prefer: "resolution=merge-duplicates",
-        body: { user_id: userId },
-      });
-    } else if (role === "employer") {
-      const slug = `${companyName
-        .toLowerCase()
-        .replace(/[^a-z0-9]+/g, "-")
-        .replace(/^-|-$/g, "")
-        .slice(0, 50)}-${userId.slice(0, 6)}`;
-      await supabaseRest("companies", {
-        method: "POST",
-        useServiceRole: true,
-        prefer: "resolution=merge-duplicates",
-        body: {
-          owner_id: userId,
-          name: companyName,
-          slug,
-          corporate_email: email,
-          is_verified: false,
-          verification_status: "unverified",
-        },
-      });
-    }
-  }
 
   const response = NextResponse.json(
     {
