@@ -78,6 +78,7 @@ export async function POST(request: NextRequest) {
   const { data, error, status } = await supabaseAuthCall<{
     user?: { id: string; email?: string };
     access_token?: string;
+    refresh_token?: string;
     id?: string;
   }>("signup", {
     method: "POST",
@@ -164,6 +165,7 @@ export async function POST(request: NextRequest) {
       fullName,
       role,
       accessToken: data.access_token,
+      refreshToken: data.refresh_token,
     });
     response.cookies.set(SESSION_COOKIE_NAME, cookieVal, sessionCookieOptions());
   }
