@@ -44,16 +44,22 @@ export async function supabaseRest<T>(
 
   const headers: Record<string, string> = {
     apikey: apiKey,
-    Authorization: `Bearer ${apiKey}`,
     "Content-Type": "application/json",
   };
+
+  // New Supabase sb_publishable_ / sb_secret_ keys are API keys, not JWTs.
+  // Send them only in the apikey header. Legacy anon/service_role keys are JWTs
+  // and retain the Authorization header for backwards compatibility.
+  if (!apiKey.startsWith("sb_")) {
+    headers.Authorization = `Bearer ${apiKey}`;
+  }
 
   if (options.prefer) {
     headers.Prefer = options.prefer;
   }
 
   try {
-    const response = await fetch(`${baseUrl.replace(/\/$/, "")}/rest/v1/${pathWithQuery}`, {
+    const response = await fetch(`${baseUrl.replace(/\\/$/, "")}/rest/v1/${pathWithQuery}`, {
       method: options.method ?? "GET",
       headers,
       body: options.body !== undefined ? JSON.stringify(options.body) : undefined,
