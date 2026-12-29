@@ -10,6 +10,7 @@ export interface SessionData {
   fullName: string;
   role: UserRole;
   accessToken?: string;
+  refreshToken?: string;
   companyId?: string | null;
   exp: number;
 }
