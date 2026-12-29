@@ -1,8 +1,8 @@
 /**
  * Lightweight zero-dependency Supabase REST helper.
- * Works immediately without extra npm packages when NEXT_PUBLIC_SUPABASE_URL
- * and NEXT_PUBLIC_SUPABASE_ANON_KEY are configured in `.env.local`.
- * Never exposes SUPABASE_SERVICE_ROLE_KEY to browser code.
+ * Uses a publishable/anon key for project identification and an optional
+ * signed-in user's access token for row-level security.
+ * Privileged service-role access remains server-only and optional.
  */
 
 export function isSupabaseConfigured(): boolean {
@@ -16,6 +16,7 @@ interface SupabaseRestOptions {
   method?: "GET" | "POST" | "PATCH" | "DELETE";
   body?: unknown;
   useServiceRole?: boolean;
+  accessToken?: string;
   prefer?: string;
 }
 
@@ -47,10 +48,11 @@ export async function supabaseRest<T>(
     "Content-Type": "application/json",
   };
 
-  // New Supabase sb_publishable_ / sb_secret_ keys are API keys, not JWTs.
-  // Send them only in the apikey header. Legacy anon/service_role keys are JWTs
-  // and retain the Authorization header for backwards compatibility.
-  if (!apiKey.startsWith("sb_")) {
+  // A user's JWT takes precedence over the API key for authorization so RLS
+  // can enforce ownership. Modern sb_* API keys are not JWTs themselves.
+  if (options.accessToken) {
+    headers.Authorization = `Bearer ${options.accessToken}`;
+  } else if (!apiKey.startsWith("sb_")) {
     headers.Authorization = `Bearer ${apiKey}`;
   }
 
