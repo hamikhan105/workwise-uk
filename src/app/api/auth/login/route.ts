@@ -101,6 +101,7 @@ export async function POST(request: NextRequest) {
 
   const { data, error, status } = await supabaseAuthCall<{
     access_token: string;
+    refresh_token?: string;
     user: {
       id: string;
       email?: string;
@@ -126,7 +127,7 @@ export async function POST(request: NextRequest) {
   const { data: profiles } = await supabaseRest<
     Array<{ role?: UserRole; full_name?: string | null }>
   >(`profiles?select=role,full_name&id=eq.${encodeURIComponent(data.user.id)}&limit=1`, {
-    useServiceRole: Boolean(process.env.SUPABASE_SERVICE_ROLE_KEY),
+    accessToken: data.access_token,
   });
 
   if (Array.isArray(profiles) && profiles[0]) {
@@ -146,7 +147,7 @@ export async function POST(request: NextRequest) {
   if (role === "employer") {
     const { data: companies } = await supabaseRest<Array<{ id: string }>>(
       `companies?select=id&owner_id=eq.${encodeURIComponent(data.user.id)}&limit=1`,
-      { useServiceRole: Boolean(process.env.SUPABASE_SERVICE_ROLE_KEY) }
+      { accessToken: data.access_token }
     );
     companyId = companies?.[0]?.id ?? null;
   }
@@ -157,6 +158,7 @@ export async function POST(request: NextRequest) {
     fullName,
     role,
     accessToken: data.access_token,
+    refreshToken: data.refresh_token,
     companyId,
   };
 
