@@ -139,6 +139,11 @@ export default async function JobDetailPage({
       {job.isSample ? (
         <DevSampleBanner context="sample job detail preview (excluded from Google JobPosting indexing)" />
       ) : null}
+      {Date.parse(job.expiresAt) <= Date.now() ? (
+        <div role="status" className="mb-6 rounded-lg border border-amber-500/35 bg-amber-500/10 p-4 text-sm text-ink-muted">
+          This vacancy has expired. You can review its details, but applications are closed. Browse current openings in the <Link href="/jobs" className="font-semibold underline">GCC jobs directory</Link>.
+        </div>
+      ) : null}
 
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
         {/* Main Job Details */}
@@ -321,6 +326,7 @@ export default async function JobDetailPage({
               location={`${job.city}, ${job.country}`}
               applyUrl={job.applyUrl}
               isSample={job.isSample}
+              isExpired={Date.parse(job.expiresAt) <= Date.now()}
             />
 
             <div className="border-t border-hairline/15 pt-4 text-xs leading-relaxed text-ink-subtle">
