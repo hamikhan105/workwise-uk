@@ -202,10 +202,12 @@ export async function getActiveJobBySlug(slug: string): Promise<PlatformJob | nu
   if (!cleanSlug) return null;
 
   if (isSupabaseConfigured()) {
-    const nowIso = new Date().toISOString();
-    const { data } = await supabaseRest<SupabaseJobRow[]>(
-      `jobs?select=*&slug=eq.${encodeURIComponent(cleanSlug)}&status=eq.approved&expires_at=gt.${encodeURIComponent(nowIso)}&limit=1`
+    const { data, error } = await supabaseRest<SupabaseJobRow[]>(
+      `jobs?select=*&slug=eq.${encodeURIComponent(cleanSlug)}&status=eq.approved&limit=1`
     );
+    if (error) {
+      console.error("[supabase.jobs] Job detail lookup failed:", error);
+    }
     if (Array.isArray(data) && data[0]) {
       return mapSupabaseRow(data[0]);
     }
