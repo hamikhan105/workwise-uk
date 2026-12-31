@@ -152,13 +152,18 @@ export async function getActiveJobs(): Promise<{
   source: "supabase" | "dev_samples" | "empty";
   supabaseConnected: boolean;
 }> {
-  const nowIso = new Date().toISOString();
+  // Keep the public jobs query cache key stable for 30 seconds.
+  const cacheWindow = new Date();
+  cacheWindow.setSeconds(Math.floor(cacheWindow.getSeconds() / 30) * 30, 0);
+  const nowIso = cacheWindow.toISOString();
 
   if (isSupabaseConfigured()) {
     const query = `jobs?select=*&status=eq.approved&expires_at=gt.${encodeURIComponent(
       nowIso
     )}&order=is_featured.desc,created_at.desc&limit=100`;
-    const { data, error } = await supabaseRest<SupabaseJobRow[]>(query);
+    const { data, error } = await supabaseRest<SupabaseJobRow[]>(query, {
+      nextRevalidate: 30,
+    });
 
     if (error) {
       // Keep the precise PostgREST failure in server logs for diagnosis,
