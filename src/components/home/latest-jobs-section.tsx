@@ -138,6 +138,11 @@ export function LatestJobsSection({
                       className="card-3d group flex flex-col justify-between rounded-xl p-5 sm:p-6"
                     >
                       <div>
+                        <div className="relative mb-4 h-36 overflow-hidden rounded-lg border border-gulfblue-border/70 sm:h-40">
+                          <Image src={visual.src} alt={visual.alt} fill sizes="(max-width: 768px) 100vw, 50vw" className="object-cover transition-transform duration-500 group-hover:scale-[1.04]" />
+                          <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-[#23120f]/65 via-transparent to-transparent" />
+                          <span className="absolute bottom-2 left-3 rounded-full border border-white/30 bg-black/45 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-white backdrop-blur-sm">{job.categoryLabel}</span>
+                        </div>
                         <div className="flex flex-wrap items-center justify-between gap-2">
                           <div className="flex flex-wrap items-center gap-1.5">
                             <span className="rounded-md bg-gulfblue-soft px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-gulfblue-deep dark:bg-surface-alt dark:text-blue-200">
