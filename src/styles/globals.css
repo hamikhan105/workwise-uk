@@ -620,3 +620,32 @@ a, button { -webkit-tap-highlight-color: transparent; }
     transition: none !important;
   }
 }
+
+
+/* Premium black-and-champagne 3D navigation/filter tabs */
+.tab-maroon-3d {
+  border: 1px solid rgba(215,180,122,.38) !important;
+  background: linear-gradient(180deg, #37312d 0%, #11100f 100%) !important;
+  color: #fffaf4 !important;
+  box-shadow: 0 3px 0 #080706, 0 8px 16px -8px rgba(35,16,12,.5), inset 0 1px rgba(255,255,255,.12) !important;
+}
+.tab-maroon-3d:hover {
+  border-color: rgba(231,199,145,.82) !important;
+  background: linear-gradient(180deg, #5b332c 0%, #281512 100%) !important;
+  color: #fff !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 5px 0 #160b09, 0 14px 22px -8px rgba(35,16,12,.55), inset 0 1px rgba(255,255,255,.18) !important;
+}
+.tab-maroon-3d-active {
+  border: 1px solid rgba(239,205,148,.72) !important;
+  background: linear-gradient(180deg, #a64a38 0%, #6f201b 58%, #451513 100%) !important;
+  color: #fffaf4 !important;
+  box-shadow: 0 1px 0 rgba(255,255,255,.24) inset, 0 4px 0 #2c100e, 0 12px 22px -8px rgba(69,21,19,.6) !important;
+}
+.tab-maroon-3d-active:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 1px 0 rgba(255,255,255,.28) inset, 0 6px 0 #2c100e, 0 16px 26px -8px rgba(69,21,19,.64) !important;
+}
+@media (max-width: 768px) {
+  .tab-maroon-3d:hover, .tab-maroon-3d-active:hover { transform: none !important; }
+}
