@@ -38,7 +38,7 @@ export function HeroSection() {
       {/* Subtle 3D Atmospheric Grid & Ambient Glow Orbs */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
         <div className="absolute inset-0 bg-editorial-grid opacity-50" />
-        <div className="absolute inset-0 bg-hero-atmosphere" />
+        <div className="absolute inset-0 bg-hero-atmosphere" />\n        <Image src="/images/hero-gulf-careers.jpg" alt="" aria-hidden="true" fill priority sizes="100vw" className="pointer-events-none object-cover object-center opacity-[0.13] mix-blend-screen" />
         <div className="absolute -left-24 top-16 h-72 w-72 rounded-full bg-orange-200/15 blur-3xl" />
         <div className="absolute -right-24 bottom-8 h-80 w-80 rounded-full bg-orange-300/20 blur-3xl" />
       </div>
