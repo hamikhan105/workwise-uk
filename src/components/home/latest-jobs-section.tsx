@@ -131,7 +131,8 @@ export function LatestJobsSection({
               ) : (
                 <div className="perspective-stage grid grid-cols-1 gap-5 md:grid-cols-2">
                   {visibleJobs.map((job) => {
-                    const visual = JOB_IMAGE_BY_CATEGORY[job.category] ?? JOB_IMAGE_BY_CATEGORY["office-administration"];\n                    return (
+                    const visual = JOB_IMAGE_BY_CATEGORY[job.category] ?? JOB_IMAGE_BY_CATEGORY["office-administration"];
+                    return (
                     <article
                       key={job.id}
                       className="card-3d group flex flex-col justify-between rounded-xl p-5 sm:p-6"
