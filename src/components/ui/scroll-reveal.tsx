@@ -21,8 +21,8 @@ export function ScrollReveal({
     if (!el) return;
 
     if (
-      typeof window !== "undefined" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+      !("IntersectionObserver" in window)
     ) {
       setVisible(true);
       return;
@@ -30,14 +30,12 @@ export function ScrollReveal({
 
     const observer = new IntersectionObserver(
       (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            setVisible(true);
-            observer.unobserve(entry.target);
-          }
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setVisible(true);
+          observer.disconnect();
         }
       },
-      { threshold: 0.08, rootMargin: "0px 0px -30px 0px" }
+      { threshold: 0.04, rootMargin: "0px 0px 80px 0px" }
     );
 
     observer.observe(el);
@@ -49,12 +47,9 @@ export function ScrollReveal({
       ref={ref}
       style={{
         transitionDelay: `${delayMs}ms`,
-        transform: visible
-          ? "perspective(1100px) translateY(0px) rotateX(0deg) scale(1)"
-          : "perspective(1100px) translateY(22px) rotateX(5deg) scale(0.985)",
+        transform: visible ? "translate3d(0, 0, 0)" : "translate3d(0, 10px, 0)",
         opacity: visible ? 1 : 0,
-        transition:
-          "opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.72s cubic-bezier(0.22, 1, 0.36, 1)",
+        transition: "opacity 220ms ease-out, transform 260ms ease-out",
       }}
       className={className}
     >
