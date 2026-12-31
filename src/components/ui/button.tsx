@@ -8,9 +8,9 @@ const VARIANT_CLASSES: Record<ButtonVariant, string> = {
   // Gulf Blue 3D primary CTA
   primary:
     "bg-gradient-to-b from-gulfblue-mid to-gulfblue text-white hover:from-gulfblue hover:to-gulfblue-deep shadow-[0_3px_0_#071d40,0_10px_20px_-8px_rgba(9,38,84,0.45)] border border-gulfblue-deep/80",
-  // Rich Maroon 3D CTA matching tab accents
+  // Royal Gulf Blue 3D secondary CTA
   secondary:
-    "bg-gradient-to-b from-[#911a33] to-maroon text-white hover:from-maroon hover:to-maroon-hover shadow-[0_3px_0_#4a0b18,0_10px_20px_-8px_rgba(126,22,43,0.48)] border border-maroon-deep",
+    "bg-gradient-to-b from-gulfblue-bright to-gulfblue-mid text-white hover:from-gulfblue-mid hover:to-gulfblue-deep shadow-[0_3px_0_#092654,0_10px_20px_-8px_rgba(9,38,84,0.38)] border border-gulfblue-deep",
   // Crisp off-white / blue-framed outline button
   outline:
     "bg-surface text-gulfblue-deep border border-gulfblue-border hover:border-gulfblue-mid hover:bg-gulfblue-soft shadow-sm dark:bg-surface/80 dark:text-ink dark:border-hairline/25 dark:hover:bg-surface-alt",

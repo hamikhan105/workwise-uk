@@ -10,19 +10,20 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        // Off-White Canvas, Rich Maroon Tabs & Layered Gulf Blue Sections Palette
+        // Off-White Canvas with a consistent Royal Gulf Blue accent system
         offwhite: {
           DEFAULT: "#FAF8F4",
           warm: "#F5F2EB",
           pure: "#FDFCFA",
         },
+        // Backward-compatible token: former maroon utilities now render Gulf Blue.
         maroon: {
-          DEFAULT: "#7E162B",
-          hover: "#631021",
-          deep: "#4E0C19",
-          light: "#FAECF0",
-          soft: "#E07A90",
-          border: "#9E253D",
+          DEFAULT: "#123F85",
+          hover: "#092654",
+          deep: "#08214A",
+          light: "#EAF2FF",
+          soft: "#60A5FA",
+          border: "#93B4E1",
         },
         gulfblue: {
           deep: "#092654",
