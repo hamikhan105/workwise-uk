@@ -2,6 +2,7 @@
 
 import React, { useMemo, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowRight, Briefcase, MapPin, ShieldCheck } from "lucide-react";
 import { GCC_COUNTRIES } from "@/config/site";
 import type { PlatformJob } from "@/lib/jobs-repository";
@@ -9,6 +10,20 @@ import { DevSampleBanner, EmptyState } from "@/components/ui/states";
 import { LinkButton } from "@/components/ui/button";
 import { TopicHeader } from "@/components/ui/section-header";
 import { ScrollReveal } from "@/components/ui/scroll-reveal";
+
+const JOB_IMAGE_BY_CATEGORY: Record<string, { src: string; alt: string }> = {
+  "health-safety": { src: "/images/jobs-hse-safety.jpg", alt: "HSE safety professional at an industrial worksite" },
+  "civil-engineering": { src: "/images/jobs-engineering-oilgas.jpg", alt: "Gulf engineering and infrastructure worksite" },
+  "mechanical-engineering": { src: "/images/jobs-engineering-oilgas.jpg", alt: "Industrial mechanical engineering worksite" },
+  "electrical-engineering": { src: "/images/jobs-engineering-oilgas.jpg", alt: "Industrial engineering and energy facility" },
+  "oil-gas": { src: "/images/jobs-engineering-oilgas.jpg", alt: "Oil and gas engineering facility" },
+  "construction": { src: "/images/jobs-hse-safety.jpg", alt: "Construction and site safety professionals" },
+  "medical-healthcare": { src: "/images/jobs-healthcare-nursing.jpg", alt: "Healthcare professionals in a modern hospital" },
+  "nursing": { src: "/images/jobs-healthcare-nursing.jpg", alt: "Nursing professionals in a hospital" },
+  "plumbing-technical": { src: "/images/jobs-engineering-oilgas.jpg", alt: "Technical engineering and maintenance worksite" },
+  "it-computer": { src: "/images/jobs-corporate-hiring.jpg", alt: "Professionals collaborating in a modern office" },
+  "office-administration": { src: "/images/jobs-corporate-hiring.jpg", alt: "Business professionals in a modern office" },
+};
 
 interface LatestJobsSectionProps {
   jobs: PlatformJob[];
@@ -115,7 +130,7 @@ export function LatestJobsSection({
                 />
               ) : (
                 <div className="perspective-stage grid grid-cols-1 gap-5 md:grid-cols-2">
-                  {visibleJobs.map((job) => (
+                  {visibleJobs.map((job) => {\n                    const visual = JOB_IMAGE_BY_CATEGORY[job.category] ?? JOB_IMAGE_BY_CATEGORY["office-administration"];\n                    return (
                     <article
                       key={job.id}
                       className="card-3d group flex flex-col justify-between rounded-xl p-5 sm:p-6"
