@@ -571,3 +571,52 @@ a, button { -webkit-tap-highlight-color: transparent; }
   0%,100% { transform: translateY(0) rotateX(0deg); }
   50% { transform: translateY(-5px) rotateX(1deg); }
 }
+
+
+/* Performance: keep premium interactions, but avoid expensive per-frame work. */
+.tilt-card {
+  transform: translateZ(0);
+  transition: transform 220ms cubic-bezier(.2,.75,.25,1);
+}
+.tilt-card-glare {
+  opacity: 0;
+  background: radial-gradient(circle at 50% 30%, rgba(255,255,255,.16), transparent 62%);
+  transition: opacity 180ms ease-out;
+}
+@media (hover: hover) and (pointer: fine) {
+  .tilt-card:hover {
+    transform: translate3d(0,-3px,0) scale(1.004);
+  }
+  .tilt-card:hover .tilt-card-glare {
+    opacity: 1;
+  }
+}
+@media (max-width: 768px) {
+  .backdrop-blur-md,
+  .backdrop-blur-sm,
+  .backdrop-blur-xl {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+  .animate-float-3d,
+  .animate-float-3d-slow {
+    animation: none !important;
+  }
+  .card-3d,
+  .img-3d-frame,
+  .section-blue-3d,
+  .btn-3d {
+    transition-duration: 160ms;
+  }
+  .card-3d:hover,
+  .img-3d-frame:hover,
+  .btn-3d:hover {
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tilt-card,
+  .tilt-card-glare {
+    transition: none !important;
+  }
+}
