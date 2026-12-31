@@ -23,6 +23,7 @@ interface JobDetailActionsProps {
   location: string;
   applyUrl: string;
   isSample?: boolean;
+  isExpired?: boolean;
 }
 
 export function JobDetailActions({
@@ -33,6 +34,7 @@ export function JobDetailActions({
   location,
   applyUrl,
   isSample = false,
+  isExpired = false,
 }: JobDetailActionsProps) {
   const [copied, setCopied] = useState(false);
   const [saving, setSaving] = useState(false);
@@ -144,7 +146,11 @@ export function JobDetailActions({
 
   return (
     <div className="space-y-3">
-      {isSample ? (
+      {isExpired ? (
+        <p className="rounded border border-amber-500/35 bg-amber-500/10 p-3 text-xs text-ink-muted">
+          This vacancy has expired. Applications are closed.
+        </p>
+      ) : isSample ? (
         <p className="rounded border border-amber-500/35 bg-amber-500/10 p-3 text-xs text-ink-muted">
           This is a clearly labeled layout preview listing. External apply links activate for live employer-approved vacancies.
         </p>
