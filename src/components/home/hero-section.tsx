@@ -33,14 +33,14 @@ export function HeroSection() {
   return (
     <section
       aria-labelledby="hero-heading"
-      className="section-blue-royal relative overflow-hidden border-b border-blue-300/25 text-white"
+      className="section-blue-royal relative overflow-hidden border-b border-white/15 text-white"
     >
       {/* Subtle 3D Atmospheric Grid & Ambient Glow Orbs */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
         <div className="absolute inset-0 bg-editorial-grid opacity-50" />
         <div className="absolute inset-0 bg-hero-atmosphere" />
-        <div className="absolute -left-24 top-16 h-72 w-72 rounded-full bg-blue-400/15 blur-3xl" />
-        <div className="absolute -right-24 bottom-8 h-80 w-80 rounded-full bg-maroon/30 blur-3xl" />
+        <div className="absolute -left-24 top-16 h-72 w-72 rounded-full bg-orange-200/15 blur-3xl" />
+        <div className="absolute -right-24 bottom-8 h-80 w-80 rounded-full bg-orange-300/20 blur-3xl" />
       </div>
 
       <div className="relative mx-auto max-w-7xl px-4 pb-12 pt-10 sm:px-6 sm:pb-16 sm:pt-14 lg:px-8 lg:pb-20 lg:pt-16">
@@ -72,7 +72,7 @@ export function HeroSection() {
               <strong className="font-bold text-white">100% free safety tools</strong>.
             </p>
 
-            {/* Primary CTA Buttons (Maroon Highlight + Crisp Glass Blue) */}
+            {/* Primary CTA Buttons on the porcelain + burnt-red visual system */}
             <div className="mt-7 flex flex-wrap items-center gap-3">
               <LinkButton href="/jobs" variant="secondary" size="lg">
                 Find GCC Jobs
@@ -101,7 +101,7 @@ export function HeroSection() {
               onSubmit={handleSubmit}
               role="search"
               aria-label="Search Gulf jobs"
-              className="mt-7 rounded-xl border border-blue-200/30 bg-[#071D42]/85 p-2.5 shadow-[0_18px_36px_-14px_rgba(0,0,0,0.5)] backdrop-blur-md"
+              className="mt-7 rounded-xl border border-white/20 bg-[#351313]/88 p-2.5 shadow-[0_18px_36px_-14px_rgba(0,0,0,0.5)] backdrop-blur-md"
             >
               <div className="grid grid-cols-1 gap-2 sm:grid-cols-12">
                 <div className="relative sm:col-span-5">
@@ -118,7 +118,7 @@ export function HeroSection() {
                     value={keyword}
                     onChange={(e) => setKeyword(e.target.value)}
                     placeholder="HSE Officer, Civil Engineer, DHA Nurse..."
-                    className="h-11 w-full rounded-lg border border-blue-200/25 bg-[#0A2654]/90 pl-9 pr-3 text-sm text-white placeholder:text-blue-200/65 transition-colors focus:border-maroon-soft focus:outline-none"
+                    className="h-11 w-full rounded-lg border border-white/20 bg-[#4D1515]/90 pl-9 pr-3 text-sm text-white placeholder:text-blue-200/65 transition-colors focus:border-maroon-soft focus:outline-none"
                   />
                 </div>
 
@@ -190,7 +190,7 @@ export function HeroSection() {
           {/* Right Interactive 3D Visual Card with Real Gulf Careers Photo */}
           <div className="perspective-stage lg:col-span-5">
             <Tilt3DCard maxTilt={6} className="rounded-2xl">
-              <div className="rounded-2xl border border-blue-200/30 bg-[#071D42]/92 p-4 shadow-[0_30px_60px_-20px_rgba(0,0,0,0.65)] backdrop-blur-md sm:p-5">
+              <div className="rounded-2xl border border-white/20 bg-[#351313]/92 p-4 shadow-[0_30px_60px_-20px_rgba(0,0,0,0.65)] backdrop-blur-md sm:p-5">
                 {/* 3D Framed Gulf Workplace Photograph */}
                 <div className="img-3d-frame relative aspect-[16/10] w-full overflow-hidden rounded-xl border border-blue-200/30">
                   <Image
@@ -203,7 +203,7 @@ export function HeroSection() {
                   />
                   <div
                     aria-hidden="true"
-                    className="absolute inset-0 bg-gradient-to-t from-[#071D42]/90 via-[#071D42]/20 to-transparent"
+                    className="absolute inset-0 bg-gradient-to-t from-[#351313]/90 via-[#351313]/20 to-transparent"
                   />
 
                   {/* Top Floating Pill Badge */}
@@ -222,7 +222,7 @@ export function HeroSection() {
                         HSE · Engineering · Energy · Healthcare
                       </p>
                     </div>
-                    <span className="inline-flex shrink-0 items-center gap-1 rounded-md border border-blue-200/35 bg-gulfblue/90 px-2.5 py-1 font-mono text-[10px] font-bold uppercase text-white">
+                    <span className="inline-flex shrink-0 items-center gap-1 rounded-md border border-blue-200/35 bg-black/75 px-2.5 py-1 font-mono text-[10px] font-bold uppercase text-white">
                       <Briefcase className="h-3 w-3 text-blue-200" aria-hidden="true" />
                       Live Board
                     </span>
@@ -230,7 +230,7 @@ export function HeroSection() {
                 </div>
 
                 {/* Quick Credentials Highlight Strip */}
-                <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-blue-200/20 bg-gulfblue-deep/90 px-3.5 py-2.5">
+                <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-white/15 bg-[#4D1515]/90 px-3.5 py-2.5">
                   <div className="flex items-center gap-2">
                     <Award className="h-4 w-4 text-[#F6C85F]" aria-hidden="true" />
                     <span className="text-xs font-bold text-white">
@@ -246,7 +246,7 @@ export function HeroSection() {
                 <div className="mt-3.5 grid grid-cols-3 gap-2.5">
                   <Link
                     href="/tools/cv-builder"
-                    className="btn-3d group rounded-lg border border-blue-200/25 bg-gulfblue/75 p-3 hover:border-maroon-soft hover:bg-maroon/90"
+                    className="btn-3d group rounded-lg border border-white/20 bg-white/10 p-3 hover:border-white/60 hover:bg-black/65"
                   >
                     <FileText className="h-4 w-4 text-blue-200 group-hover:text-white" aria-hidden="true" />
                     <p className="mt-2 text-xs font-bold text-white">CV Builder</p>
@@ -304,7 +304,7 @@ export function HeroSection() {
               <Link
                 key={nation}
                 href={`/jobs?country=${encodeURIComponent(nation)}`}
-                className="rounded-full border border-blue-200/25 bg-white/10 px-3 py-1 transition-all duration-200 hover:-translate-y-0.5 hover:border-maroon-soft hover:bg-maroon"
+                className="rounded-full border border-white/25 bg-black/15 px-3 py-1 transition-all duration-200 hover:-translate-y-0.5 hover:border-maroon-soft hover:bg-maroon"
               >
                 {nation}
               </Link>
