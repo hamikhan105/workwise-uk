@@ -10,30 +10,30 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        // Off-White Canvas with a consistent Royal Gulf Blue accent system
+        // Porcelain canvas, burnt-red section palette and black navigation tabs
         offwhite: {
-          DEFAULT: "#FAF8F4",
-          warm: "#F5F2EB",
-          pure: "#FDFCFA",
+          DEFAULT: "#F7F4EF",
+          warm: "#F0EBE4",
+          pure: "#FFFEFC",
         },
-        // Backward-compatible token: former maroon utilities now render Gulf Blue.
+        // Burnt-red brand accent used across the platform.
         maroon: {
-          DEFAULT: "#123F85",
-          hover: "#092654",
-          deep: "#08214A",
-          light: "#EAF2FF",
-          soft: "#60A5FA",
-          border: "#93B4E1",
+          DEFAULT: "#8F241F",
+          hover: "#76201D",
+          deep: "#4D1515",
+          light: "#F8EAE5",
+          soft: "#D98A75",
+          border: "#D8A69A",
         },
         gulfblue: {
-          deep: "#092654",
-          DEFAULT: "#123F85",
-          mid: "#1E59B5",
-          bright: "#2E70D8",
-          soft: "#E6EFFC",
-          mist: "#EFF5FE",
-          ice: "#D7E6FC",
-          border: "#B7D0F5",
+          deep: "#4D1515",
+          DEFAULT: "#8F241F",
+          mid: "#A83A2F",
+          bright: "#C4513F",
+          soft: "#F8EAE5",
+          mist: "#FBF3EF",
+          ice: "#F1D8D0",
+          border: "#D8A69A",
         },
         charcoal: {
           DEFAULT: "#121C2D",
@@ -43,11 +43,11 @@ const config: Config = {
           border: "#2A4063",
         },
         sand: {
-          DEFAULT: "#93C5FD",
-          light: "#F8F7F4",
-          soft: "#E8F0FC",
+          DEFAULT: "#C88A75",
+          light: "#F7F4EF",
+          soft: "#F1D8D0",
           muted: "#94A3B8",
-          ink: "#0B2D5C",
+          ink: "#4D1515",
         },
         electric: {
           DEFAULT: "#1D56A3",
