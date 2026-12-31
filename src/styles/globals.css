@@ -5,13 +5,13 @@
 @layer base {
   :root {
     /* Warm Off-White Canvas with Layered Royal Blue Section Accents */
-    --color-canvas: 250 248 244; /* #FAF8F4 Crisp Warm Off-White */
+    --color-canvas: 247 244 239; /* Porcelain #F7F4EF */
     --color-surface: 255 255 255; /* #FFFFFF */
-    --color-surface-alt: 230 239 252; /* #E6EFFC Gulf Blue Soft */
+    --color-surface-alt: 241 232 225; /* Warm porcelain surface */
     --color-ink: 15 26 46; /* #0F1A2E Deep Navy Ink */
     --color-ink-muted: 64 81 107; /* #40516B */
     --color-ink-subtle: 96 113 139; /* #60718B */
-    --color-hairline: 18 63 133; /* #123F85 Gulf Blue */
+    --color-hairline: 143 36 31; /* Burnt red */
     color-scheme: light;
   }
 
@@ -38,7 +38,7 @@
       rgba(110, 39, 30, 0.035) 1px,
       transparent 1px
     );
-    background-size: 28px 28px;
+    background-size: 30px 30px;
     color: rgb(var(--color-ink));
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
     -webkit-font-smoothing: antialiased;
@@ -76,7 +76,7 @@
   }
   .section-blue-3d > * { position: relative; z-index: 1; }
   .section-blue-3d h2, .section-blue-3d > div > h2 { color: #fffaf5; }
-  .section-blue-3d p { }
+  .section-blue-3d > div > p { color: rgba(255,246,239,.84); }
   .section-blue-3d .text-ink-muted { color: rgba(255,246,239,.82); }
   .section-blue-3d .text-ink-subtle { color: rgba(255,236,225,.68); }
   .dark .section-blue-3d {
@@ -256,11 +256,11 @@
   .card-3d {
     transform-style: preserve-3d;
     background: linear-gradient(180deg, #ffffff 0%, #fcfdff 100%);
-    border: 1px solid rgba(160, 191, 238, 0.72);
+    border: 1px solid rgba(216, 166, 154, 0.58);
     box-shadow:
       0 1px 0 rgba(255, 255, 255, 1) inset,
-      0 6px 0 -3px rgba(18, 63, 133, 0.08),
-      0 10px 24px -12px rgba(9, 38, 84, 0.16);
+      0 6px 0 -3px rgba(143, 36, 31, 0.08),
+      0 10px 24px -12px rgba(77, 21, 21, 0.15);
     transition:
       transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
       box-shadow 0.38s cubic-bezier(0.22, 1, 0.36, 1),
@@ -270,12 +270,12 @@
 
   .card-3d:hover {
     transform: translateY(-6px) rotateX(2.5deg) rotateY(-1.5deg);
-    border-color: rgba(30, 89, 181, 0.85);
+    border-color: rgba(143, 36, 31, 0.75);
     box-shadow:
       0 1px 0 rgba(255, 255, 255, 1) inset,
-      0 10px 0 -4px rgba(18, 63, 133, 0.14),
-      0 22px 38px -14px rgba(9, 38, 84, 0.28),
-      0 0 0 1px rgba(18, 63, 133, 0.14);
+      0 10px 0 -4px rgba(143, 36, 31, 0.14),
+      0 22px 38px -14px rgba(77, 21, 21, 0.24),
+      0 0 0 1px rgba(143, 36, 31, 0.14);
   }
 
   .dark .card-3d {
@@ -297,10 +297,10 @@
     position: relative;
     overflow: hidden;
     border-radius: 0.75rem;
-    border: 1px solid rgba(183, 208, 245, 0.65);
+    border: 1px solid rgba(216, 166, 154, 0.65);
     box-shadow:
-      0 18px 36px -14px rgba(9, 38, 84, 0.32),
-      0 4px 12px -4px rgba(9, 38, 84, 0.18);
+      0 18px 36px -14px rgba(77, 21, 21, 0.28),
+      0 4px 12px -4px rgba(77, 21, 21, 0.16);
     transition:
       transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
       box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1);
@@ -309,8 +309,8 @@
   .img-3d-frame:hover {
     transform: translateY(-4px) scale(1.012);
     box-shadow:
-      0 26px 48px -16px rgba(9, 38, 84, 0.44),
-      0 8px 18px -6px rgba(18, 63, 133, 0.2);
+      0 26px 48px -16px rgba(77, 21, 21, 0.4),
+      0 8px 18px -6px rgba(143, 36, 31, 0.18);
   }
 
   .img-3d-frame img {
@@ -331,7 +331,7 @@
 
   .btn-3d:hover {
     transform: translateY(-2px);
-    box-shadow: 0 10px 22px -8px rgba(9, 38, 84, 0.36);
+    box-shadow: 0 10px 22px -8px rgba(77, 21, 21, 0.32);
   }
 
   .btn-3d:active {
