@@ -18,6 +18,8 @@ interface SupabaseRestOptions {
   useServiceRole?: boolean;
   accessToken?: string;
   prefer?: string;
+  /** Cache only explicitly selected public GET requests. */
+  nextRevalidate?: number;
 }
 
 export async function supabaseRest<T>(
@@ -48,8 +50,6 @@ export async function supabaseRest<T>(
     "Content-Type": "application/json",
   };
 
-  // A user's JWT takes precedence over the API key for authorization so RLS
-  // can enforce ownership. Modern sb_* API keys are not JWTs themselves.
   if (options.accessToken) {
     headers.Authorization = `Bearer ${options.accessToken}`;
   } else if (!apiKey.startsWith("sb_")) {
@@ -62,12 +62,24 @@ export async function supabaseRest<T>(
 
   try {
     const normalizedBaseUrl = baseUrl.endsWith("/") ? baseUrl.slice(0, -1) : baseUrl;
-    const response = await fetch(`${normalizedBaseUrl}/rest/v1/${pathWithQuery}`, {
-      method: options.method ?? "GET",
-      headers,
-      body: options.body !== undefined ? JSON.stringify(options.body) : undefined,
-      cache: "no-store",
-    });
+    const method = options.method ?? "GET";
+    const cachePublicGet =
+      method === "GET" &&
+      typeof options.nextRevalidate === "number" &&
+      !options.accessToken &&
+      !options.useServiceRole;
+
+    const response = await fetch(
+      `${normalizedBaseUrl}/rest/v1/${pathWithQuery}`,
+      {
+        method,
+        headers,
+        body: options.body !== undefined ? JSON.stringify(options.body) : undefined,
+        ...(cachePublicGet
+          ? { next: { revalidate: options.nextRevalidate } }
+          : { cache: "no-store" as const }),
+      }
+    );
 
     if (!response.ok) {
       const text = await response.text();
